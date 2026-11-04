@@ -1,0 +1,69 @@
+{{ define "main" }}
+{{- /* About — a letter card whose body is this page's markdown, contact cards from the
+       site social links, and a sign-off. Letterhead and greeting come from front matter.
+       Contact entries (with `.value`) render a copy-to-clipboard card; link entries render
+       an anchor gated on `.url` — a missing url drops the card entirely (no dead href). */}}
+{{ partial "page-hero.html" . }}
+
+<div class="about-wrap">
+
+  <article class="letter">
+    <div class="letterhead">
+      <span class="letterhead__avatar" aria-hidden="true"{{ with site.Params.avatar }} style="background-image:url('{{ . | relURL }}')"{{ end }}></span>
+      <div class="letterhead__who">
+        <div class="letterhead__name">{{ site.Params.author }}{{ with .Params.authorHandle }} <span class="letterhead__handle">{{ . }}</span>{{ end }}</div>
+        {{- with T "signature" }}<p class="letterhead__sig">{{ . }}</p>{{ end }}
+      </div>
+    </div>
+    {{- with .Params.letterHi }}<p class="letter__hi">{{ . }}</p>{{ end }}
+    <div class="letter__body">{{ .Content }}</div>
+  </article>
+
+  {{- with site.Params.social }}
+  <section class="contact">
+    <div class="contact__title">{{ T "getInTouch" }}<span class="line" aria-hidden="true"></span></div>
+    <div class="contact-grid">
+      {{- range . }}
+      {{- $label := .label | default .icon }}
+      {{- if .value }}
+      {{- /* Contact shape (wechat/QQ/email): a card, not a link — the value copies on click
+             via the same data-copy hook contact.js already wires for header popovers. The QR
+             image is intentionally omitted here (it would over-inflate the card); it still
+             shows in the sidebar social popover for anyone who wants to scan. */}}
+      <div class="ccard ccard--contact">
+        <span class="ccard__ic">{{ partial "icon.html" .icon }}</span>
+        <span class="ccard__text">
+          <span class="ccard__label">{{ $label }}</span>
+          <button type="button" class="ccard__value" data-copy="{{ .value }}" data-copied="{{ T "copied" }}">{{ .value }}</button>
+        </span>
+      </div>
+      {{- else }}
+      {{- /* Link shape (github/x/rss/…): a plain anchor card. */}}
+      {{- $href := .url }}{{ $val := .url }}
+      {{- if and .url (eq .icon "email") }}{{ $href = printf "mailto:%s" .url }}
+      {{- else if and (eq .icon "rss") (not .url) }}{{ $href = "/index.xml" | relLangURL }}{{ $val = $href }}
+      {{- else }}{{ $val = .url | replaceRE "^https?://" "" }}{{ end }}
+      {{- if $href }}<a class="ccard" href="{{ $href }}"{{ if ne .icon "email" }} rel="noopener"{{ end }}>
+        <span class="ccard__ic">{{ partial "icon.html" .icon }}</span>
+        <span class="ccard__text"><span class="ccard__label">{{ $label }}</span><span class="ccard__value">{{ $val }}</span></span>
+      </a>{{ end }}
+      {{- end }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with site.Params.postEndNote }}
+  <div class="end-cta">
+    <svg class="end-cta__wind" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M-40 70 C 220 30, 420 110, 640 70 S 1060 20, 1240 80"/><path d="M-40 110 C 200 78, 460 150, 700 100 S 1080 70, 1240 120"/><path d="M-40 150 C 260 120, 480 170, 720 142 S 1080 120, 1240 160"/></svg>
+    <svg class="end-cta__plane" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M2 12L22 3l-6 18-4-7-10-2z" fill="currentColor"/></svg>
+    <span class="end-cta__mark" aria-hidden="true">笺</span>
+    <div class="end-cta__text">
+      <p class="end-cta__line">{{ . }}</p>
+      {{- with $.Params.signoff }}<span class="end-cta__date">{{ . }}</span>{{ end }}
+    </div>
+  </div>
+  {{- end }}
+
+</div>
+{{ end }}

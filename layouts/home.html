@@ -1,0 +1,134 @@
+{{ define "main" }}
+  {{- /* Home hero — full-screen illustrated wallpaper; background is configurable via params.heroImage */}}
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"{{ with site.Params.heroImage }} style="background-image:url('{{ . | relURL }}')"{{ end }}></div>
+    <div class="hero__inner u-container">
+      {{- with site.Params.heroEyebrow }}<p class="hero__eyebrow">{{ . }}</p>{{ end }}
+      <h1 class="hero__title">{{ site.Title }}</h1>
+      {{- with site.Params.taglines }}
+        {{- $tw := site.Params.typewriter }}
+        {{- $on := and $tw $tw.enable }}
+        <p class="hero__tagline">
+          <span class="hero__tagline-text"
+            {{- if $on }} data-typewriter data-speed="{{ $tw.speed | default 90 }}" data-pause="{{ $tw.pause | default 1800 }}" data-phrases="{{ . | jsonify }}"{{ end }}>{{ index . 0 }}</span>
+          {{- if $on }}<span class="hero__cursor" aria-hidden="true"></span>{{ end }}
+        </p>
+      {{- end }}
+    </div>
+    {{- /* Scroll cue — jumps to the content below; smooth scroll + bob animation via CSS */}}
+    <a class="hero__scroll" href="#content" aria-label="{{ T "scrollDown" }}">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <div class="u-container" id="content">
+    <div class="site-layout">
+      <div class="site-layout__main">
+
+        {{- /* Pinned carousel — featured posts and autoplay interval from params.carousel */}}
+        {{- with site.Params.carousel }}
+          {{- $interval := .autoplay | default 6000 }}
+          {{- with .pinned }}
+          <section class="pinned">
+            {{- /* Hidden section heading so home keeps a proper h1 → h2 → h3 hierarchy;
+                   the carousel's design doesn't show a title, so it is visually-hidden.
+                   Sibling .collections/.latest/.moments-sec all expose a visible h2. */}}
+            <h2 class="visually-hidden">{{ T "featured" }}</h2>
+            <div class="carousel" data-carousel data-interval="{{ $interval }}" data-slide-label="{{ T "slideN" }}">
+              <div class="carousel__track">
+                {{- range . }}
+                  {{- with site.GetPage . }}
+                  <article class="slide">
+                    <div class="slide__img" aria-hidden="true"{{ with .Params.cover }} style="background-image:url('{{ . | relURL }}')"{{ end }}></div>
+                    <div class="slide__body">
+                      <span class="slide__date">{{ .Date | time.Format (i18n "dateLongFmt") }}</span>
+                      <h3 class="slide__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                      <p class="slide__excerpt">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
+                      <a class="slide__more" href="{{ .RelPermalink }}">{{ T "readMore" }} →</a>
+                    </div>
+                  </article>
+                  {{- end }}
+                {{- end }}
+              </div>
+            </div>
+          </section>
+          {{- end }}
+        {{- end }}
+
+        {{- /* Collections — content pages under /collections, ordered by weight */}}
+        {{- with where site.RegularPages "Section" "collections" }}
+        <section class="collections">
+          <div class="sec-head">
+            <h2>{{ T "collections" }}</h2>
+            <a class="more" href="{{ "/collections/" | relLangURL }}">{{ T "seeAll" }} →</a>
+          </div>
+          <div class="shelf" data-dragscroll>
+            {{- range first (partial "get-count.html" (dict "section" "home" "key" "collections" "default" 8)) .ByWeight }}
+            <a class="coll" href="{{ .RelPermalink }}">
+              <div class="coll__cover" aria-hidden="true"{{ with .Params.cover }} style="background-image:url('{{ . | relURL }}')"{{ end }}>
+                {{- $n := partial "collection-count.html" . }}{{- if $n }}<span class="coll__count">{{ i18n "collectionCount" (dict "Count" $n) }}</span>{{- end }}
+              </div>
+              <div class="coll__body">
+                <h3 class="coll__title">{{ .Title }}</h3>
+                <p class="coll__desc">{{ .Summary | plainify }}</p>
+              </div>
+            </a>
+            {{- end }}
+          </div>
+        </section>
+        {{- end }}
+
+        {{- /* Latest — most recent posts (count from params.home.latest) */}}
+        {{- with where site.RegularPages "Section" "posts" }}
+        <section class="latest">
+          <div class="sec-head">
+            <h2>{{ T "latest" }}</h2>
+            <a class="more" href="{{ "/posts/" | relLangURL }}">{{ T "seeAll" }} →</a>
+          </div>
+          <div class="latest-list">
+            {{- range first (partial "get-count.html" (dict "section" "home" "key" "latest" "default" 5)) . }}
+            <a class="post-row" href="{{ .RelPermalink }}">
+              <div class="post-row__thumb" aria-hidden="true"{{ with .Params.cover }} style="background-image:url('{{ . | relURL }}')"{{ end }}></div>
+              <div class="post-row__body">
+                <h3 class="post-row__title">{{ .Title }}</h3>
+                <div class="post-row__meta">
+                  <span>{{ .Date | time.Format (i18n "dateShortFmt") }}</span>
+                  {{- with .Params.tags }}<span>· {{ index . 0 }}</span>{{ end }}
+                </div>
+              </div>
+            </a>
+            {{- end }}
+          </div>
+        </section>
+        {{- end }}
+
+        {{- /* Moments — short notes from /moments (photo cards have photo=true or a cover image) */}}
+        {{- with where site.RegularPages "Section" "moments" }}
+        <section class="moments-sec">
+          <div class="sec-head">
+            <h2>{{ T "moments" }}</h2>
+            <a class="more" href="{{ "/moments/" | relLangURL }}">{{ T "seeAll" }} →</a>
+          </div>
+          <div class="moments" data-dragscroll>
+            {{- range first (partial "get-count.html" (dict "section" "home" "key" "moments" "default" 8)) . }}
+              {{- $isPhoto := or .Params.photo .Params.cover }}
+              <a class="moment{{ if not $isPhoto }} moment--note{{ end }}" href="{{ .RelPermalink }}">
+                {{- if $isPhoto }}
+                <div class="moment__photo" aria-hidden="true"{{ with .Params.cover }} style="background-image:url('{{ . | relURL }}')"{{ end }}></div>
+                {{- end }}
+                <div class="moment__body">
+                  <p class="moment__text">{{ .Summary | plainify }}</p>
+                  <span class="moment__date">{{ .Date | time.Format (i18n "dateShortFmt") }}{{ with .Params.tags }} · {{ index . 0 }}{{ end }}</span>
+                </div>
+              </a>
+            {{- end }}
+          </div>
+        </section>
+        {{- end }}
+
+      </div>
+
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+{{ end }}

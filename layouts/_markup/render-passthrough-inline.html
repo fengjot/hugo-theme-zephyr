@@ -1,0 +1,4 @@
+{{- /* Inline math rendered to native MathML at build time. Falls back to raw text if
+       the expression cannot be parsed, so the reader still sees the intended formula. */ -}}
+{{- $ml := transform.ToMath .Inner (dict "output" "mathml" "throwOnError" false) -}}
+{{- with $ml }}{{ . }}{{ else }}<code>{{ .Inner }}</code>{{ end -}}

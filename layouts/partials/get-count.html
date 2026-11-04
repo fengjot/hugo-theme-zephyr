@@ -1,0 +1,7 @@
+{{- /* Nested [params] integer lookup with a fallback — the single way templates read a
+       count / per-page setting, so every read is coerced to int and tolerates a missing
+       section or key. Usage:
+       {{ partial "get-count.html" (dict "section" "posts" "key" "cardPerPage" "default" 10) }} */ -}}
+{{- $sect := index site.Params .section | default dict -}}
+{{- $val := index $sect .key -}}
+{{- return int ($val | default .default) -}}

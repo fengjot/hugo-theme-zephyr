@@ -1,0 +1,26 @@
+{{- /* Section page header — short banner band over an illustration/photo.
+       Title from .Title, eyebrow from .Params.eyebrow, subtitle from .Description — and on
+       auto-generated term pages (no front matter) the subtitle falls back to the
+       `<taxonomy>HeroSub` i18n signature so tag/category landings keep a consistent third line.
+       On term pages the eyebrow likewise falls back to the taxonomy's i18n label so the bare
+       term name reads with context — e.g. the localized word for "Categories" is prefixed
+       before a term title like "Tech". Background: page front-matter heroImage overrides
+       the site bannerImage default. The band is sized to the shipped 1600×480 banner ratio
+       with background-size:cover, so a banner of that ratio shows whole; others are
+       center-cropped. */}}
+{{- $hero := .Params.heroImage | default site.Params.bannerImage }}
+{{- $eyebrow := .Params.eyebrow }}
+{{- if and (not $eyebrow) (eq .Kind "term") }}{{ $eyebrow = T .Data.Plural }}{{ end }}
+{{- /* Term-page subtitle fallback (see header). Guard: Hugo's T echoes the key itself when a
+       translation is missing, so if the lookup returns the key we render nothing — never leak a
+       raw key. New taxonomies should add their own `<plural>HeroSub` key. */}}
+{{- $sub := .Description }}
+{{- if and (not $sub) (eq .Kind "term") }}{{ $k := printf "%sHeroSub" .Data.Plural }}{{ $t := T $k }}{{ if ne $t $k }}{{ $sub = $t }}{{ end }}{{ end }}
+<section class="page-hero">
+  <div class="page-hero__bg" aria-hidden="true"{{ with $hero }} style="background-image:url('{{ . | relURL }}')"{{ end }}></div>
+  <div class="page-hero__inner u-container">
+    {{- with $eyebrow }}<p class="page-hero__eyebrow">{{ . }}</p>{{ end }}
+    <h1 class="page-hero__title">{{ .Title }}</h1>
+    {{- with $sub }}<p class="page-hero__sub">{{ . }}</p>{{ end }}
+  </div>
+</section>

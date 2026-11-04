@@ -1,0 +1,28 @@
+{{- /* Author social links — shared by the sidebar author card and the reading-page mini author.
+       Two entry shapes:
+         link    { icon, label, url }          → a plain anchor (email auto-prefixes mailto:, rss falls back to the site feed; url missing → the entry renders nothing, no dead href="")
+         contact { icon, label, value, qr? }   → a native <details> popover card (works without JS) holding the
+                                                 value as a click-to-copy button, an optional QR image, and a hint.
+       contact.js only adds enhancements: single-open accordion, click-outside / Esc to close, copy feedback. */}}
+{{- with site.Params.social }}
+<div class="socials">
+  {{- range . }}
+  {{- $label := .label | default .icon }}
+  {{- if .value }}
+  <details class="social-pop">
+    <summary class="social" aria-label="{{ $label }}">{{ partial "icon.html" .icon }}</summary>
+    <div class="pop-card">
+      <div class="pop-card__label">{{ $label }}</div>
+      {{- with .qr }}<img class="pop-card__qr" src="{{ . | relURL }}" alt="{{ $label }}" loading="lazy">{{ end }}
+      <button type="button" class="pop-card__value" data-copy="{{ .value }}" data-copied="{{ T "copied" }}">{{ .value }}</button>
+      <span class="pop-card__hint">{{ T "tapToCopy" }}</span>
+    </div>
+  </details>
+  {{- else }}
+  {{- $url := .url }}
+  {{- if and .url (eq .icon "email") }}{{ $url = printf "mailto:%s" .url }}{{ else if and (eq .icon "rss") (not .url) }}{{ $url = "/index.xml" | relLangURL }}{{ end }}
+  {{- if $url }}<a class="social" href="{{ $url }}" rel="noopener" aria-label="{{ $label }}">{{ partial "icon.html" .icon }}</a>{{ end }}
+  {{- end }}
+  {{- end }}
+</div>
+{{- end }}

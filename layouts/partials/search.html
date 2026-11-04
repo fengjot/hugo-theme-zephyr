@@ -1,0 +1,24 @@
+{{- /* Site search overlay — a top-center dialog. This is inert markup; assets/js/search.js
+       fetches the per-language index (data-search-index), filters it live and renders the
+       results. Message strings are handed to JS as data attributes so they stay in i18n.
+       Without JS the header button simply does nothing — search is an optional enhancement. */}}
+<div class="search" data-search hidden
+     data-search-index="{{ "index.json" | relLangURL }}"
+     data-msg-loading="{{ T "searchLoading" }}"
+     data-msg-hint="{{ T "searchHint" }}"
+     data-msg-none="{{ T "searchNoResults" }}"
+     data-msg-error="{{ T "searchError" }}">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="{{ T "search" }}">
+    <div class="search__bar">
+      <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input class="search__input" type="search" data-search-input
+             placeholder="{{ T "searchPlaceholder" }}" autocomplete="off" autocapitalize="off"
+             spellcheck="false" aria-label="{{ T "search" }}">
+      <button type="button" class="search__close" data-search-close aria-label="{{ T "searchClose" }}">
+        <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="search__results" data-search-results></div>
+  </div>
+</div>

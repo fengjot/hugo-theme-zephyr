@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{- /* Friends — grouped link cards, a copy-my-info apply card, and a comments mount.
+       Groups and links come from this page's front matter; apply fields reuse site identity.
+       Each link is gated on `.url` — a missing url drops the card entirely (no dead href). */}}
+{{ partial "page-hero.html" . }}
+
+<div class="u-container">
+  <div class="site-layout">
+    <div class="site-layout__main">
+
+      <section class="flinks">
+        {{- range $gi, $g := .Params.groups }}
+        <div class="fgroup-head">
+          <span class="fgroup-head__dot{{ if gt $gi 0 }} fgroup-head__dot--alt{{ end }}" aria-hidden="true"></span>
+          <h2 class="fgroup-head__name">{{ $g.name }}</h2>
+          <span class="fgroup-head__line" aria-hidden="true"></span>
+          <span class="fgroup-head__count">{{ i18n "friendCount" (dict "Count" (len $g.links)) }}</span>
+        </div>
+        <div class="flink-grid">
+          {{- range $g.links }}
+          {{- if .url }}<a class="flink" href="{{ .url }}" target="_blank" rel="noopener">
+            <span class="flink__avatar" aria-hidden="true"{{ with .avatar }} style="background-image:url('{{ . | relURL }}')"{{ end }}></span>
+            <span class="flink__body">
+              <span class="flink__name">{{ .name }}</span>
+              <span class="flink__desc">{{ .desc }}</span>
+            </span>
+          </a>{{ end }}
+          {{- end }}
+        </div>
+        {{- end }}
+      </section>
+
+      {{- /* Apply card — your own site details for others to copy when they add you */}}
+      <section class="apply-card">
+        <div class="apply-card__head">{{ partial "icon.html" "link" }}<h2>{{ T "applyTitle" }}</h2></div>
+        <p class="apply-card__intro">{{ T "applyIntro" }}</p>
+        <div class="apply-fields">
+          <div class="afield"><span class="afield__k">{{ T "applyName" }}</span><span class="afield__v">{{ site.Title }}</span></div>
+          <div class="afield"><span class="afield__k">{{ T "applyUrl" }}</span><span class="afield__v">{{ site.BaseURL }}</span></div>
+          {{- with site.Params.avatar }}<div class="afield"><span class="afield__k">{{ T "applyAvatar" }}</span><span class="afield__v">{{ . | absURL }}</span></div>{{ end }}
+          <div class="afield"><span class="afield__k">{{ T "applyDesc" }}</span><span class="afield__v">{{ T "signature" }}</span></div>
+          {{- with .Params.applyKeywords }}<div class="afield"><span class="afield__k">{{ T "applyKeywords" }}</span><span class="afield__v">{{ . }}</span></div>{{ end }}
+        </div>
+      </section>
+
+      {{ partial "comments.html" (dict "heading" (i18n "linkExchange")) }}
+
+    </div>
+    {{ partial "sidebar.html" . }}
+  </div>
+</div>
+{{ end }}

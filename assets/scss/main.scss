@@ -1,0 +1,34 @@
+/* ============================================================
+   Zephyr · main — stylesheet entry (compiled by Hugo Pipes css.Sass; see
+   partials/head/css.html).
+
+   Engine note: the pinned toolchain is `hugo ... +extended`, which bundles LibSass
+   3.6.6 (see `hugo env`). LibSass does NOT support the modern `@use`/`@forward`
+   module system — it passes those at-rules through verbatim, producing dead CSS. So
+   the entry uses classic `@import`, which LibSass resolves and inlines. Do not "modernize"
+   these to @use unless the toolchain is switched to external Dart Sass (CONVENTIONS §5).
+
+   Load order: helpers + shared decor first (color(), $decor-*, grad() must exist before use),
+   then components, then tokens (:root custom properties) and the base reset last — custom
+   properties resolve at computed-value time, so tokens after their consumers is safe.
+   ============================================================ */
+@import "functions";
+@import "decor";
+@import "buttons";
+@import "header";
+@import "footer";
+@import "sidebar";
+@import "layout";
+@import "home";
+@import "page-hero";
+@import "posts";
+@import "moments";
+@import "reading";
+@import "code";
+@import "friends";
+@import "about";
+@import "guestbook";
+@import "notfound";
+@import "search";
+@import "tokens";
+@import "base";

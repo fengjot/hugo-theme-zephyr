@@ -1,0 +1,26 @@
+{{ define "main" }}
+  {{- /* Generic taxonomy landing — a styled index of every term in this taxonomy, each as a
+         chip with its post count. Categories has its own bespoke categories/taxonomy.html,
+         so this catches the rest (tags today, any future taxonomy). Reuses the .tagbar chip
+         styling from the posts filter, so the "more tags" chip lands on a matching wall. */}}
+  {{ partial "page-hero.html" . }}
+
+  <div class="u-container">
+    <div class="site-layout">
+      <div class="site-layout__main">
+
+        <div class="post-toolbar">
+          <span class="toolbar-hint">{{ i18n "termCount" (dict "Count" (len .Data.Terms) "Noun" (T .Data.Plural)) }}</span>
+        </div>
+
+        <div class="tagbar">
+          {{- range .Data.Terms.ByCount }}
+          <a class="tagbar__chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<b>{{ .Count }}</b></a>
+          {{- end }}
+        </div>
+
+      </div>
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+{{ end }}

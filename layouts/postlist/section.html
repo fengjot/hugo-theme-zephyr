@@ -1,0 +1,52 @@
+{{ define "main" }}
+  {{- /* Posts · timeline (list density): compact rows grouped by year. Separate URL from the card view;
+         hero is reused from the /posts section so the heading text lives in one place. */}}
+  {{ with site.GetPage "/posts" }}{{ partial "page-hero.html" . }}{{ end }}
+
+  <div class="u-container">
+    <div class="site-layout">
+      <div class="site-layout__main">
+
+        {{- /* View toolbar — timeline active, list density active (card view links back to /posts/)
+               Nav semantics (see posts/section.html for the rationale). */}}
+        <div class="post-toolbar">
+          <nav class="seg" aria-label="{{ T "posts" }}">
+            <a class="seg__btn" aria-current="page" href="{{ "/posts/" | relLangURL }}">{{ partial "icon.html" "clock" }}<span>{{ T "timeline" }}</span></a>
+            <a class="seg__btn" href="{{ "/categories/" | relLangURL }}">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></a>
+          </nav>
+          <div class="density" role="group" aria-label="{{ T "view" }}">
+            <a class="density__btn" href="{{ "/posts/" | relLangURL }}" aria-label="{{ T "cardView" }}">{{ partial "icon.html" "cards" }}</a>
+            <span class="density__btn" aria-current="page" aria-label="{{ T "listView" }}">{{ partial "icon.html" "list" }}</span>
+          </div>
+        </div>
+
+        {{ partial "tagbar.html" . }}
+
+        {{- /* Compact rows: more per page than the card view (params.posts.listPerPage) */}}
+        {{- $posts := where site.RegularPages "Section" "posts" }}
+        {{- $paginator := .Paginate $posts (partial "get-count.html" (dict "section" "posts" "key" "listPerPage" "default" 25)) }}
+        <section class="archive">
+          {{- range $paginator.Pages.GroupByDate "2006" }}
+          <div class="year-band" id="y{{ .Key }}">
+            <span class="year-band__num">{{ .Key }}</span>
+            <span class="year-band__line" aria-hidden="true"></span>
+            <span class="year-band__count">{{ i18n "postCount" (dict "Count" (len .Pages)) }}</span>
+          </div>
+          <ul class="plist">
+            {{- range .Pages }}
+            <li><a class="plist__row" href="{{ .RelPermalink }}">
+              <span class="plist__date">{{ .Date | time.Format (i18n "dateShortFmt") }}</span>
+              <span class="plist__title">{{ .Title }}</span>
+              {{- with .Params.categories }}<span class="plist__cat">{{ index . 0 }}</span>{{ end }}
+            </a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+          {{ partial "pager.html" $paginator }}
+        </section>
+
+      </div>
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+{{ end }}

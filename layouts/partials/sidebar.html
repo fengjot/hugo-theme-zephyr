@@ -1,0 +1,14 @@
+{{- /* Sidebar dispatcher — renders the widget list configured for this page's context.
+       Context key = "home" on the homepage, else the page's Section. Configure the
+       list (and order) per context via [params.sidebar] in the site config; an
+       unknown key falls back to $default. Each name maps to partials/widgets/<name>.html. */}}
+{{- $ctx := . }}
+{{- $key := cond .IsHome "home" .Section }}
+{{- $default := slice "author" "notice" "categories" "tags" "siteinfo" }}
+{{- $widgets := $default }}
+{{- with site.Params.sidebar }}{{ with (index . $key) }}{{ $widgets = . }}{{ end }}{{ end }}
+<aside class="sidebar">
+  {{- range $widgets }}
+  {{- partial (printf "widgets/%s.html" .) $ctx }}
+  {{- end }}
+</aside>

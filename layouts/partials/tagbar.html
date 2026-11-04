@@ -1,0 +1,28 @@
+{{- /* Posts tag filter — "all" (links to the timeline) + top tags by count + full tag list.
+       Counts come from the posts collection ONLY, so the tag chips never disagree with the
+       "all" figure on this bar (site.Taxonomies.tags.ByCount would also count moments).
+       Hugo's `sort` is not stable (a two-pass sort scrambles ties), so we build a single
+       composite key — zero-padded inverted count + tag — and sort asc: count-desc primary,
+       tag-asc secondary, deterministically (matching ByCount semantics).
+       Term URL is resolved by site.GetPage against the tag taxonomy; a tag without a term
+       page (rare, e.g. a slug-escaping edge case) falls back to the /tags/ landing. */}}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $counts := dict }}
+{{- range $posts }}
+  {{- range .Params.tags }}
+    {{- $counts = merge $counts (dict . (add (index $counts . | default 0) 1)) }}
+  {{- end }}
+{{- end }}
+{{- $rows := slice }}
+{{- range $k, $v := $counts }}
+  {{- $rows = $rows | append (dict "tag" $k "count" $v "orderkey" (printf "%08d|%s" (sub 100000000 $v) $k)) }}
+{{- end }}
+{{- $rows = sort $rows "orderkey" "asc" }}
+<nav class="tagbar" aria-label="{{ T "tags" }}">
+  <a class="tagbar__chip is-active" href="{{ "/posts/" | relLangURL }}">{{ T "allTag" }}<b>{{ len $posts }}</b></a>
+  {{- range first 6 $rows }}
+  {{- $term := site.GetPage (printf "/tags/%s" .tag) }}
+  <a class="tagbar__chip" href="{{ with $term }}{{ .RelPermalink }}{{ else }}{{ "/tags/" | relLangURL }}{{ end }}">{{ .tag }}<b>{{ .count }}</b></a>
+  {{- end }}
+  <a class="tagbar__chip tagbar__chip--more" href="{{ "/tags/" | relLangURL }}">{{ T "moreTags" }}{{ partial "icon.html" "chevron-right" }}</a>
+</nav>

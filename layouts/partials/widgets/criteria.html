@@ -1,0 +1,7 @@
+{{- /* Sidebar widget: friend-link criteria from the friends page front matter */}}
+{{- with .Params.criteria }}
+<div class="widget">
+  <div class="widget__title">{{ partial "icon.html" "list" }}<span>{{ T "criteria" }}</span></div>
+  <ul class="fnote">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+</div>
+{{- end }}

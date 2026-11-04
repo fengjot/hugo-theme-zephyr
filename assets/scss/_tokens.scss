@@ -1,0 +1,141 @@
+/* ============================================================
+   Zephyr · design tokens — single source of truth.
+   Cool vs warm: wind (cyan-green) × letter (warm paper · ink · seal red).
+
+   Architecture (CONVENTIONS §5):
+   · Non-color tokens (spacing / radius / type / elevation / motion) are
+     theme-invariant, so they stay as literal `:root` declarations.
+   · Colors are theme-variant. Each palette lives in ONE SCSS map
+     ($light-colors / $dark-colors); `@each` expands the map into
+     `--color-<role>` custom properties on the matching `data-theme` root.
+     Hex values are stored as quoted strings so the emitted CSS is
+     byte-identical to the source (Sass won't re-case or compress them).
+     No component may hardcode a SEMANTIC hex — always reference var(--color-<role>).
+     Decorative one-offs are the deliberate exception (CONVENTIONS §5 tier 3: _decor or a component-local value).
+   ============================================================ */
+:root {
+  /* Spacing · 8px base (4 = half step) */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+  /* Radius */
+  --r-sm: 6px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+
+  /* Type families — serif: reading · sans: UI/meta · mono: code.
+     The three Latin faces are self-hosted (@font-face in partials/head/fonts.html), so they
+     resolve directly. No CJK webfont is bundled (5–10 MB each; users write their own content),
+     so Chinese falls through the Noto names to common system CJK faces for predictable rendering. */
+  --font-serif: var(--theme-font-serif, "Fraunces", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif);
+  --font-sans:  var(--theme-font-sans, "Hanken Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif);
+  --font-mono:  var(--theme-font-mono, "JetBrains Mono", ui-monospace, "PingFang SC", "Microsoft YaHei", monospace);
+
+  /* Type scale */
+  --fs-xs: .75rem;   --fs-sm: .875rem; --fs-base: 1rem;  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem; --fs-xl: 1.625rem; --fs-2xl: 2.25rem; --fs-3xl: 3rem; --fs-4xl: 3.75rem;
+  --lh-tight: 1.25; --lh-snug: 1.5; --lh-normal: 1.7; --lh-read: 1.9;
+
+  /* Elevation */
+  --sh-1: 0 1px 2px rgba(40,38,32,.06), 0 2px 8px rgba(40,38,32,.05);
+  --sh-2: 0 4px 14px rgba(40,38,32,.08), 0 10px 30px rgba(40,38,32,.07);
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --maxw: clamp(1100px, 92vw, 1480px);  /* content width — capped reading measure; ultra-wide steps below */
+  --header-h: 68px;                      /* fixed header height — used to offset non-hero pages */
+}
+
+/* Light palette · sunny rice paper. One role per line; comments document intent + contrast. */
+$light-colors: (
+  paper:      "#F6EFDD",   // page base · rice-yellow (not pure white)
+  surface:    "#FFFDF6",   // card · snow white
+  surface-2:  "#E7DCBF",   // inset / secondary surface
+  hover:      "#DDEDE3",   // interactive hover · pale cyan
+  ink:        "#18242A",   // body text · ink-cyan, ~13.8:1 AAA
+  ink-soft:   "#3F4F53",   // secondary, ~7.5:1 AAA
+  ink-faint:  "#6E7F76",   // meta · moss. Intentionally AA-large only (3.69:1 paper / 4.16:1 surface) — only for --fs-xs/sm de-emphasized chrome (dates, chips, badges, copyright); do NOT bump to ≥4.5:1 (flattens hierarchy). Companion rule: solid fills use wind-deep (5.95:1), not wind (3.67:1).
+  wind:       "#2F8A6F",   // bamboo green · primary (UI / large text)
+  wind-deep:  "#1B6655",   // deep green · links in body, ~6.7:1 AA
+  seal:       "#BC3B30",   // cinnabar · seal red accent
+  jade:       "#74B79C",   // pale cyan · light accent
+  ochre:      "#9A6440",   // ochre · warm secondary
+  gold:       "#C2974E",   // warm gold
+  border:     "#E0D7BF",
+  paper-line: "#EBE3CC",   // letter ruling
+  wind-g1:    "#2F8A6F",
+  wind-g2:    "#9DC6AE",
+  selection:  "#CBE6D6",
+  code-bg:    "#2B2B36",   // code block bg (reading page)
+  on-accent:  "#FFFFFF",   // foreground on an accent fill that flips with the theme (active pills, wind/seal/ochre badges); white here because light-mode fills are dark
+  on-dark:    "#FFFFFF",   // foreground on a surface that stays dark in BOTH themes (image scrims, code blocks, dark badge keys, frozen hero fills)
+);
+
+/* Dark palette · ink-night mountains. Same roles, night values. */
+$dark-colors: (
+  paper:      "#141C20",   // base · ink-cyan (not pure black)
+  surface:    "#1C262B",
+  surface-2:  "#2A373E",
+  hover:      "#243B38",
+  ink:        "#EEF3E9",   // body text · warm moon-white AAA
+  ink-soft:   "#B4C0B7",
+  ink-faint:  "#7A8983",
+  wind:       "#5FC9AC",   // bright bamboo green · primary AA
+  wind-deep:  "#5FC9AC",
+  seal:       "#E98A6B",   // warm coral (seal red, night)
+  jade:       "#3E7E70",
+  ochre:      "#C28A63",
+  gold:       "#D8B871",
+  border:     "#2A363C",
+  paper-line: "#222E34",
+  wind-g1:    "#5FC9AC",
+  wind-g2:    "#2C5E54",
+  selection:  "#1E4A45",
+  code-bg:    "#10141A",
+  on-accent:  "#141C20",   // night accent fills are light (mint/coral/pale gray), so the foreground flips to ink — white-on-mint was only 2.0:1, ink-on-mint is 8.6:1
+  on-dark:    "#FFFFFF",   // scrims, code blocks and dark badge keys stay dark at night too, so this foreground stays white
+);
+
+/* Light · sunny rice paper */
+:root[data-theme="light"] {
+  @each $role, $hex in $light-colors {
+    --color-#{$role}: #{$hex};
+  }
+}
+
+/* Dark · ink-night mountains */
+:root[data-theme="dark"] {
+  @each $role, $hex in $dark-colors {
+    --color-#{$role}: #{$hex};
+  }
+  /* Elevation deepens at night — theme-variant, so overridden here. */
+  --sh-1: 0 1px 2px rgba(0,0,0,.3), 0 2px 8px rgba(0,0,0,.25);
+  --sh-2: 0 4px 14px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Hero palette · theme-invariant (tier 2, CONVENTIONS §5).
+   Text and chrome painted over the fixed banner scene art, which stays LIGHT in both
+   themes. Each --color-hero-<role> is simply the LIGHT palette value of <role>, frozen
+   here on a bare :root — outside the light/dark maps — so it never flips (a flipping
+   ink would go near-white in dark mode and vanish on the light art). Values are derived
+   from $light-colors via map-get, so hero and the light palette stay single-source and
+   cannot drift. Extend the role list below as page-hero/header/home consume more. */
+:root {
+  @each $role in (ink, ink-soft, wind, wind-deep, surface, surface-2, border, paper) {
+    --color-hero-#{$role}: #{map-get($light-colors, $role)};
+  }
+}
+
+/* Ultra-wide displays (≈2K / 4K): the base --maxw caps at 1480px, a good reading measure
+   on laptops and 1080p, but a huge monitor would otherwise show a narrow centered strip.
+   Two progressive steps widen the content shell on very large viewports. Long-form prose
+   is still protected because .art has its own max-width (860px), so only the surrounding
+   grid / shelves gain room — line length never degrades. */
+@media (min-width: 1800px) { :root { --maxw: 1600px; } }
+@media (min-width: 2400px) { :root { --maxw: 1760px; } }
+
+/* Narrow phones (≤640): step the DISPLAY type down a notch so large headings don't dominate a
+   small screen. Only the heading scale (--fs-xl/2xl/3xl) shrinks; body/reading sizes (xs–lg)
+   stay put for legibility, and the hero / page-hero titles are governed by their own clamp()
+   minima so they're unaffected. Kept in the token layer (single source of truth) rather than
+   re-declaring per component. */
+@media (max-width: 640px) {
+  :root { --fs-xl: 1.375rem; --fs-2xl: 1.75rem; --fs-3xl: 2.25rem; }
+}

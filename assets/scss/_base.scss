@@ -1,0 +1,69 @@
+/* ============================================================
+   Zephyr · base — global reset, element defaults and layout utilities.
+   Establishes the box model, base typography/colors (palette via the color($role)
+   helper over tokens from _tokens.scss), fixed-header clearance, and the shared
+   .u-container / .page helpers. Imported last in main.scss so its element defaults
+   sit under the cascade in the original order (CONVENTIONS §5).
+   ============================================================ */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+// unquote: mixed-unit clamp() (0.5vw + 12.4px) must not be evaluated by Sass (CONVENTIONS §5).
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-size: unquote("clamp(16px, 0.5vw + 12.4px, 19px)"); }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: color(ink);
+  background: color(paper);
+  transition: background .4s var(--ease), color .4s var(--ease);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: color(selection); }
+h1,h2,h3,h4 { font-family: var(--font-serif); font-weight: 600; line-height: var(--lh-tight); color: color(ink); }
+a { color: color(wind-deep); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid color(wind); outline-offset: 3px; border-radius: 3px; }
+code { font-family: var(--font-mono); font-size: .9em; }
+
+/* Fixed-header clearance for pages without a hero; home hero sits behind it.
+   Selector is #main (baseof's outer landmark), not the descendant `main` tag —
+   the tag form used to double-apply when templates also opened a nested <main>. */
+body:not(.has-hero) #main { padding-top: var(--header-h); }
+.page { padding-block: var(--s6); }
+
+/* Utilities */
+.u-container { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--s5); }
+/* Screen-reader-only utility — part of the theme's public helper API for consumers. */
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+/* Skip link — first focusable element; parked above the viewport until keyboard-focused,
+   then drops into the top-left so users can jump straight to #main. Ink-on-surface keeps it
+   AA-contrast (white-on-wind would not). */
+.skip-link { position: fixed; top: 0; left: var(--s4); z-index: 100;
+  padding: var(--s2) var(--s4); background: color(surface); color: color(ink);
+  border: 1px solid color(wind); border-top: 0;
+  font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600;
+  border-radius: 0 0 var(--r-md) var(--r-md); box-shadow: var(--sh-1);
+  transform: translateY(-120%); transition: transform .15s var(--ease); }
+.skip-link:focus { transform: translateY(0); text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto; } }
+
+/* Touch devices: lift small interactive controls to a ≥44px hit area (WCAG 2.5.5 / iOS HIG).
+   Keyed on pointer type, not viewport width, so tablets and touch laptops are covered too.
+   Visual size of these round/square buttons is unchanged at the desktop default. */
+@media (pointer: coarse) {
+  .btn--icon, .social, .density__btn { width: 44px; height: 44px; }
+}
+
+/* Horizontal-scroll strips (collections shelf · home moments rail · category cardrow — all
+   [data-dragscroll]): a soft fade at the right edge hints there is more to scroll. Gated on
+   .is-draggable, which drag-scroll.js adds ONLY when the strip actually overflows, so a strip
+   whose content already fits is never faded (and with JS off, native scroll + the peeking card
+   still signal scrollability). The mask is alpha-only (opaque→transparent), not a palette color;
+   it fades the real cards to transparency so it blends over any background in either theme.
+   -webkit- prefix for Safari. */
+[data-dragscroll].is-draggable {
+  -webkit-mask-image: linear-gradient(90deg, black calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(90deg, black calc(100% - 2rem), transparent);
+}

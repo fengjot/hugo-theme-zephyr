@@ -1,0 +1,39 @@
+/* ============================================================
+   Zephyr · search overlay — a top-center dialog driven by assets/js/search.js.
+   The wrapper is [hidden] until opened; .is-open fades the backdrop in and drops the
+   panel into place. Colors go through color($role) (CONVENTIONS §5) — the backdrop is the
+   shared decorative $scrim-veil; the <mark> highlight reuses the palette's `selection` tone
+   so it flips with the theme.
+   ============================================================ */
+.search[hidden] { display: none; }
+.search { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: flex-start; }
+.search__backdrop { position: absolute; inset: 0; background: $scrim-veil; opacity: 0; transition: opacity .2s var(--ease); }
+.search.is-open .search__backdrop { opacity: 1; }
+.search__panel { position: relative; width: 92vw; max-width: 40rem; margin-top: 12vh; background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-2); overflow: hidden; opacity: 0; transform: translateY(-12px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.search.is-open .search__panel { opacity: 1; transform: none; }
+
+.search__bar { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s5); border-bottom: 1px solid color(border); }
+.search__bar > svg { width: 20px; height: 20px; flex: none; color: color(ink-faint); }
+.search__input { flex: 1; min-width: 0; font-family: var(--font-sans); font-size: var(--fs-md); color: color(ink); background: none; border: none; }
+.search__input::placeholder { color: color(ink-faint); }
+.search__input:focus { outline: none; }
+/* The input drops the global focus ring for a cleaner dialog look, so give the bar its own
+   visible focus affordance (accent underline) — keyboard users can still see where they are. */
+.search__bar:focus-within { border-bottom-color: color(wind); }
+.search__close { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--r-sm); color: color(ink-faint); transition: color .2s var(--ease), background-color .2s var(--ease); }
+.search__close:hover { color: color(ink); background: color(surface-2); }
+.search__close svg { width: 18px; height: 18px; }
+
+.search__results { max-height: 60vh; overflow-y: auto; }
+.search__status { padding: var(--s7) var(--s5); text-align: center; font-family: var(--font-sans); font-size: var(--fs-sm); color: color(ink-faint); }
+.search__list { list-style: none; margin: 0; padding: 0; }
+.search__item { display: block; padding: var(--s4) var(--s5); border-bottom: 1px solid color(border); color: inherit; transition: background-color .15s var(--ease); }
+.search__item:last-child { border-bottom: none; }
+.search__item:hover { background: color(hover); text-decoration: none; }
+.search__item-title { display: block; font-family: var(--font-serif); font-size: var(--fs-md); font-weight: 600; color: color(ink); }
+.search__item-snippet { display: block; margin-top: var(--s1); font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-snug); }
+.search__item-meta { display: block; margin-top: var(--s2); font-family: var(--font-mono); font-size: var(--fs-xs); color: color(ink-faint); }
+.search mark { background: color(selection); color: color(ink); padding: 0 2px; border-radius: 2px; }
+
+/* Freeze page scroll while the dialog is open */
+body.is-search-open { overflow: hidden; }

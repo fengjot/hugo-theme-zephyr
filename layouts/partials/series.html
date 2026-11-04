@@ -1,0 +1,31 @@
+{{- /* Series box — sibling posts sharing this post's `collection` front-matter value.
+       Reuses the matching /collections/<name> page for the series title. Collapsible via
+       native <details>, no JS. Hidden unless the collection page exists and has two or more
+       parts. Sibling order is date-asc via composite orderkey (unix-seconds + permalink
+       tiebreaker) so same-day posts stay deterministic across builds (CONVENTIONS §14). */}}
+{{- $self := . }}
+{{- with .Params.collection }}
+{{- $page := site.GetPage (printf "/collections/%s" .) }}
+{{- $members := where (where site.RegularPages "Section" "posts") "Params.collection" . }}
+{{- $rows := slice }}{{ range $members }}{{ $rows = $rows | append (dict "p" . "ok" (printf "%013d|%s" .Date.Unix .RelPermalink)) }}{{ end }}
+{{- $parts := slice }}{{ range (sort $rows "ok" "asc") }}{{ $parts = $parts | append .p }}{{ end }}
+{{- $total := len $parts }}
+{{- if and $page (gt $total 1) }}
+{{- $cur := 0 }}{{ range $i, $p := $parts }}{{ if eq $p $self }}{{ $cur = (add $i 1) }}{{ end }}{{ end }}
+<details class="series" open>
+  <summary class="series__head">
+    {{ partial "icon.html" "list" }}
+    <span class="series__body">{{ T "seriesOf" }} <b>{{ $page.LinkTitle }}</b> <span>· {{ i18n "seriesParts" (dict "Count" $total) }}</span></span>
+    <span class="series__prog">{{ $cur }} / {{ $total }}</span>
+    <span class="series__caret">{{ partial "icon.html" "chevron-down" }}</span>
+  </summary>
+  <ol class="series__list">
+    {{- range $i, $p := $parts }}
+    <li{{ if eq $p $self }} class="current"{{ end }}>
+      <a href="{{ $p.RelPermalink }}"><span class="series__num">{{ printf "%02d" (add $i 1) }}</span><span class="series__title">{{ $p.LinkTitle }}</span>{{ if eq $p $self }}<span class="series__here">{{ T "seriesHere" }}</span>{{ end }}</a>
+    </li>
+    {{- end }}
+  </ol>
+</details>
+{{- end }}
+{{- end }}

@@ -1,0 +1,48 @@
+/* ============================================================
+   Zephyr · shared decorative palette (tier 3, CONVENTIONS §5).
+   Non-semantic colors reused across SEVERAL components — the accent "rainbow" for
+   category dots and avatar/cover placeholder gradients. Centralized here so they stay
+   single-source instead of being duplicated per component. Values used by only ONE
+   component stay local to that file (e.g. footer's $badge-key-bg); only cross-component
+   decorative colors belong here. One deliberate exception: the scrim/veil family below is
+   kept together even though some members are currently single-use — they are one cohesive
+   group of dark overlays that should be tuned as a set. Decorative colors never flip with
+   data-theme. Extend this file as more components are migrated — do not re-declare a value
+   locally.
+   ============================================================ */
+
+/* Accent blue — 3rd category dot (sidebar/posts) and the cool stop of several
+   placeholder gradients (home covers/thumbs/photos). Distinct from the "blue"
+   rainbow pair below: this is a single solid stop, not a gradient. */
+$decor-blue: #3A6EA5;
+
+/* Placeholder rainbow — light→dark stop pairs painted at 135deg behind avatars,
+   photo thumbs and cover images that have no real artwork yet. Shared verbatim by
+   friends, moments and posts (and home's blue covers) so the same slot always gets
+   the same hue. grad($name) returns the full gradient, keeping the angle
+   single-source too — call it exactly like color($role). */
+$decor-gradients: (
+  blue:   (#5E86B5, #274B73),
+  clay:   (#C97A6D, #9A3F38),   // terracotta
+  green:  (#7BA38C, #3C6E54),
+  gold:   (#CBA36A, #9C7438),
+  violet: (#9B8BC4, #5E4B8B),
+  amber:  (#D8A45E, #9A6A2E),
+);
+
+@function grad($name) {
+  $pair: map-get($decor-gradients, $name);
+  @return linear-gradient(135deg, nth($pair, 1), nth($pair, 2));
+}
+
+/* Photo scrims — a fixed dark veil laid over cover images so white labels stay
+   legible. It must NOT flip with data-theme (a light veil in day mode would wash
+   out the label), so it is decorative, not a semantic token. Base is the dark-theme
+   paper tone; two opacities cover the two call sites. */
+$scrim-soft:   rgba(20, 28, 32, .34);   // category chip on a post cover
+$scrim-strong: rgba(20, 28, 32, .55);   // "+N more" overlay on a photo cell
+
+/* Page veil — a fixed dark dim laid over the whole page behind an open overlay (the mobile
+   nav menu backdrop and the search dialog). Shared by _header and _search so neither inlines
+   its own rgba. Like the scrims it never flips with data-theme (a veil must darken in both). */
+$scrim-veil:   rgba(10, 14, 16, .5);

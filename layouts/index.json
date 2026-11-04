@@ -1,0 +1,17 @@
+{{- /* Per-language search index consumed by assets/js/search.js.
+       Emitted as the JSON output of each language's home page — enable it with
+       [outputs] home = ["html", "rss", "json"] in the site config. Each entry carries
+       title, url, date, tags, and a whitespace-collapsed plain-text body used both for
+       content matching and for building the result snippet. */ -}}
+{{- $docs := slice -}}
+{{- range site.RegularPages -}}
+  {{- $text := .Plain | replaceRE "\\s+" " " | strings.TrimSpace -}}
+  {{- /* date is a machine-readable data field for search.js, deliberately ISO-8601, not i18n */ -}}
+  {{- $docs = $docs | append (dict
+        "title" .Title
+        "url" .RelPermalink
+        "date" (.Date | time.Format "2006-01-02")
+        "tags" (or .Params.tags slice)
+        "text" (truncate 3000 $text)) -}}
+{{- end -}}
+{{- $docs | jsonify -}}

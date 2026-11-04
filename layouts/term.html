@@ -1,0 +1,26 @@
+{{ define "main" }}
+  {{- /* Term page — every page filed under one tag or category. Page hero (its eyebrow
+         auto-labels "Tags"/"Categories" via page-hero) + a post count + the paginated card list
+         (shared post-list partial) + sidebar, matching the /posts/ treatment. This one
+         template catches all tag terms (/tags/<t>/) and category terms (/categories/<t>/). */}}
+  {{ partial "page-hero.html" . }}
+
+  <div class="u-container">
+    <div class="site-layout">
+      <div class="site-layout__main">
+
+        <div class="post-toolbar">
+          <span class="toolbar-hint">{{ i18n "postCount" (dict "Count" (len .Pages)) }}</span>
+        </div>
+
+        {{- $paginator := .Paginate .Pages (partial "get-count.html" (dict "section" "posts" "key" "cardPerPage" "default" 10)) }}
+        <section class="archive">
+          {{ partial "post-list.html" $paginator.Pages }}
+          {{ partial "pager.html" $paginator }}
+        </section>
+
+      </div>
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+{{ end }}

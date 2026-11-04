@@ -1,0 +1,19 @@
+{{- /* Sidebar widget: posts grouped by year, each with a proportional bar (anchors to year bands).
+       Year-band elements live ONLY on /posts/ (card view) and /posts/list/ (list view) — every
+       other page carrying this sidebar needs the anchor prefixed with the timeline URL so the
+       jump actually lands on a year-band, instead of resolving to nothing on the current page. */}}
+{{- with where site.RegularPages "Section" "posts" }}
+{{- $groups := .GroupByDate "2006" }}
+{{- $max := 1 }}{{ range $groups }}{{ if gt (len .Pages) $max }}{{ $max = len .Pages }}{{ end }}{{ end }}
+{{- $inPosts := and (eq $.Kind "section") (eq $.Section "posts") }}
+{{- $base := cond $inPosts "" ("/posts/" | relLangURL) }}
+<div class="widget">
+  <div class="widget__title">{{ partial "icon.html" "calendar" }}<span>{{ T "byYear" }}</span></div>
+  <ul class="yearjump">
+    {{- range $groups }}
+    {{- $n := len .Pages }}
+    <li><a href="{{ $base }}#y{{ .Key }}"><span class="yearjump__year">{{ .Key }}</span><span class="yearjump__track"><i style="width:{{ math.Round (mul (div (float $n) (float $max)) 100) }}%"></i></span><span class="yearjump__count">{{ $n }}</span></a></li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}

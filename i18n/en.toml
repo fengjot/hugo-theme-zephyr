@@ -1,0 +1,274 @@
+# UI strings — English. Keys match menu identifiers and shared labels.
+[home]
+other = "Home"
+[posts]
+other = "Posts"
+[moments]
+other = "Moments"
+[friends]
+other = "Friends"
+[collections]
+other = "Collections"
+[about]
+other = "About"
+[guestbook]
+other = "Guestbook"
+
+# Author signature (shown in footer)
+[signature]
+other = "Come and go as a free wind; we meet when we are meant to"
+
+# Footer ICP badge label (key part of the shield)
+[footerICP]
+other = "ICP"
+
+# Post / list
+[readMore]
+other = "Read"
+
+# Home sections ([collections] is defined above, reused here)
+[featured]
+other = "Featured"
+[latest]
+other = "Latest"
+[seeAll]
+other = "See all"
+[collectionCount]
+one = "{{ .Count }} post"
+other = "{{ .Count }} posts"
+
+# Sidebar
+[tags]
+other = "Tags"
+[categories]
+other = "Categories"
+# Term-page signature (third line on tag / category landing banners)
+[tagsHeroSub]
+other = "Gathered by name — scattered notes, one thread to follow"
+[categoriesHeroSub]
+other = "Filed by kind — each category a throughline"
+[notice]
+other = "Notice"
+[siteInfo]
+other = "Site"
+[words]
+other = "Words"
+[updated]
+other = "Updated"
+
+# Header tools
+[menu]
+other = "Menu"
+[toggleTheme]
+other = "Toggle theme"
+[search]
+other = "Search"
+[searchPlaceholder]
+other = "Search posts, tags, moments…"
+[searchClose]
+other = "Close"
+[searchHint]
+other = "Type keywords to search; separate words with spaces (titles match first)"
+[searchLoading]
+other = "Loading index…"
+[searchNoResults]
+other = "No matches found"
+[searchError]
+other = "Could not load the search index"
+[scrollDown]
+other = "Scroll down"
+[skipToContent]
+other = "Skip to content"
+
+# Language switch — the chip shows the CURRENT page language ("you are here"); the aria
+# announces the destination, spoken in the destination's language (this page switches to
+# Chinese, so the value is the Chinese phrase — that is why a ZH string lives in this file).
+[langSelfShort]
+other = "EN"
+[langSwitchAria]
+other = "切换到中文"
+
+# Posts list page
+[timeline]
+other = "Timeline"
+[byYear]
+other = "By Year"
+[allTag]
+other = "All"
+[moreTags]
+other = "More"
+[view]
+other = "View"
+[cardView]
+other = "Card view"
+[listView]
+other = "List view"
+[postCount]
+one = "{{ .Count }} post"
+other = "{{ .Count }} posts"
+[categoryCount]
+one = "{{ .Count }} category"
+other = "{{ .Count }} categories"
+[termCount]
+other = "{{ .Count }} {{ .Noun }}"
+[notFoundEyebrow]
+other = "Zephyr · Lost"
+[notFoundTitle]
+other = "This page blew away"
+[notFoundText]
+other = """
+The letter you were after isn't here.
+Head back home, or browse the timeline."""
+[backHome]
+other = "Back home"
+[browsePosts]
+other = "Browse posts"
+[viewAll]
+other = "View all"
+[viewAllN]
+other = "All {{ .Count }}"
+[pagination]
+other = "Pagination"
+[prevPage]
+other = "Previous"
+[nextPage]
+other = "Next"
+[pageN]
+other = "Page {{ .N }}"
+
+# Moments page
+[allMoments]
+other = "All moments"
+[momentsHint]
+one = "{{ .Count }} jot · newest first"
+other = "{{ .Count }} jots · newest first"
+[calendar]
+other = "Calendar"
+[calendarAria]
+other = "Weekly moment frequency over the past year"
+[calendarNote]
+one = "{{ .Count }} jot this year · each cell = one week"
+other = "{{ .Count }} jots this year · each cell = one week"
+[now]
+other = "Now"
+
+# Month names (for the moments feed dividers and calendar axis)
+[month1]
+other = "January"
+[month2]
+other = "February"
+[month3]
+other = "March"
+[month4]
+other = "April"
+[month5]
+other = "May"
+[month6]
+other = "June"
+[month7]
+other = "July"
+[month8]
+other = "August"
+[month9]
+other = "September"
+[month10]
+other = "October"
+[month11]
+other = "November"
+[month12]
+other = "December"
+
+# Single-post reading page
+[contents]
+other = "Contents"
+[breadcrumb]
+other = "Breadcrumb"
+[publishedOn]
+other = "Published"
+[updatedOn]
+other = "Updated"
+[prevPost]
+other = "Previous"
+[nextPost]
+other = "Next"
+[backToTop]
+other = "Back to top"
+[focusMode]
+other = "Focus mode"
+[aboutMore]
+other = "More about me"
+[articleTags]
+other = "Tags"
+[copy]
+other = "Copy code"
+[tapToCopy]
+other = "Tap to copy"
+[copied]
+other = "Copied"
+[seriesOf]
+other = "Part of"
+[seriesParts]
+one = "{{ .Count }} part"
+other = "{{ .Count }} parts"
+[seriesHere]
+other = "Now"
+[comments]
+other = "Comments"
+[commentsPlaceholder]
+other = "Comments mount · enable by configuring Giscus or Waline"
+
+# Friends page
+[friendCount]
+one = "{{ .Count }} site"
+other = "{{ .Count }} sites"
+[linkExchange]
+other = "Exchange a letter"
+[applyTitle]
+other = "Swap links?"
+[applyIntro]
+other = "Add my link first, then tell me yours below or by email. I favor original, actively-updated, ad-free personal sites."
+[applyName]
+other = "Name"
+[applyUrl]
+other = "URL"
+[applyAvatar]
+other = "Avatar"
+[applyDesc]
+other = "Description"
+[applyKeywords]
+other = "Keywords"
+[friendsOverview]
+other = "Overview"
+[friendsTotal]
+other = "Total"
+[friendsGroups]
+other = "Groups"
+[friendsLatest]
+other = "Latest"
+[criteria]
+other = "Criteria"
+
+# About page
+[getInTouch]
+other = "Get in touch"
+
+# Guestbook page
+[messages]
+other = "Messages"
+
+# Long date format (Go layout)
+[dateLongFmt]
+other = "January 2, 2006"
+
+# Short date format (Go layout) — compact numeric form for dates in lists and cards
+[dateShortFmt]
+other = "2006-01-02"
+
+# Compact month-day format (Go layout) — keep it short (≤5 chars): it sits in the
+# fixed-width moments gutter, so a longer value would break the layout
+[dateCompactFmt]
+other = "01-02"
+
+# Carousel dot aria-label template; carousel.js replaces {n} with the slide number
+[slideN]
+other = "Slide {n}"

@@ -1,0 +1,267 @@
+# UI strings — Chinese. Keys match menu identifiers and shared labels.
+[home]
+other = "首页"
+[posts]
+other = "文章"
+[moments]
+other = "手记"
+[friends]
+other = "友邻"
+[collections]
+other = "合集"
+[about]
+other = "关于"
+[guestbook]
+other = "留言"
+
+# Author signature (shown in footer)
+[signature]
+other = "来去皆是自由风，该相逢时自相逢"
+
+# Footer ICP badge label (key part of the shield)
+[footerICP]
+other = "备案"
+
+# Post / list
+[readMore]
+other = "阅读全文"
+
+# Home sections ([collections] is defined above, reused here)
+[featured]
+other = "精选"
+[latest]
+other = "最新"
+[seeAll]
+other = "全部"
+[collectionCount]
+other = "{{ .Count }} 篇"
+
+# Sidebar
+[tags]
+other = "标签"
+[categories]
+other = "分类"
+# Term-page signature (third line on tag / category landing banners)
+[tagsHeroSub]
+other = "循名而拾——同一枚标签，收拢散落的字"
+[categoriesHeroSub]
+other = "以类相从——每一格，都是一条主线"
+[notice]
+other = "公告"
+[siteInfo]
+other = "网站信息"
+[words]
+other = "全站字数"
+[updated]
+other = "最后更新"
+
+# Header tools
+[menu]
+other = "菜单"
+[toggleTheme]
+other = "切换深浅主题"
+[search]
+other = "搜索"
+[searchPlaceholder]
+other = "搜索文章、标签、手记…"
+[searchClose]
+other = "关闭"
+[searchHint]
+other = "输入关键词开始搜索，多个词用空格分隔（标题优先匹配）"
+[searchLoading]
+other = "正在加载索引…"
+[searchNoResults]
+other = "没有找到相关内容"
+[searchError]
+other = "搜索索引加载失败"
+[scrollDown]
+other = "向下浏览"
+[skipToContent]
+other = "跳到正文"
+
+# Language switch — the chip shows the CURRENT page language ("you are here"); the aria
+# announces the destination, spoken in the destination's language (this page switches to
+# English, so the value is the English phrase — that is why an EN string lives in this file).
+[langSelfShort]
+other = "中"
+[langSwitchAria]
+other = "Switch to English"
+
+# Posts list page
+[timeline]
+other = "时间轴"
+[byYear]
+other = "按年浏览"
+[allTag]
+other = "全部"
+[moreTags]
+other = "更多标签"
+[view]
+other = "视图"
+[cardView]
+other = "卡片视图"
+[listView]
+other = "列表视图"
+[postCount]
+other = "{{ .Count }} 篇"
+[categoryCount]
+other = "共 {{ .Count }} 个分类"
+[termCount]
+other = "共 {{ .Count }} 个{{ .Noun }}"
+[notFoundEyebrow]
+other = "笺 · 迷途"
+[notFoundTitle]
+other = "这一页被风吹走了"
+[notFoundText]
+other = """
+你要找的那张笺页不在这里了。
+回首页看看，或去文章时间轴翻翻。"""
+[backHome]
+other = "回到首页"
+[browsePosts]
+other = "文章时间轴"
+[viewAll]
+other = "查看全部"
+[viewAllN]
+other = "查看全部 {{ .Count }} 篇"
+[pagination]
+other = "分页"
+[prevPage]
+other = "上一页"
+[nextPage]
+other = "下一页"
+[pageN]
+other = "第 {{ .N }} 页"
+
+# Moments page
+[allMoments]
+other = "全部手记"
+[momentsHint]
+other = "共 {{ .Count }} 条 · 按时间倒序"
+[calendar]
+other = "手记日历"
+[calendarAria]
+other = "近一年每周手记频率"
+[calendarNote]
+other = "近一年记录 {{ .Count }} 条 · 每格为一周"
+[now]
+other = "今"
+
+# Month names (for the moments feed dividers and calendar axis)
+[month1]
+other = "一月"
+[month2]
+other = "二月"
+[month3]
+other = "三月"
+[month4]
+other = "四月"
+[month5]
+other = "五月"
+[month6]
+other = "六月"
+[month7]
+other = "七月"
+[month8]
+other = "八月"
+[month9]
+other = "九月"
+[month10]
+other = "十月"
+[month11]
+other = "十一月"
+[month12]
+other = "十二月"
+
+# Single-post reading page
+[contents]
+other = "目录"
+[breadcrumb]
+other = "面包屑"
+[publishedOn]
+other = "发表于"
+[updatedOn]
+other = "更新于"
+[prevPost]
+other = "上一篇"
+[nextPost]
+other = "下一篇"
+[backToTop]
+other = "回到顶部"
+[focusMode]
+other = "专注模式"
+[aboutMore]
+other = "了解更多"
+[articleTags]
+other = "本文标签"
+[copy]
+other = "复制代码"
+[tapToCopy]
+other = "点击复制"
+[copied]
+other = "已复制"
+[seriesOf]
+other = "本文属于"
+[seriesParts]
+other = "共 {{ .Count }} 篇"
+[seriesHere]
+other = "当前"
+[comments]
+other = "评论"
+[commentsPlaceholder]
+other = "评论区 · 在配置中接入 Giscus 或 Waline 即可启用"
+
+# Friends page
+[friendCount]
+other = "{{ .Count }} 站"
+[linkExchange]
+other = "留言交换"
+[applyTitle]
+other = "想交换友链？"
+[applyIntro]
+other = "先把我加上，再在下方留言或邮件告诉我你的信息。优先收录原创、长期更新、无广告的个人站。"
+[applyName]
+other = "站点名称"
+[applyUrl]
+other = "站点链接"
+[applyAvatar]
+other = "头像"
+[applyDesc]
+other = "站点描述"
+[applyKeywords]
+other = "关键词"
+[friendsOverview]
+other = "友邻概览"
+[friendsTotal]
+other = "友链总数"
+[friendsGroups]
+other = "分组"
+[friendsLatest]
+other = "最近新增"
+[criteria]
+other = "收录原则"
+
+# About page
+[getInTouch]
+other = "捎个口信"
+
+# Guestbook page
+[messages]
+other = "留言板"
+
+# Long date format (Go layout) — numeric month avoids month-name localization issues
+[dateLongFmt]
+other = "2006年1月2日"
+
+# Short date format (Go layout) — compact numeric form for dates in lists and cards
+[dateShortFmt]
+other = "2006-01-02"
+
+# Compact month-day format (Go layout) — keep it short (≤5 chars): it sits in the
+# fixed-width moments gutter, so a longer value would break the layout
+[dateCompactFmt]
+other = "01-02"
+
+# Carousel dot aria-label template; carousel.js replaces {n} with the slide number
+[slideN]
+other = "第 {n} 张"

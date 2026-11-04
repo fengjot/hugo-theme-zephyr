@@ -1,0 +1,59 @@
+{{ define "main" }}
+  {{- /* Posts · categories view: one cluster per category — header + horizontal preview cards */}}
+  {{ partial "page-hero.html" . }}
+
+  <div class="u-container">
+    <div class="site-layout">
+      <div class="site-layout__main">
+
+        {{- /* View toolbar — timeline/categories (no density switch in the categories view)
+               Nav semantics (see posts/section.html for the rationale). */}}
+        <div class="post-toolbar">
+          <nav class="seg" aria-label="{{ T "posts" }}">
+            <a class="seg__btn" href="{{ "/posts/" | relLangURL }}">{{ partial "icon.html" "clock" }}<span>{{ T "timeline" }}</span></a>
+            <a class="seg__btn" aria-current="page" href="{{ .RelPermalink }}">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></a>
+          </nav>
+          <span class="toolbar-hint">{{ i18n "categoryCount" (dict "Count" (len site.Taxonomies.categories)) }}</span>
+        </div>
+
+        {{ partial "tagbar.html" . }}
+
+        {{- /* One section per category, most-used first; preview a few posts then link to the term page */}}
+        {{- $preview := partial "get-count.html" (dict "section" "posts" "key" "categoryPreview" "default" 6) }}
+        <section class="cats">
+          {{- range site.Taxonomies.categories.ByCount }}
+          {{- $term := .Page }}{{ $count := .Count }}
+          <article class="catsec">
+            <div class="catsec__head">
+              <span class="catsec__dot" aria-hidden="true"></span>
+              <h2 class="catsec__name">{{ $term.Title }}</h2>
+              <span class="catsec__count">{{ i18n "postCount" (dict "Count" $count) }}</span>
+              <span class="catsec__line" aria-hidden="true"></span>
+              <a class="catsec__all" href="{{ $term.RelPermalink }}">{{ T "viewAll" }} →</a>
+            </div>
+            {{- with $term.Description }}<p class="catsec__desc">{{ . }}</p>{{ end }}
+            <div class="cardrow" data-dragscroll>
+              {{- range first $preview $term.Pages }}
+              <a class="mcard" href="{{ .RelPermalink }}">
+                <div class="mcard__img" aria-hidden="true"{{ with .Params.cover }} style="background-image:url('{{ . | relURL }}')"{{ end }}></div>
+                <div class="mcard__body">
+                  <span class="mcard__date">{{ .Date | time.Format (i18n "dateShortFmt") }}</span>
+                  <h3>{{ .Title }}</h3>
+                </div>
+              </a>
+              {{- end }}
+              {{- if gt $count $preview }}
+              <a class="mcard mcard--more" href="{{ $term.RelPermalink }}">
+                <span class="mcard__more">{{ partial "icon.html" "arrow-right" }}<span>{{ i18n "viewAllN" (dict "Count" $count) }}</span></span>
+              </a>
+              {{- end }}
+            </div>
+          </article>
+          {{- end }}
+        </section>
+
+      </div>
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+{{ end }}

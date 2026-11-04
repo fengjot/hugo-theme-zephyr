@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{- /* Generic section fallback — page hero, this section's own content, then its child
+         pages as cards. Only catches sections with no bespoke template (posts/moments/
+         collections/about/… each have their own), so a theme user who adds a new section
+         still gets a styled, on-brand page instead of a bare skeleton. */}}
+  {{ partial "page-hero.html" . }}
+
+  <div class="u-container">
+    <div class="site-layout">
+      <div class="site-layout__main">
+        {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+        {{- with .RegularPages }}
+        <section class="archive">
+          {{ partial "post-list.html" . }}
+        </section>
+        {{- end }}
+      </div>
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+{{ end }}

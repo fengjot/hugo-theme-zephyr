@@ -1,0 +1,19 @@
+{{- /* Sidebar widget: tag cloud — the most-used tags are emphasized by weight, not size.
+       Composite orderkey for deterministic count-desc / name-asc (CONVENTIONS §14). */}}
+{{- with site.Taxonomies.tags }}
+{{- $rows := slice }}
+{{- range . }}
+  {{- $rows = $rows | append (dict "page" .Page "count" .Count "orderkey" (printf "%08d|%s" (sub 100000000 .Count) .Page.Title)) }}
+{{- end }}
+{{- $tags := first 16 (sort $rows "orderkey" "asc") }}
+{{- $max := 1 }}{{ range $tags }}{{ if gt .count $max }}{{ $max = .count }}{{ end }}{{ end }}
+<div class="widget">
+  <div class="widget__title">{{ partial "icon.html" "tag" }}<span>{{ T "tags" }}</span></div>
+  <div class="tagw">
+    {{- range $tags }}
+    {{- $lvl := add 1 (int (math.Floor (mul (div (float .count) (float $max)) 4))) }}
+    <a class="tagw__tag tagw__tag--l{{ $lvl }}" href="{{ .page.RelPermalink }}">{{ .page.Title }}<sup>{{ .count }}</sup></a>
+    {{- end }}
+  </div>
+</div>
+{{- end }}

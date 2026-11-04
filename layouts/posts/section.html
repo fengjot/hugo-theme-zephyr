@@ -1,0 +1,44 @@
+{{ define "main" }}
+  {{- /* Posts · timeline (card view): page hero + toolbar + tag filter + year-grouped cards + pager */}}
+  {{ partial "page-hero.html" . }}
+
+  <div class="u-container">
+    <div class="site-layout">
+      <div class="site-layout__main">
+
+        {{- /* View toolbar — timeline/categories + card/list density. Separate URLs, no JS needed.
+               These are view-switcher links (each target is its own page), so `<nav>` with
+               aria-current="page" is the correct semantic — not ARIA tabs (which need a matching
+               tabpanel + JS focus management). */}}
+        <div class="post-toolbar">
+          <nav class="seg" aria-label="{{ T "posts" }}">
+            <a class="seg__btn" aria-current="page" href="{{ .RelPermalink }}">{{ partial "icon.html" "clock" }}<span>{{ T "timeline" }}</span></a>
+            <a class="seg__btn" href="{{ "/categories/" | relLangURL }}">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></a>
+          </nav>
+          <div class="density" role="group" aria-label="{{ T "view" }}">
+            <span class="density__btn" aria-current="page" aria-label="{{ T "cardView" }}">{{ partial "icon.html" "cards" }}</span>
+            <a class="density__btn" href="{{ "/posts/list/" | relLangURL }}" aria-label="{{ T "listView" }}">{{ partial "icon.html" "list" }}</a>
+          </div>
+        </div>
+
+        {{ partial "tagbar.html" . }}
+
+        {{- /* Archive — paginate regular posts (excludes sub-sections like /list/), then group by year */}}
+        {{- $paginator := .Paginate .RegularPages (partial "get-count.html" (dict "section" "posts" "key" "cardPerPage" "default" 10)) }}
+        <section class="archive">
+          {{- range $paginator.Pages.GroupByDate "2006" }}
+          <div class="year-band" id="y{{ .Key }}">
+            <span class="year-band__num">{{ .Key }}</span>
+            <span class="year-band__line" aria-hidden="true"></span>
+            <span class="year-band__count">{{ i18n "postCount" (dict "Count" (len .Pages)) }}</span>
+          </div>
+          {{ partial "post-list.html" .Pages }}
+          {{- end }}
+          {{ partial "pager.html" $paginator }}
+        </section>
+
+      </div>
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+{{ end }}

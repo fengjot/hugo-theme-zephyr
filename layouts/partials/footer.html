@@ -1,0 +1,25 @@
+{{- /* Site footer: optional tagline · copyright · tech badges, in a centered column.
+       The tagline is its own param, deliberately separate from the personal signature;
+       badges are per-language. See [params.footer] + footerTagline / footerBadges.
+       `[params.footer]` may be absent entirely — `default dict` keeps index lookups safe. */}}
+{{- $author := site.Params.author | default site.Title }}
+{{- $f := site.Params.footer | default dict }}
+{{- $start := int (index $f "since" | default now.Year) }}
+{{- $now := now.Year }}
+{{- $years := cond (lt $start $now) (printf "%d–%d" $start $now) (printf "%d" $now) }}
+{{- $icp := index $f "icp" }}
+{{- $badges := site.Params.footerBadges }}
+<div class="site-footer__inner u-container">
+  {{- with site.Params.footerTagline }}<p class="site-footer__sign">{{ . }}</p>{{ end }}
+  <p class="site-footer__copy">© {{ $years }} · <b>{{ $author }}</b></p>
+  {{- if or $badges $icp }}
+  <div class="footer-badges">
+    {{- range $badges }}
+    {{- if .url }}<a class="badge{{ with .tone }} badge--{{ . }}{{ end }}" href="{{ .url }}" rel="noopener"><span class="badge__k">{{ .label }}</span><span class="badge__v">{{ .text }}</span></a>{{ else }}<span class="badge{{ with .tone }} badge--{{ . }}{{ end }}"><span class="badge__k">{{ .label }}</span><span class="badge__v">{{ .text }}</span></span>{{ end }}
+    {{- end }}
+    {{- with $icp }}
+    <a class="badge badge--icp" href="https://beian.miit.gov.cn/" rel="noopener"><span class="badge__k">{{ T "footerICP" }}</span><span class="badge__v">{{ . }}</span></a>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>

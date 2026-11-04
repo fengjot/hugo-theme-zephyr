@@ -1,0 +1,86 @@
+{{- /* Document <head> body: charset/viewport/color-scheme, title, SEO block (description,
+       canonical, OpenGraph, Twitter Card, hreflang alternates, RSS alternate, article
+       timestamps for regular pages), optional favicon, an inline FOUC guard that applies
+       the saved theme before first paint, then the self-hosted web fonts, the
+       fingerprinted stylesheet and script via head/fonts.html + head/css.html + head/js.html.
+
+       Description cascade: page.Description → truncated plainified page.Summary → site.Params.description.
+       og:image cascade:    page.Params.cover → first of page.Params.images → site.Params.avatar → site.Params.ogImage.
+       Both cascades are wrapped in `with`, so a missing value simply omits the tag rather
+       than emitting an empty attribute. */ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+{{- with site.Params.author }}
+<meta name="author" content="{{ . }}">
+{{- end }}
+{{- $desc := .Description | default (.Summary | plainify | truncate 160) | default site.Params.description }}
+{{- with $desc }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- $img := "" }}
+{{- with .Params.cover }}{{ $img = . }}
+{{- else }}{{ with .Params.images }}{{ $img = index . 0 }}
+{{- else }}{{ with site.Params.avatar }}{{ $img = . }}
+{{- else }}{{ with site.Params.ogImage }}{{ $img = . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- $ogTitle := cond .IsHome site.Title .Title }}
+{{- $ogLocale := cond (eq site.Language.Lang "zh-cn") "zh_CN" "en_US" }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $ogTitle }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $desc }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+{{- with $img }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- end }}
+<meta property="og:locale" content="{{ $ogLocale }}">
+<meta name="twitter:card" content="{{ if $img }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $ogTitle }}">
+{{- with $desc }}
+<meta name="twitter:description" content="{{ . }}">
+{{- end }}
+{{- with $img }}
+<meta name="twitter:image" content="{{ . | absURL }}">
+{{- end }}
+{{- if .IsPage }}
+{{- with .Date }}
+<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- with .Lastmod }}
+<meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- with .Params.tags }}
+{{- range first 5 . }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+{{- end }}
+{{- /* hreflang alternates — one per translation (including self). x-default points to
+       self: valid per Google's docs when the site has no language-picker landing page,
+       and avoids depending on config internals to identify the default language. */}}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- /* RSS alternate — advertise only the RSS flavor of the current page, not JSON.
+       OutputFormat objects carry no .Title, so reuse $ogTitle computed above. */}}
+{{- range .AlternativeOutputFormats }}
+{{- if eq .MediaType.SubType "rss" }}
+<link rel="alternate" type="{{ .MediaType }}" title="{{ $ogTitle }} RSS" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- with site.Params.favicon }}
+<link rel="icon" href="{{ . | relURL }}"{{ if strings.HasSuffix . ".svg" }} type="image/svg+xml"{{ end }}>
+{{- end }}
+{{- /* FOUC guard: apply saved theme before first paint. Whitelisted so a tampered
+       localStorage value cannot inject an arbitrary data-theme attribute. */}}
+<script>
+(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+{{ partialCached "head/fonts.html" . }}
+{{ partialCached "head/css.html" . }}
+{{ partialCached "head/js.html" . }}

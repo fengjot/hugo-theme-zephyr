@@ -1,0 +1,20 @@
+/* ============================================================
+   Zephyr · notfound — the 404 page. A calm centered composition in
+   the theme's "wind letter" language: an oversized 404 numeral in the
+   display serif, a seal-red eyebrow, a two-line note, the shared
+   wind-divider motif, then two pill CTAs (home + posts timeline).
+   It's a non-bleed page, so baseof already centers it inside
+   .u-container.page under the solid header. Colors / spacing / type
+   come only from tokens (CONVENTIONS §5) — no magic values here.
+   ============================================================ */
+.notfound { max-width: 40rem; margin-inline: auto; padding-block: var(--s8) var(--s9); display: flex; flex-direction: column; align-items: center; gap: var(--s4); text-align: center; }
+.notfound__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: color(seal); }
+.notfound__code { font-size: var(--fs-4xl); line-height: 1; font-weight: 800; letter-spacing: .04em; color: color(wind); margin: 0; }
+.notfound__title { font-size: var(--fs-2xl); color: color(ink); }
+/* pre-line honours the hard newline inside the multi-line notFoundText i18n value */
+.notfound__text { font-family: var(--font-sans); font-size: var(--fs-md); color: color(ink-soft); max-width: 32rem; white-space: pre-line; }
+.notfound .wind-divider { margin-block: var(--s2); color: color(wind); }
+.notfound__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s2); }
+.notfound__btn { display: inline-flex; align-items: center; gap: var(--s2); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; color: color(ink-soft); background: color(surface); border: 1px solid color(border); padding: 10px var(--s5); border-radius: var(--r-pill); transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease); }
+.notfound__btn svg { width: 16px; height: 16px; }
+.notfound__btn:hover { color: color(on-accent); background: color(wind-deep); border-color: color(wind-deep); text-decoration: none; transform: translateY(-2px); }

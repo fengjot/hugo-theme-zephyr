@@ -1,0 +1,20 @@
+{{- /* Sidebar widget: moments activity heatmap — last 52 weeks, each cell colored by that week's count. */}}
+{{- $moments := where site.RegularPages "Section" "moments" }}
+{{- $now := now }}
+<div class="widget heatmap-w">
+  <div class="widget__title">{{ partial "icon.html" "calendar" }}<span>{{ T "calendar" }}</span></div>
+  <div class="heatmap" role="img" aria-label="{{ T "calendarAria" }}">
+    {{- range $w := seq 52 }}
+    {{- $end := $now.AddDate 0 0 (mul (sub $w 52) 7) }}
+    {{- $start := $end.AddDate 0 0 -7 }}
+    {{- $n := len (where (where $moments "Date" "ge" $start) "Date" "lt" $end) }}
+    <span class="hm" data-l="{{ cond (ge $n 4) 4 $n }}"></span>
+    {{- end }}
+  </div>
+  <div class="heatmap__months">
+    <span>{{ i18n (printf "month%d" (int ($now.AddDate 0 -12 0).Month)) }}</span>
+    <span>{{ i18n (printf "month%d" (int ($now.AddDate 0 -6 0).Month)) }}</span>
+    <span>{{ T "now" }}</span>
+  </div>
+  <p class="heatmap__note">{{ i18n "calendarNote" (dict "Count" (len $moments)) }}</p>
+</div>

@@ -1,0 +1,51 @@
+{{- /* Comments — opt-in mount, reusable on any page. Pass a dict of { heading } (optional;
+       defaults to T "comments").
+       A provider's external script loads only when enabled with a provider set, so nothing
+       external loads by default. Credentials come from [params.comments].
+
+       Required keys per provider (missing any of them downgrades the section to the
+       configure-me placeholder instead of silently emitting an empty embed):
+         giscus — repo, repoId, category, categoryId
+         waline — serverURL
+
+       Language: params.comments.lang overrides the built-in zh-cn → "zh-CN" / else → "en"
+       fallback; extend the map when adding more languages, or set the param explicitly. */}}
+{{- $heading := .heading | default (T "comments") }}
+{{- $comments := site.Params.comments }}
+{{- if and $comments $comments.enable }}
+  {{- $lang := $comments.lang | default (cond (eq site.Language.Lang "zh-cn") "zh-CN" "en") }}
+  {{- $ready := false }}
+  {{- if eq $comments.provider "giscus" }}
+    {{- $g := $comments.giscus }}
+    {{- if and $g $g.repo $g.repoId $g.category $g.categoryId }}{{ $ready = true }}{{ end }}
+  {{- else if eq $comments.provider "waline" }}
+    {{- $w := $comments.waline }}
+    {{- if and $w $w.serverURL }}{{ $ready = true }}{{ end }}
+  {{- end }}
+<section class="comments" id="comments" aria-label="{{ $heading }}">
+  <h2 class="comments__title">{{ $heading }}</h2>
+  {{- if not $ready }}
+    <p class="comments__placeholder">{{ T "commentsPlaceholder" }}</p>
+  {{- else if eq $comments.provider "giscus" }}
+    {{- $g := $comments.giscus }}
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ $g.repo }}" data-repo-id="{{ $g.repoId }}"
+      data-category="{{ $g.category }}" data-category-id="{{ $g.categoryId }}"
+      data-mapping="{{ $g.mapping | default "pathname" }}"
+      data-reactions-enabled="{{ $g.reactions | default "1" }}"
+      data-input-position="{{ $g.inputPosition | default "top" }}"
+      data-theme="{{ $g.theme | default "preferred_color_scheme" }}"
+      data-lang="{{ $g.lang | default $lang }}"
+      crossorigin="anonymous" async></script>
+  {{- else if eq $comments.provider "waline" }}
+    {{- $w := $comments.waline }}
+    <link rel="stylesheet" href="{{ $w.cssURL | default "https://unpkg.com/@waline/client@v3.3.2/dist/waline.css" }}">
+    <div id="waline" data-server-url="{{ $w.serverURL }}" data-lang="{{ $w.lang | default $lang }}"></div>
+    <script type="module">
+      import { init } from '{{ $w.jsURL | default "https://unpkg.com/@waline/client@v3.3.2/dist/waline.js" }}';
+      var el = document.getElementById('waline');
+      init({ el: '#waline', serverURL: el.dataset.serverUrl, lang: el.dataset.lang });
+    </script>
+  {{- end }}
+</section>
+{{- end }}

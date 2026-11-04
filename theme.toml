@@ -1,0 +1,15 @@
+# Theme metadata for themes.gohugo.io
+name = "Zephyr"
+license = "MIT"
+licenselink = "https://github.com/fengjot/hugo-theme-zephyr/blob/main/LICENSE"
+description = "A bilingual personal blog theme with a Chinese-ink aesthetic — wind & letter, light/dark."
+homepage = "https://github.com/fengjot/hugo-theme-zephyr"
+min_version = "0.161.1"
+
+tags = ["blog", "personal", "multilingual", "dark-mode", "minimal", "clean", "chinese"]
+features = ["i18n", "dark-mode", "responsive", "taxonomy", "syntax-highlighting"]
+
+[author]
+  name = "风笺客"
+  email = "sandubaikai@163.com"
+  homepage = "https://github.com/fengjot"

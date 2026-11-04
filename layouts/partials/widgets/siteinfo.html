@@ -1,0 +1,8 @@
+{{- /* Sidebar widget: site stats — post count, total words, last updated */}}
+{{- $words := 0 }}{{ range site.RegularPages }}{{ $words = add $words .WordCount }}{{ end }}
+<div class="widget statlist">
+  <div class="widget__title">{{ partial "icon.html" "bars" }}<span>{{ T "siteInfo" }}</span></div>
+  <div><span>{{ T "posts" }}</span><b>{{ len (where site.RegularPages "Section" "posts") }}</b></div>
+  <div><span>{{ T "words" }}</span><b>{{ $words }}</b></div>
+  <div><span>{{ T "updated" }}</span><b>{{ site.Lastmod | time.Format (i18n "dateShortFmt") }}</b></div>
+</div>

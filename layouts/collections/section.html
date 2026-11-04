@@ -1,0 +1,39 @@
+{{ define "main" }}
+  {{- /* Collections landing — the full bookshelf: every collection page (ordered by weight)
+         as a cover card, reusing the home shelf markup so the two views stay in sync. Page
+         hero on top, a count hint, then the drag-scrollable shelf. Bespoke to the
+         "collections" section; the root section.html stays a plain fallback for other sections. */}}
+  {{ partial "page-hero.html" . }}
+
+  <div class="u-container">
+    <div class="site-layout">
+      <div class="site-layout__main">
+        {{- with where site.RegularPages "Section" "collections" }}
+        <div class="post-toolbar">
+          <span class="toolbar-hint">{{ i18n "termCount" (dict "Count" (len .) "Noun" (T "collections")) }}</span>
+        </div>
+        <section class="collections">
+          {{- /* Hidden section heading keeps the h1 → h2 → h3 hierarchy for AT users;
+                 the page-hero already shows the collection title, so this h2 is a
+                 structural marker only (mirrors the home carousel's hidden-heading treatment). */}}
+          <h2 class="visually-hidden">{{ T "collections" }}</h2>
+          <div class="shelf" data-dragscroll>
+            {{- range .ByWeight }}
+            <a class="coll" href="{{ .RelPermalink }}">
+              <div class="coll__cover" aria-hidden="true"{{ with .Params.cover }} style="background-image:url('{{ . | relURL }}')"{{ end }}>
+                {{- $n := partial "collection-count.html" . }}{{- if $n }}<span class="coll__count">{{ i18n "collectionCount" (dict "Count" $n) }}</span>{{- end }}
+              </div>
+              <div class="coll__body">
+                <h3 class="coll__title">{{ .Title }}</h3>
+                <p class="coll__desc">{{ .Summary | plainify }}</p>
+              </div>
+            </a>
+            {{- end }}
+          </div>
+        </section>
+        {{- end }}
+      </div>
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+{{ end }}

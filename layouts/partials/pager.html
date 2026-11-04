@@ -1,0 +1,14 @@
+{{- /* Pagination — prev · page numbers · next. Takes a paginator (Pager). Hidden for single-page lists. */}}
+{{- $p := . }}
+{{- if gt $p.TotalPages 1 }}
+<nav class="pager" aria-label="{{ T "pagination" }}">
+  {{- if $p.HasPrev }}<a class="pager__nav" href="{{ $p.Prev.URL | relURL }}" aria-label="{{ T "prevPage" }}">{{ partial "icon.html" "chevron-left" }}</a>
+  {{- else }}<span class="pager__nav is-disabled" aria-hidden="true">{{ partial "icon.html" "chevron-left" }}</span>{{ end }}
+  {{- range $p.Pagers }}
+    {{- if eq .PageNumber $p.PageNumber }}<span class="is-current" aria-current="page">{{ .PageNumber }}</span>
+    {{- else }}<a href="{{ .URL | relURL }}" aria-label="{{ i18n "pageN" (dict "N" .PageNumber) }}">{{ .PageNumber }}</a>{{ end }}
+  {{- end }}
+  {{- if $p.HasNext }}<a class="pager__nav" href="{{ $p.Next.URL | relURL }}" aria-label="{{ T "nextPage" }}">{{ partial "icon.html" "chevron-right" }}</a>
+  {{- else }}<span class="pager__nav is-disabled" aria-hidden="true">{{ partial "icon.html" "chevron-right" }}</span>{{ end }}
+</nav>
+{{- end }}

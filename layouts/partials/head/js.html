@@ -1,0 +1,18 @@
+{{- /* Script pipeline: bundle the ESM entry (assets/js/main.js, which imports the small
+       per-behavior modules) with js.Build, then minify + fingerprint in production; dev
+       keeps linked source maps and skips minify for readable debugging. */ -}}
+{{- with resources.Get "js/main.js" }}
+  {{- $opts := dict
+    "minify" (cond hugo.IsDevelopment false true)
+    "sourceMap" (cond hugo.IsDevelopment "linked" "none")
+  }}
+  {{- with . | js.Build $opts }}
+    {{- if hugo.IsDevelopment }}
+      <script defer src="{{ .RelPermalink }}"></script>
+    {{- else }}
+      {{- with . | fingerprint }}
+        <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}

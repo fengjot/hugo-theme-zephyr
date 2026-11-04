@@ -1,0 +1,12 @@
+{{- /* Sidebar widget: author card — avatar, name, signature, stats, social links */}}
+<div class="widget author-card">
+  <div class="avatar" aria-hidden="true"{{ with site.Params.avatar }} style="background-image:url('{{ . | relURL }}');background-size:cover;background-position:center"{{ end }}></div>
+  <div class="name">{{ site.Params.author }}</div>
+  {{- with T "signature" }}<p class="bio">{{ . }}</p>{{ end }}
+  <div class="author-stats">
+    <a href="{{ "/posts/" | relLangURL }}"><b>{{ len (where site.RegularPages "Section" "posts") }}</b><span>{{ T "posts" }}</span></a>
+    <a href="{{ "/tags/" | relLangURL }}"><b>{{ len site.Taxonomies.tags }}</b><span>{{ T "tags" }}</span></a>
+    <a href="{{ "/categories/" | relLangURL }}"><b>{{ len site.Taxonomies.categories }}</b><span>{{ T "categories" }}</span></a>
+  </div>
+  {{ partial "social-links.html" . }}
+</div>

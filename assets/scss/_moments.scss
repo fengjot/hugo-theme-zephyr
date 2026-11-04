@@ -1,0 +1,56 @@
+/* ============================================================
+   Zephyr · moments — the month-grouped jot feed (text + photo grids) and the
+   calendar heatmap widget. Palette colors come only from color($role) tokens
+   (CONVENTIONS §5); photo placeholders cycle the shared grad($name) rainbow and the
+   "+N more" veil uses the shared $scrim-strong. Non-color tokens stay as var().
+   ============================================================ */
+
+/* Toolbar title */
+.feed-title { display: inline-flex; align-items: center; gap: var(--s2); font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; color: color(ink); }
+.feed-title__dot { width: 9px; height: 9px; border-radius: 50%; background: color(wind); flex: none; }
+
+/* Month dividers */
+.month-band { display: flex; align-items: center; gap: var(--s4); margin: var(--s7) 0 var(--s5); }
+.jotfeed > .month-band:first-child { margin-top: 0; }
+.month-band__month { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; color: color(ink-soft); flex: none; }
+.month-band__line { flex: 1; height: 1px; background: linear-gradient(90deg, color(border), transparent); }
+
+/* Jot feed — date gutter + main column */
+.jotfeed { display: flex; flex-direction: column; }
+.jot { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--s4); padding: var(--s5) 0; border-bottom: 1px solid color(paper-line); }
+.jot:last-of-type { border-bottom: none; }
+.jot__side { padding-top: 3px; }
+.jot__date { font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: 500; color: color(ink-soft); font-variant-numeric: lining-nums; }
+.jot__main { display: flex; flex-direction: column; gap: var(--s3); }
+.jot__text { font-size: var(--fs-md); line-height: var(--lh-normal); color: color(ink); }
+
+/* Photo grids — column count by photo count; placeholders use a gradient */
+.jot__photos { display: grid; gap: 6px; border-radius: var(--r-md); overflow: hidden; }
+.jot__photos span { aspect-ratio: 1; display: block; background-size: cover; background-position: center; background-image: linear-gradient(135deg, color(wind-g2), color(wind-g1)); }
+.jot__photos span:nth-child(2) { background-image: grad(blue); }
+.jot__photos span:nth-child(3) { background-image: grad(clay); }
+.jot__photos span:nth-child(4) { background-image: grad(gold); }
+.jot__photos--1 { grid-template-columns: 1fr; max-width: 340px; }
+.jot__photos--1 span { aspect-ratio: 4 / 3; }
+.jot__photos--2 { grid-template-columns: repeat(2, 1fr); max-width: 360px; }
+.jot__photos--3 { grid-template-columns: repeat(3, 1fr); max-width: 480px; }
+.jot__photos--4 { grid-template-columns: repeat(2, 1fr); max-width: 340px; }
+.jot__photos--many { grid-template-columns: repeat(3, 1fr); max-width: 480px; }
+.jot__more-photo { position: relative; }
+.jot__more-photo::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; background: $scrim-strong; color: color(on-dark); font-family: var(--font-sans); font-size: var(--fs-lg); font-weight: 600; }
+
+.jot__tags { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.jot__tags span { font-family: var(--font-sans); font-size: var(--fs-xs); color: color(ink-faint); }
+
+@media (max-width: 640px) { .jot { grid-template-columns: 64px minmax(0, 1fr); gap: var(--s3); } }
+
+/* Sidebar widget — activity heatmap (52 weeks). Levels tint wind into surface-2
+   via color-mix (house style for alpha blends) so every level stays on-palette. */
+.heatmap { display: grid; grid-template-columns: repeat(13, 1fr); gap: var(--s1); margin-bottom: var(--s3); }
+.hm { aspect-ratio: 1; border-radius: 2px; background: color(surface-2); }
+.hm[data-l="1"] { background: color-mix(in srgb, color(wind) 28%, color(surface-2)); }
+.hm[data-l="2"] { background: color-mix(in srgb, color(wind) 52%, color(surface-2)); }
+.hm[data-l="3"] { background: color-mix(in srgb, color(wind) 76%, color(surface-2)); }
+.hm[data-l="4"] { background: color(wind); }
+.heatmap__months { display: flex; justify-content: space-between; font-family: var(--font-sans); font-size: var(--fs-xs); color: color(ink-faint); }
+.heatmap__note { font-family: var(--font-sans); font-size: var(--fs-xs); color: color(ink-faint); margin-top: var(--s3); text-align: center; }

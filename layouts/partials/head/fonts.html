@@ -1,0 +1,23 @@
+{{- /* Self-hosted web fonts — the three Latin families the design names (Fraunces display
+       serif · Hanken Grotesk UI/body sans · JetBrains Mono code), each as a variable woff2
+       in roman + italic (latin subset, SIL OFL 1.1 — licenses in assets/fonts/OFL-*.txt).
+       CJK is intentionally NOT bundled: a full CJK face is 5–10 MB and theme users write
+       their own content, so Chinese falls back to system fonts via the --font-* stacks in
+       _tokens.scss. Every file is fingerprinted through Hugo Pipes for cache-busting
+       (CONVENTIONS §7); nothing is fetched from a CDN at runtime. */ -}}
+{{- $fonts := slice
+  (dict "family" "Fraunces"       "style" "normal" "weight" "100 900" "file" "fraunces-latin-wght-normal.woff2")
+  (dict "family" "Fraunces"       "style" "italic" "weight" "100 900" "file" "fraunces-latin-wght-italic.woff2")
+  (dict "family" "Hanken Grotesk" "style" "normal" "weight" "100 900" "file" "hanken-grotesk-latin-wght-normal.woff2")
+  (dict "family" "Hanken Grotesk" "style" "italic" "weight" "100 900" "file" "hanken-grotesk-latin-wght-italic.woff2")
+  (dict "family" "JetBrains Mono" "style" "normal" "weight" "100 800" "file" "jetbrains-mono-latin-wght-normal.woff2")
+  (dict "family" "JetBrains Mono" "style" "italic" "weight" "100 800" "file" "jetbrains-mono-latin-wght-italic.woff2")
+}}
+<style>
+{{- range $fonts }}
+{{- $fam := .family }}{{ $st := .style }}{{ $wt := .weight }}
+{{- with resources.Get (printf "fonts/%s" .file) }}
+@font-face{font-family:"{{ $fam }}";font-style:{{ $st }};font-weight:{{ $wt }};font-display:swap;src:url("{{ (. | fingerprint).RelPermalink }}") format("woff2")}
+{{- end }}
+{{- end }}
+</style>

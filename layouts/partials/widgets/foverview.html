@@ -1,0 +1,11 @@
+{{- /* Sidebar widget: friends overview — total links, group count, latest entry */}}
+{{- with .Params.groups }}
+{{- $total := 0 }}{{ range . }}{{ $total = add $total (len .links) }}{{ end }}
+{{- $last := "" }}{{ range . }}{{ range .links }}{{ $last = .name }}{{ end }}{{ end }}
+<div class="widget statlist">
+  <div class="widget__title">{{ partial "icon.html" "users" }}<span>{{ T "friendsOverview" }}</span></div>
+  <div><span>{{ T "friendsTotal" }}</span><b>{{ $total }}</b></div>
+  <div><span>{{ T "friendsGroups" }}</span><b>{{ len . }}</b></div>
+  {{- with $last }}<div><span>{{ T "friendsLatest" }}</span><b>{{ . }}</b></div>{{ end }}
+</div>
+{{- end }}

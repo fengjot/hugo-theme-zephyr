@@ -1,0 +1,14 @@
+{{- /* Stylesheet pipeline: compile assets/scss/main.scss with css.Sass (LibSass, classic
+       @import — CONVENTIONS §5), fingerprint in production, expanded output in dev. */ -}}
+{{- with resources.Get "scss/main.scss" }}
+  {{- $opts := dict "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed") }}
+  {{- with . | css.Sass $opts }}
+    {{- if hugo.IsDevelopment }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- else }}
+      {{- with . | fingerprint }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}

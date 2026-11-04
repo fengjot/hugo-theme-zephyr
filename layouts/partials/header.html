@@ -1,0 +1,39 @@
+{{- /* Site header — brand · main nav · tools */}}
+<a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}">
+  <span class="brand__seal" aria-hidden="true">{{ partial "seal.html" . }}</span>
+  <span class="brand__name">{{ site.Title }}</span>
+</a>
+{{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+{{- $reading := and (eq .Kind "page") (eq .Section "posts") }}
+{{- $jsonOn := false }}{{ range site.Home.OutputFormats }}{{ if eq .Name "json" }}{{ $jsonOn = true }}{{ end }}{{ end }}
+<div class="site-header__tools">
+  {{- if and $jsonOn (not $reading) }}
+  {{- /* Search — hidden when the site does not emit an index.json (see baseof.html). */}}
+  <button class="btn btn--icon" type="button" data-search-open aria-label="{{ T "search" }}">
+    <svg class="icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+  </button>
+  {{- end }}
+  {{- /* Language switch — links to the other language. The visible chip shows the CURRENT
+         page language (an intentional "you are here" indicator, not the target); the aria
+         announces the destination in the destination's language. Both strings come from i18n.
+         Fallback (CONVENTIONS §4): on monolingual pages (e.g. a tag term that only exists in
+         one language) `.Translations` is empty — drop back to the site home's AllTranslations
+         so the chip links to the other language's home instead of disappearing entirely. */}}
+  {{- $switches := .Translations }}
+  {{- if not $switches }}{{ $switches = site.Home.AllTranslations }}{{ end }}
+  {{- range $switches }}
+  {{- if ne .Language.Lang $.Language.Lang }}
+  <a class="btn btn--icon btn--lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}"
+     aria-label="{{ T "langSwitchAria" }}">{{ T "langSelfShort" }}</a>
+  {{- end }}
+  {{- end }}
+  {{- /* Theme toggle */}}
+  <button class="btn btn--icon" type="button" data-theme-toggle aria-label="{{ T "toggleTheme" }}">
+    <svg class="icon icon--sun" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon icon--moon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+  </button>
+  {{- /* Focus mode — single posts only */}}
+  {{- if $reading }}
+  <button class="btn btn--icon" type="button" data-focus aria-pressed="false" aria-label="{{ T "focusMode" }}">{{ partial "icon.html" "focus" }}</button>
+  {{- end }}
+</div>

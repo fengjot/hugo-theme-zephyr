@@ -1,0 +1,33 @@
+{{- /* Full-bleed pages render their own page-hero and wrap their body in a container, so baseof
+       leaves them bare and floats the header over the hero (body.has-hero). Every other page —
+       single posts and 404 — is dropped into a centered .u-container.page instead. The hero'd
+       set is home, any section/taxonomy/term landing, and the collection + moment detail pages
+       (the two kind=page layouts that render a page-hero and self-wrap their body). */ -}}
+{{- $hero := or .IsHome (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") (and (eq .Kind "page") (or (eq .Type "collections") (eq .Type "moments"))) -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}" data-theme="{{ site.Params.theme | default "light" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body{{ if $hero }} class="has-hero"{{ end }}>
+  <a class="skip-link" href="#main">{{ T "skipToContent" }}</a>
+  <header class="site-header">
+    {{ partial "header.html" . }}
+  </header>
+  <main id="main">
+    {{- if $hero }}
+      {{ block "main" . }}{{ end }}
+    {{- else }}
+      <div class="u-container page">{{ block "main" . }}{{ end }}</div>
+    {{- end }}
+  </main>
+  <footer class="site-footer">
+    {{ partial "footer.html" . }}
+  </footer>
+  {{- /* Search overlay — only include when the site actually emits an index.json
+         (config must declare `json` in the home output formats). Without it the
+         overlay would fetch a 404; the header button is gated on the same check. */}}
+  {{- $jsonOn := false }}{{ range site.Home.OutputFormats }}{{ if eq .Name "json" }}{{ $jsonOn = true }}{{ end }}{{ end }}
+  {{- if $jsonOn }}{{ partial "search.html" . }}{{ end }}
+</body>
+</html>

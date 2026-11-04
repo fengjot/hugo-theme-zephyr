@@ -1,0 +1,47 @@
+# Hugo build output (repo root and exampleSite). Hugo regenerates both on every build;
+# they contain only derived assets and never belong in the shipped theme.
+/public/
+/resources/
+/exampleSite/public/
+/exampleSite/resources/
+.hugo_build.lock
+
+# Ad-hoc temp / verification build dirs (underscore prefix). Enumerated by known prefix ON
+# PURPOSE — a blanket `**/_*/` would ALSO match Hugo's real `layouts/_markup/` (and any
+# downstream `layouts/_default/`), silently dropping shipped render hooks from git. Name your
+# throwaway dirs with one of these prefixes so they're ignored without collateral damage.
+**/_build*/
+**/_verify*/
+**/_audit*/
+**/_final*/
+**/_tmp*/
+**/_dbg*/
+
+# Dev-only junction that maps the theme into exampleSite for preview (only present
+# when you run `hugo server` from a source tree rather than through a real module).
+/exampleSite/themes/
+
+# Local process notes and AI-tool state — not part of the published theme (CONVENTIONS §13).
+/docs/
+/.claude/
+
+# The theme's internal maintenance handbook — kept at repo root for future contributors
+# to read locally, but never published with the theme (design rationale + weak-model gotchas).
+/CONVENTIONS.md
+
+# Defensive: local secret/env files and any stray debug log the workspace may grow over time.
+.env
+.env.*
+*.log
+
+# OS + editor cruft.
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+node_modules/

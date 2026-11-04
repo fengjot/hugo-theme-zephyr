@@ -1,0 +1,19 @@
+{{- /* Shared post-card list — renders .pcard items from whatever page collection is
+       passed as context. Single source for the card markup reused by the posts timeline
+       (once per year group), tag/category term pages, and collection pages, so the card
+       look stays identical everywhere and is edited in one place. */}}
+<div class="post-list">
+  {{- range . }}
+  <a class="pcard" href="{{ .RelPermalink }}">
+    <div class="pcard__img"{{ with .Params.cover }} style="background-image:url('{{ . | relURL }}')"{{ end }}>
+      {{- with .Params.categories }}<span class="pcard__cat">{{ index . 0 }}</span>{{ end }}
+    </div>
+    <div class="pcard__body">
+      <span class="pcard__date">{{ .Date | time.Format (i18n "dateShortFmt") }}</span>
+      <h2>{{ .Title }}</h2>
+      <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}</p>
+      {{- with .Params.tags }}<div class="pcard__tags">{{ range first 3 . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+    </div>
+  </a>
+  {{- end }}
+</div>

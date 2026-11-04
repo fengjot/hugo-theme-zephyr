@@ -1,0 +1,103 @@
+/* ============================================================
+   Zephyr · guestbook — an invitation letter that lifts out of its envelope on
+   hover/focus. The envelope wraps the letter at nearly its own size; on reveal it
+   grows while the letter slides up and the front pocket slides down, like drawing a
+   letter out to read. Pure CSS/SVG, no external images.
+
+   Colors (CONVENTIONS §5): the letter itself is an ordinary page surface, so it uses
+   the flipping color($role) tokens. The envelope greens are decorative (tier 3) and
+   used only here, so they live as local SCSS vars, exposed through the component-scoped
+   --e-* custom properties with their own light/dark block — a self-contained mini
+   palette that never touches _tokens. Pure #fff/#000 inside color-mix are functional
+   lighten/darken anchors (not palette colors), and the rgba() drop-shadows are fixed
+   functional shadows, so both stay literal by design.
+   ============================================================ */
+
+/* Envelope palette — light values, then the dark-theme override below. Named once so
+   each panel reads by role (back / flap / front-top / front-bot / seam). */
+$env-back-lt:       #27564E;
+$env-flap-lt:       #1C443D;
+$env-front-top-lt:  #4E9A84;
+$env-front-bot-lt:  #33715F;
+$env-seam-lt:       rgba(255, 255, 255, .18);
+$env-back-dk:       #1E3F39;
+$env-flap-dk:       #14322C;
+$env-front-top-dk:  #357160;
+$env-front-bot-dk:  #22473D;
+$env-seam-dk:       rgba(255, 255, 255, .12);
+
+.env-stage { padding-block: var(--s2) var(--s5); }
+
+.env {
+  position: relative; width: unquote("min(680px, 100%)"); margin-inline: auto; overflow: hidden;
+  height: var(--env-h); border-radius: var(--r-lg); cursor: pointer; box-shadow: var(--sh-1);
+  background: radial-gradient(135% 100% at 50% 22%, color-mix(in srgb, var(--e-back) 88%, #fff), var(--e-back) 48%, color-mix(in srgb, var(--e-back) 72%, #000));
+  transition: height .6s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease);
+  --env-h: 460px;     /* resting height — envelope with the letter peeking */
+  --env-open: 800px;  /* revealed height — letter fully out, clear of the pocket */
+  --tuck: 120px;      /* how far the letter sits down inside when at rest */
+  --flap-h: 200px;    /* open-lid triangle height (top) */
+  --pocket-h: 180px;  /* front-pocket height (bottom) */
+  --e-back: #{$env-back-lt}; --e-flap: #{$env-flap-lt}; --e-front-top: #{$env-front-top-lt}; --e-front-bot: #{$env-front-bot-lt}; --e-seam: #{$env-seam-lt};
+}
+.env:hover, .env:focus-within { height: var(--env-open); box-shadow: var(--sh-2); transform: translateY(-3px); }
+:root[data-theme="dark"] .env { --e-back: #{$env-back-dk}; --e-flap: #{$env-flap-dk}; --e-front-top: #{$env-front-top-dk}; --e-front-bot: #{$env-front-bot-dk}; --e-seam: #{$env-seam-dk}; }
+
+/* Open lid folded back behind the letter — a downward triangle */
+.env__flap {
+  position: absolute; top: 0; left: 0; right: 0; height: var(--flap-h); z-index: 1;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--e-flap) 86%, #fff), var(--e-flap));
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.22));
+}
+
+/* The letter — tucked down at rest, lifts to the top on reveal */
+.env__letter {
+  position: absolute; left: 4%; right: 4%; top: 0; z-index: 2;
+  background: color(surface); border-radius: var(--r-md); overflow: hidden;
+  box-shadow: 0 10px 30px rgba(20,28,32,.28);
+  transform: translateY(var(--tuck)); transition: transform .6s var(--ease);
+}
+.env:hover .env__letter, .env:focus-within .env__letter { transform: translateY(0); }
+
+/* Front pocket — the envelope face, an upward peak covering the letter's lower half */
+.env__front {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--pocket-h); z-index: 3; pointer-events: none;
+  clip-path: polygon(0 100%, 100% 100%, 100% 40%, 50% 0, 0 40%);
+  background: linear-gradient(180deg, var(--e-front-top), var(--e-front-bot));
+  filter: drop-shadow(0 -3px 4px rgba(0,0,0,.20));
+}
+.env__front::after {
+  content: ""; position: absolute; inset: 0;
+  clip-path: polygon(0 40%, 50% 0, 100% 40%, 100% 42%, 50% 2.2%, 0 42%);
+  background: var(--e-seam);
+}
+
+/* Letter content */
+.env__pic { height: 172px; position: relative; overflow: hidden; background: linear-gradient(160deg, color(wind-g2), color(wind-g1)); }
+.env__pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env__seal {
+  position: absolute; right: 16px; bottom: 12px; width: 34px; height: 34px; border-radius: 8px;
+  background: color(seal); color: color(on-accent); font-family: var(--font-serif); font-weight: 600; font-size: var(--fs-lg);
+  display: grid; place-items: center; transform: rotate(-4deg); box-shadow: var(--sh-1);
+}
+.env__body { padding: var(--s5) clamp(var(--s5), 5vw, var(--s7)); text-align: center; }
+.env__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: .22em; text-transform: uppercase; color: color(wind); font-weight: 600; margin-bottom: var(--s2); }
+.env__title { font-family: var(--font-serif); font-size: var(--fs-xl); font-weight: 600; color: color(wind-deep); line-height: 1.3; }
+.env__rule { width: 46px; height: 2px; margin: var(--s3) auto var(--s4); border-radius: 2px; background: linear-gradient(90deg, transparent, color(wind), transparent); }
+.env__lead { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-md); color: color(ink-soft); margin-bottom: var(--s4); }
+.env__msg { font-family: var(--font-serif); font-size: var(--fs-md); color: color(ink); line-height: 1.85; }
+.env__msg span { display: block; }
+.env__deco { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin: var(--s5) 0 var(--s4); color: color(wind); }
+.env__deco svg { width: 14px; height: 14px; }
+.env__deco-star { color: color(seal); }
+.env__deco-line { height: 1px; width: 54px; background: linear-gradient(90deg, transparent, color(border)); }
+.env__deco-line--r { background: linear-gradient(270deg, transparent, color(border)); }
+.env__sign { font-family: var(--font-sans); font-size: var(--fs-xs); color: color(ink-faint); letter-spacing: .06em; }
+.env__sign b { display: block; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-sm); color: color(ink-soft); font-weight: 400; margin-bottom: var(--s1); }
+
+/* Touch / no-hover — show the letter open by default since there is nothing to hover */
+@media (hover: none) {
+  .env { height: var(--env-open); }
+  .env__letter { transform: none; }
+}

@@ -1,0 +1,11 @@
+{{- /* Code block render hook — wraps Chroma output with a Mac-style bar of dots, language and copy. */ -}}
+{{- $lang := .Type | default "text" -}}
+{{- $hl := transform.HighlightCodeBlock . -}}
+<div class="codeblock">
+  <div class="codeblock__bar">
+    <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
+    <span class="codeblock__lang">{{ $lang }}</span>
+    <button class="codeblock__copy" type="button" data-copy aria-label="{{ T "copy" }}">{{ partial "icon.html" "copy" }}</button>
+  </div>
+  {{ $hl.Wrapped }}
+</div>

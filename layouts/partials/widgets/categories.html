@@ -1,0 +1,11 @@
+{{- /* Sidebar widget: categories with post counts */}}
+{{- with site.Taxonomies.categories }}
+<div class="widget">
+  <div class="widget__title">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></div>
+  <nav class="cat-list">
+    {{- range .ByCount }}
+    <a href="{{ .Page.RelPermalink }}"><span class="cat-list__name"><span class="cat-list__dot"></span>{{ .Page.Title }}</span><span class="cat-list__count">{{ .Count }}</span></a>
+    {{- end }}
+  </nav>
+</div>
+{{- end }}

@@ -1,0 +1,7 @@
+{{- /* Sidebar widget: announcement (site.Params.announcement, per-language) */}}
+{{- with site.Params.announcement }}
+<div class="widget announce">
+  <div class="widget__title">{{ partial "icon.html" "megaphone" }}<span>{{ T "notice" }}</span></div>
+  <p>{{ . }}</p>
+</div>
+{{- end }}
