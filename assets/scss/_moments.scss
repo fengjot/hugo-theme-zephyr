@@ -1,9 +1,11 @@
 /* ============================================================
    Zephyr · moments — the month-grouped jot feed (text + photo grids) and the
-   calendar heatmap widget. Palette colors come only from color($role) tokens
-   (CONVENTIONS §5); photo placeholders cycle the shared grad($name) rainbow and the
+   calendar heatmap widget. Palette colors come only from color($role) tokens;
+   photo placeholders cycle the shared grad($name) rainbow and the
    "+N more" veil uses the shared $scrim-strong. Non-color tokens stay as var().
    ============================================================ */
+@use "functions" as *;
+@use "decor" as *;
 
 /* Toolbar title */
 .feed-title { display: inline-flex; align-items: center; gap: var(--s2); font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; color: color(ink); }

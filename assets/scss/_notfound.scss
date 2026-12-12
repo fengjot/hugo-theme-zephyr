@@ -5,8 +5,10 @@
    wind-divider motif, then two pill CTAs (home + posts timeline).
    It's a non-bleed page, so baseof already centers it inside
    .u-container.page under the solid header. Colors / spacing / type
-   come only from tokens (CONVENTIONS §5) — no magic values here.
+   come only from tokens — no magic values here.
    ============================================================ */
+@use "functions" as *;
+
 .notfound { max-width: 40rem; margin-inline: auto; padding-block: var(--s8) var(--s9); display: flex; flex-direction: column; align-items: center; gap: var(--s4); text-align: center; }
 .notfound__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: color(seal); }
 .notfound__code { font-size: var(--fs-4xl); line-height: 1; font-weight: 800; letter-spacing: .04em; color: color(wind); margin: 0; }

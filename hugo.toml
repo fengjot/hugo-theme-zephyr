@@ -1,0 +1,5 @@
+# Theme module metadata — read from the theme root by Hugo.
+# min is the lowest version this theme is tested against; keep it equal to theme.toml min_version.
+[module]
+  [module.hugoVersion]
+    min = "0.172.0"

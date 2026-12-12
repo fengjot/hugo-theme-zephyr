@@ -5,13 +5,15 @@
 
    Two color regimes, mirroring _header:
    · HERO (top fold) sits over the fixed light banner scene, so its text/chrome use only the
-     theme-invariant color(hero-*) tokens (tier 2, CONVENTIONS §5) — a flipping token would go
+     theme-invariant color(hero-*) tokens (tier 2) — a flipping token would go
      near-white in dark mode and wash out on the light art.
    · CONTENT strips below are ordinary page surfaces, so they use the flipping
      color($role) semantic tokens. Their placeholder cover art shades with the fixed
      home-local $cover-* partners declared below (tier 3).
    Non-color tokens (type/spacing/radius/motion) stay as var().
    ============================================================ */
+@use "functions" as *;
+@use "decor" as *;
 
 /* Home-local decorative gradient partners (tier 3). They shade the placeholder cover
    art when no real image is set. Fixed — they never flip with data-theme, so a cover

@@ -193,3 +193,9 @@ enableEmoji = true
     [markup.goldmark.extensions.passthrough.delimiters]
       block  = [['$$', '$$'], ['\[', '\]']]
       inline = [['\(', '\)']]
+
+# Hugo runs external Dart Sass as a child process (binary located via DART_SASS_BINARY), so
+# that path must be allow-listed. The policy matches the raw DART_SASS_BINARY string, so
+# Hugo's defaults are kept and the local Windows path is added explicitly.
+[security.exec]
+  allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^D:[\\/]13_devtools[\\/]dart-sass-1\.108\.2-windows-x64[\\/]dart-sass[\\/]sass\.bat$']

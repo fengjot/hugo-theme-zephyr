@@ -1,10 +1,13 @@
 /* ============================================================
    Zephyr · search overlay — a top-center dialog driven by assets/js/search.js.
    The wrapper is [hidden] until opened; .is-open fades the backdrop in and drops the
-   panel into place. Colors go through color($role) (CONVENTIONS §5) — the backdrop is the
+   panel into place. Colors go through color($role) — the backdrop is the
    shared decorative $scrim-veil; the <mark> highlight reuses the palette's `selection` tone
    so it flips with the theme.
    ============================================================ */
+@use "functions" as *;
+@use "decor" as *;
+
 .search[hidden] { display: none; }
 .search { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: flex-start; }
 .search__backdrop { position: absolute; inset: 0; background: $scrim-veil; opacity: 0; transition: opacity .2s var(--ease); }

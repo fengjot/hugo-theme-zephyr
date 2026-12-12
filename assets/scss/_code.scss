@@ -2,11 +2,12 @@
    Zephyr · code — Mac-style title bar + Chroma syntax highlighting for fenced code.
    The block is deliberately DARK in both themes (a code editor reads as a dark pane),
    so its chrome and token colors are fixed decorative values that never flip — they are
-   tier 3 and used only here, so they live as local vars rather than in _tokens/_decor
-   (CONVENTIONS §5). The two structural colors that DO belong to the page (the block
+   tier 3 and used only here, so they live as local vars rather than in _tokens/_decor.
+   The two structural colors that DO belong to the page (the block
    border and the pane background) come from color($role) so they track the theme.
    White overlays use color-mix on color(on-dark) — frozen white, since the pane stays dark in both themes.
    ============================================================ */
+@use "functions" as *;
 
 /* Title-bar chrome */
 $code-dot-red:    #FF5F57;   // traffic light · close

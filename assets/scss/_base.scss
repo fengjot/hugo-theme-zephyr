@@ -2,12 +2,15 @@
    Zephyr · base — global reset, element defaults and layout utilities.
    Establishes the box model, base typography/colors (palette via the color($role)
    helper over tokens from _tokens.scss), fixed-header clearance, and the shared
-   .u-container / .page helpers. Imported last in main.scss so its element defaults
-   sit under the cascade in the original order (CONVENTIONS §5).
+   .u-container / .page helpers. Loaded last in main.scss so its element defaults
+   sit under the cascade in the original order.
    ============================================================ */
+@use "sass:string";
+@use "functions" as *;
+
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
-// unquote: mixed-unit clamp() (0.5vw + 12.4px) must not be evaluated by Sass (CONVENTIONS §5).
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-size: unquote("clamp(16px, 0.5vw + 12.4px, 19px)"); }
+// string.unquote: the mixed-unit clamp() (0.5vw + 12.4px) must reach CSS unevaluated.
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-size: string.unquote("clamp(16px, 0.5vw + 12.4px, 19px)"); }
 body {
   font-family: var(--font-sans);
   font-size: var(--fs-base);

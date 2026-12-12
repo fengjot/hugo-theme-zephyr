@@ -1,6 +1,6 @@
 /* ============================================================
    Zephyr · site-header — the fixed full-bleed bar: brand (left) · nav (center) ·
-   tools (right). Two color regimes, both from tokens (CONVENTIONS §5) — the open-menu
+   tools (right). Two color regimes, both from tokens — the open-menu
    backdrop is the one exception, a fixed decorative $scrim-veil that dims the page behind it:
    · Default (scrolled / non-hero): a translucent paper wash that flips with the theme,
      via color(paper)/color(border) etc.
@@ -11,6 +11,9 @@
    on a color(wind-deep)/color(seal) fill; over the hero the active pill uses frozen
    color(on-dark) on color(hero-wind-deep), since the banner art never flips.
    ============================================================ */
+@use "functions" as *;
+@use "decor" as *;
+
 .site-header {
   position: fixed; top: 0; inset-inline: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: var(--s4);

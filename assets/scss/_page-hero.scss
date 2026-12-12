@@ -1,12 +1,14 @@
 /* ============================================================
    Zephyr · page-hero — the short hero band on section/list pages (posts etc.).
    The banner scene art is light in BOTH themes, so all text and the legibility wash
-   use the theme-invariant --color-hero-* tokens (tier 2, CONVENTIONS §5) — never the
+   use the theme-invariant --color-hero-* tokens (tier 2) — never the
    flipping semantic tokens, or dark-mode ink would go near-white and vanish on the art.
    The band is sized to the shipped banner's 1600×480 proportions with background-size:cover,
    so a banner of that exact ratio shows whole (no crop); a differently-shaped banner is
    center-cropped to fill. min/max-height keep it sane on very narrow / very wide screens.
    ============================================================ */
+@use "functions" as *;
+
 .page-hero { position: relative; width: 100%; aspect-ratio: 1600 / 480; min-height: 240px; max-height: 440px; display: grid; place-items: center; text-align: center; overflow: hidden; }
 .page-hero__bg { position: absolute; inset: 0; background: linear-gradient(135deg, color(hero-wind), color(hero-surface)); background-size: cover; background-position: center; } /* gradient = fallback when no banner image is set; hero-* tokens keep it theme-invariant like the band's text */
 /* Bright wash behind the text so eyebrow/title/subtitle stay legible over the scene.

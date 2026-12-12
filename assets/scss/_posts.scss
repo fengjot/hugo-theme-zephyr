@@ -1,12 +1,14 @@
 /* ============================================================
    Zephyr · posts — the archive page: toolbar (view + density switches), tag filter,
    year-grouped cards, category clusters and the pager. Palette colors come only from
-   color($role) tokens (CONVENTIONS §5); cover placeholders cycle the shared
+   color($role) tokens; cover placeholders cycle the shared
    grad($name) rainbow, the 3rd category dot uses $decor-blue, and the cover-image
    category chip sits on $scrim-soft and uses frozen color(on-dark); the filled controls
    (active segment / tag chip / current page) use color(on-accent) on a color(wind-deep) fill.
    Non-color tokens (type/spacing/radius/motion) stay as var().
    ============================================================ */
+@use "functions" as *;
+@use "decor" as *;
 
 /* Toolbar — view switch (timeline/categories) + density switch (card/list) */
 .post-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s5); }

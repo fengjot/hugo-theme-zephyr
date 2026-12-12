@@ -1,10 +1,13 @@
 /* ============================================================
    Zephyr · friends — grouped link cards, the "apply" card and the criteria list.
-   Palette colors come only from color($role) tokens (CONVENTIONS §5); the avatar
+   Palette colors come only from color($role) tokens; the avatar
    placeholder hues come from the shared grad($name) rainbow in _decor so every card
    slot matches the same hue site-wide. Non-color tokens (type/spacing/radius/motion)
    stay as var().
    ============================================================ */
+@use "functions" as *;
+@use "decor" as *;
+
 .flinks { display: flex; flex-direction: column; }
 .fgroup-head { display: flex; align-items: center; gap: var(--s3); margin: var(--s7) 0 var(--s5); }
 .flinks > .fgroup-head:first-child { margin-top: 0; }

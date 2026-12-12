@@ -21,13 +21,9 @@
 # when you run `hugo server` from a source tree rather than through a real module).
 /exampleSite/themes/
 
-# Local process notes and AI-tool state — not part of the published theme (CONVENTIONS §13).
+# Local process notes and AI-tool state — not part of the published theme.
 /docs/
 /.claude/
-
-# The theme's internal maintenance handbook — kept at repo root for future contributors
-# to read locally, but never published with the theme (design rationale + weak-model gotchas).
-/CONVENTIONS.md
 
 # Defensive: local secret/env files and any stray debug log the workspace may grow over time.
 .env

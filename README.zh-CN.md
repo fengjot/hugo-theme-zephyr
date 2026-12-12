@@ -29,8 +29,8 @@
 
 ## 环境要求
 
-- **Hugo extended 0.161.1 或更新。** 必须是 extended 版（主题通过 Hugo Pipes 编译 SCSS）。`theme.toml` 里的 `min_version` 钉在 `0.161.1`。
-- **SCSS 由 Hugo 内嵌的 LibSass 编译，而该引擎已被弃用。** Sass / `.scss` 本身完全受支持、不会废弃——被弃用的是*编译器*：Hugo 内嵌的是早已停止维护的 LibSass（2020 年已被 Sass 官方弃用），Hugo 也在 v0.153.0 起弃用其内嵌 LibSass transpiler、并计划在未来版本移除。用更新版 Hugo 时可以把 `transpiler = 'dartsass'` 设上切到仍在维护的 Dart Sass，`.scss` 源码照常工作——Dart Sass 目前仍支持 `@import`，只是每个文件打一条 deprecation warning，不影响渲染。主题会在 Hugo 正式移除 LibSass 时统一把 `@import` 链迁到 `@use` / `@forward`，你当前无需操作。
+- **Hugo 0.172.0 标准版或更新。** 不需要 extended 版：主题通过 `css.Sass` 的 `transpiler = "dartsass"` 调用外部 Dart Sass 编译 SCSS。`theme.toml` 的 `min_version` 与根 `hugo.toml` 的 `[module.hugoVersion]` 都钉在 `0.172.0`。
+- **需要外部 Dart Sass（实测版本 1.108.2）。** 用环境变量 `DART_SASS_BINARY` 指向 `sass` 可执行文件（Windows 下是 `sass.bat`），不要把它加进 PATH。Hugo 以子进程方式调用它，所以这条路径必须写进站点配置的 `[security.exec] allow`，exampleSite 的配置已给出范例。样式源码只用 `@use` / `@forward`，仓库里不再有 `@import`。
 
 ## 安装
 
@@ -350,7 +350,7 @@ hugo-theme-zephyr/
   大字（≥18px 粗体或 24px 常规）的 AA 门槛，但**没**有小字 4.5:1 的 AA。这是刻意为之：
   `ink-faint` 只用在 `--fs-xs` / `--fs-sm` 的次级文字（日期、标签 chip、计数徽标、页脚版权），
   把它推到 AA-small 会让视觉层级糊成一片。作为姊妹规则，所有实心填充按钮与正文链接一律用
-  `wind-deep`（5.95:1），详见 CONVENTIONS §5 与 `_tokens.scss` 行内注释。
+  `wind-deep`（5.95:1），详见 `_tokens.scss` 行内注释。
 - **`x-default` hreflang 指向本页自身。** 主题没有专门的「选择语言」落地页，所以
   `<link rel="alternate" hreflang="x-default">` 走的是自指——这在 Google 官方文档里明确允许。
   如果你以后加了一个语言选择中转页，覆盖 `layouts/partials/head.html` 里的 `$xdefault` 变量即可。
@@ -368,9 +368,9 @@ hugo-theme-zephyr/
   每次重新构建都会把网格平移到"今天"。CI 缓存、分阶段预览或重建老快照会产生视觉不同的热力图。
   这是零 JS 静态 widget 的已知取舍；若需要确定性输出，可在站点 `lastmod` 或未来的 config 覆盖项
   里固定锚点。
-- **仅在 Hugo 0.161.1 上回归测试过。** `theme.toml` 的 `min_version` 钉在此版本——主题的全部模板
-  API 与 SCSS 管线都在这版验证通过。更新版 Hugo *应当*兼容，但主题未做跨 minor 版本的 CI 矩阵；
-  若未来版本的 template API 或 transpiler 行为有变，可能需要跟进适配。
+- **仅在 Hugo 0.172.0（标准版）+ 外部 Dart Sass 1.108.2 上回归测试过。** `theme.toml` 的 `min_version`
+  钉在 0.172.0——主题的全部模板 API 与 SCSS 管线都在这版验证通过。更新版 Hugo *应当*兼容，但主题未做
+  跨 minor 版本的 CI 矩阵；若未来版本的 template API 或 transpiler 行为有变，可能需要跟进适配。
 
 ## 许可
 

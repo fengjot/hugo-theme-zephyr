@@ -1,10 +1,11 @@
 /* ============================================================
    Zephyr · reading — the single-post page: progress bar, 3-column grid
    (TOC · article · author aside), prose, series box, end-card, pager and focus mode.
-   Palette colors come only from color($role) tokens (CONVENTIONS §5); foreground on
+   Palette colors come only from color($role) tokens; foreground on
    saturated fills uses color(on-accent) and alpha tints use color-mix on a token — no
    raw hex anywhere. Non-color tokens (type/spacing/radius/motion) stay as var().
    ============================================================ */
+@use "functions" as *;
 
 /* Reading-progress bar — fixed at the very top */
 .reading-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60; background: linear-gradient(90deg, color(wind-g1), color(wind-g2)); transition: width .1s linear; }

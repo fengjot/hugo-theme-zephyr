@@ -30,8 +30,8 @@ third-party dependencies by default.
 
 ## Requirements
 
-- **Hugo extended 0.161.1 or newer.** The extended build is required (the theme compiles SCSS through Hugo Pipes). `min_version` in `theme.toml` is pinned to `0.161.1`.
-- **SCSS compiles via Hugo's embedded LibSass, which is deprecated.** Sass / `.scss` itself is fully supported and not going away — what's deprecated is the *engine*: Hugo bundles the unmaintained LibSass compiler (deprecated upstream in 2020), and Hugo deprecated its embedded LibSass transpiler in v0.153.0 with removal planned in a future release. You *can* set `transpiler = 'dartsass'` on a newer Hugo and the `.scss` sources keep working — Dart Sass still honours `@import` today, only printing a deprecation warning per file. The theme will be migrated to `@use` / `@forward` in a dedicated follow-up when Hugo removes LibSass; no action is needed from you at this point.
+- **Hugo 0.172.0 (standard build) or newer.** The extended build is not required: the theme compiles SCSS through `css.Sass` with `transpiler = "dartsass"`, which shells out to an external Dart Sass. `min_version` in `theme.toml` and `[module.hugoVersion]` in the root `hugo.toml` are both pinned to `0.172.0`.
+- **External Dart Sass (verified with 1.108.2).** Point the `DART_SASS_BINARY` environment variable at the `sass` executable (`sass.bat` on Windows) instead of adding it to PATH. Hugo runs it as a child process, so that path must be allow-listed under `[security.exec]` in your site config — the demo config shows the pattern. The stylesheets use `@use` / `@forward` only; no `@import` is left in the repo.
 
 ## Installation
 
@@ -370,7 +370,7 @@ SCSS as secondary development, keeping config lean.
   at the small-text 4.5:1 threshold. By design: the token is only used for `--fs-xs` / `--fs-sm`
   de-emphasized chrome (post dates, tag chips, count badges, footer copyright). Bumping it to
   AA-small would flatten that hierarchy; instead, every solid-fill button and body-text link uses
-  `wind-deep` (5.95:1) — see CONVENTIONS §5 / `_tokens.scss` inline note.
+  `wind-deep` (5.95:1) — see the inline note in `_tokens.scss`.
 - **`x-default` hreflang is a self-reference.** Because the theme has no dedicated language-picker
   landing page, `<link rel="alternate" hreflang="x-default">` points at the current page's own
   permalink. This is a valid pattern per Google's own docs, but if you build a picker page later,
@@ -393,10 +393,10 @@ SCSS as secondary development, keeping config lean.
   previews, or rebuilding an older snapshot will produce a visually different heatmap. This is a
   known trade-off for a zero-JS static widget; if deterministic output matters, set a fixed anchor
   via a site-level `lastmod` or a future config override.
-- **Only Hugo 0.161.1 is regression-tested.** `min_version` in `theme.toml` is pinned to the version
-  the theme was developed and verified against. Newer Hugo releases *should* work, but the theme has
-  not been CI-tested against every minor release; template API or transpiler behaviour changes in a
-  future Hugo version could require follow-up.
+- **Only Hugo 0.172.0 (standard) with external Dart Sass 1.108.2 is regression-tested.** `min_version`
+  in `theme.toml` is pinned to the Hugo version the theme was developed and verified against. Newer
+  Hugo releases *should* work, but the theme has not been CI-tested against every minor release;
+  template API or transpiler behaviour changes in a future Hugo version could require follow-up.
 
 For Chinese-speaking users, [`exampleSite/hugo.reference.zh-CN.toml`](exampleSite/hugo.reference.zh-CN.toml)
 is a fully Chinese-annotated parallel config Hugo does not load (files with a `.reference.` prefix

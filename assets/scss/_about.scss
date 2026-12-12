@@ -1,10 +1,12 @@
 /* ============================================================
    Zephyr · about — the letter card, contact cards and sign-off on /about.
-   Palette colors come only from color($role) tokens (CONVENTIONS §5); non-color
+   Palette colors come only from color($role) tokens; non-color
    tokens (type/spacing/radius/motion) stay as var(). The lone #000 below is a
    mask luminance stop, not a painted color — it only fades the paper ruling out,
    so it deliberately stays a raw black and is outside the token system.
    ============================================================ */
+@use "functions" as *;
+
 .about-wrap { max-width: 920px; margin-inline: auto; padding-inline: var(--s6); padding-block: var(--s8) var(--s9); }
 
 /* Letter card with faint paper ruling */
