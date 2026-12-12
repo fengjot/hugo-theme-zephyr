@@ -6,7 +6,6 @@
    posts/home, so it is deliberately not re-declared here. .widget is the shared
    card shell every widget sits in.
    ============================================================ */
-@use "sass:string";
 @use "functions" as *;
 @use "decor" as *;
 
@@ -40,7 +39,7 @@
 .social-pop { position: relative; display: inline-flex; }
 .social-pop > summary { list-style: none; cursor: pointer; }
 .social-pop > summary::-webkit-details-marker { display: none; }
-.pop-card { position: absolute; bottom: calc(100% + var(--s3)); left: 50%; transform: translateX(-50%); width: max-content; min-width: 200px; max-width: string.unquote("min(320px, calc(100vw - 2rem))"); padding: var(--s4); text-align: center; cursor: default; z-index: 30; background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-2); }
+.pop-card { position: absolute; bottom: calc(100% + var(--s3)); left: 50%; transform: translateX(-50%); width: max-content; min-width: 200px; max-width: min(320px, calc(100vw - 2rem)); padding: var(--s4); text-align: center; cursor: default; z-index: 30; background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-2); }
 .pop-card::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: color(surface); }
 .pop-card__label { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: color(ink-faint); margin-bottom: var(--s3); }
 .pop-card__qr { display: block; width: auto; max-width: 100%; max-height: 200px; height: auto; margin: 0 auto var(--s3); object-fit: contain; border-radius: var(--r-md); background: color(surface-2); }

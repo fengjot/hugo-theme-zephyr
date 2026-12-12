@@ -10,8 +10,14 @@
      `--color-<role>` custom properties on the matching `data-theme` root.
      Hex values are stored as quoted strings so the emitted CSS is
      byte-identical to the source (Sass won't re-case or compress them).
-     No component may hardcode a SEMANTIC hex — always reference var(--color-<role>).
-     Decorative one-offs are the deliberate exception (tier 3: _decor or a component-local value).
+   · No component may hardcode a SEMANTIC hex — always reference var(--color-<role>).
+
+   Color tiers — the vocabulary the component headers use:
+   · tier 1 · semantic role — lives in the maps below, flips with data-theme, read via color($role).
+   · tier 2 · frozen role — a light-palette value pinned on a bare :root (the --color-hero-* block
+     below), for chrome painted over art that stays light in both themes.
+   · tier 3 · decorative one-off — never a role; shared values live in _decor.scss, values used by
+     a single component stay local to it.
    ============================================================ */
 @use "sass:map";
 

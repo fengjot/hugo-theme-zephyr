@@ -12,7 +12,6 @@
    lighten/darken anchors (not palette colors), and the rgba() drop-shadows are fixed
    functional shadows, so both stay literal by design.
    ============================================================ */
-@use "sass:string";
 @use "functions" as *;
 
 /* Envelope palette — light values, then the dark-theme override below. Named once so
@@ -31,7 +30,7 @@ $env-seam-dk:       rgba(255, 255, 255, .12);
 .env-stage { padding-block: var(--s2) var(--s5); }
 
 .env {
-  position: relative; width: string.unquote("min(680px, 100%)"); margin-inline: auto; overflow: hidden;
+  position: relative; width: min(680px, 100%); margin-inline: auto; overflow: hidden;
   height: var(--env-h); border-radius: var(--r-lg); cursor: pointer; box-shadow: var(--sh-1);
   background: radial-gradient(135% 100% at 50% 22%, color-mix(in srgb, var(--e-back) 88%, #fff), var(--e-back) 48%, color-mix(in srgb, var(--e-back) 72%, #000));
   transition: height .6s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease);

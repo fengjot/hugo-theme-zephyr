@@ -5,12 +5,10 @@
    .u-container / .page helpers. Loaded last in main.scss so its element defaults
    sit under the cascade in the original order.
    ============================================================ */
-@use "sass:string";
 @use "functions" as *;
 
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
-// string.unquote: the mixed-unit clamp() (0.5vw + 12.4px) must reach CSS unevaluated.
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-size: string.unquote("clamp(16px, 0.5vw + 12.4px, 19px)"); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-size: clamp(16px, 0.5vw + 12.4px, 19px); }
 body {
   font-family: var(--font-sans);
   font-size: var(--fs-base);

@@ -7,7 +7,8 @@
 /* color($role): the only sanctioned way to pull a palette color. It emits the runtime
    custom property var(--color-<role>) that _tokens.scss defines per data-theme, so a
    component carries no raw hex and follows the active theme automatically.
-   string.unquote keeps var() literal; Dart Sass 1.108.2 deprecates the global unquote. */
+   string.unquote is required — a quoted string would emit color: "var(--color-seal)", which is
+   invalid CSS. (The global unquote is deprecated in Dart Sass 1.108.2.) */
 @function color($role) {
   @return string.unquote("var(--color-#{$role})");
 }

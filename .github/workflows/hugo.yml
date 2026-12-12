@@ -32,10 +32,8 @@ jobs:
         run: |
           curl -sSL -o "$RUNNER_TEMP/dart-sass.tar.gz" https://github.com/sass/dart-sass/releases/download/1.108.2/dart-sass-1.108.2-linux-x64.tar.gz
           tar -xzf "$RUNNER_TEMP/dart-sass.tar.gz" -C "$HOME"
+          # security.exec.allow in exampleSite/hugo.toml matches this path (…/dart-sass/sass).
           echo "DART_SASS_BINARY=$HOME/dart-sass/sass" >> "$GITHUB_ENV"
-          # security.exec.allow matches the raw DART_SASS_BINARY string, so Hugo's defaults
-          # are restated here together with the path above.
-          echo 'HUGO_SECURITY_EXEC_ALLOW=^(dart-)?sass$|^go$|^git$|^node$|^postcss$|^.*/dart-sass/sass$' >> "$GITHUB_ENV"
       - name: Build exampleSite
         working-directory: exampleSite
         run: |

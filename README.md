@@ -31,7 +31,7 @@ third-party dependencies by default.
 ## Requirements
 
 - **Hugo 0.172.0 (standard build) or newer.** The extended build is not required: the theme compiles SCSS through `css.Sass` with `transpiler = "dartsass"`, which shells out to an external Dart Sass. `min_version` in `theme.toml` and `[module.hugoVersion]` in the root `hugo.toml` are both pinned to `0.172.0`.
-- **External Dart Sass (verified with 1.108.2).** Point the `DART_SASS_BINARY` environment variable at the `sass` executable (`sass.bat` on Windows) instead of adding it to PATH. Hugo runs it as a child process, so that path must be allow-listed under `[security.exec]` in your site config — the demo config shows the pattern. The stylesheets use `@use` / `@forward` only; no `@import` is left in the repo.
+- **External Dart Sass (verified with 1.108.2).** Either add the directory holding `sass` to `PATH` (Hugo's default policy already allows `sass`, so no config change is needed), or point the `DART_SASS_BINARY` environment variable at the executable (`sass.bat` on Windows). The latter is an absolute path, and `[security.exec] allow` is matched against the **full path**, so that path must be allow-listed in your site config — the demo config shows the pattern. The stylesheets use `@use` / `@forward` only; no `@import` is left in the repo.
 
 ## Installation
 
@@ -393,6 +393,10 @@ SCSS as secondary development, keeping config lean.
   previews, or rebuilding an older snapshot will produce a visually different heatmap. This is a
   known trade-off for a zero-JS static widget; if deterministic output matters, set a fixed anchor
   via a site-level `lastmod` or a future config override.
+- **Stale CSS when Dart Sass is missing.** If Hugo cannot find the Dart Sass executable it falls back to
+  the `resources/_gen` cache instead of recompiling (with a cold cache it fails loudly), so SCSS edits
+  silently do nothing. After upgrading or switching machines, make sure `PATH` / `DART_SASS_BINARY`
+  resolves to the binary, or delete `resources/` and rebuild.
 - **Only Hugo 0.172.0 (standard) with external Dart Sass 1.108.2 is regression-tested.** `min_version`
   in `theme.toml` is pinned to the Hugo version the theme was developed and verified against. Newer
   Hugo releases *should* work, but the theme has not been CI-tested against every minor release;

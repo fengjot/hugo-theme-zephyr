@@ -29,8 +29,10 @@ $dark-colors:  (paper: "#141C20", ink: "#E7E2D4", seal: "#C97A6D");
 组件里不直接写 `var(--color-seal)`，而是走一个助手，语义更清晰：
 
 ```scss
+@use "sass:string";
+
 @function color($role) {
-  @return unquote("var(--color-#{$role})");
+  @return string.unquote("var(--color-#{$role})");
 }
 
 .seal { color: color(seal); }   /* 读起来就是「取印章红这个角色」 */
@@ -38,16 +40,18 @@ $dark-colors:  (paper: "#141C20", ink: "#E7E2D4", seal: "#C97A6D");
 
 > token 的价值不在「少写几行」，而在改一处、全站生效，且明暗自动跟随。
 
-## 一个 LibSass 的坑
+## Dart Sass 的几个脾气
 
-Hugo 自带的是 LibSass，不认 `@use` / `@forward`——会原样透传成死文本，产出无样式的站却**不报错**。入口老实用 `@import`。另外 `min()` / `max()` 是真 Sass 函数，混合单位要 `unquote()`：
+Hugo 0.172 起不再内置 LibSass，样式交给外部 Dart Sass 编译，所以入口和组件一律用 `@use`——模块系统按文件隔离作用域，用到 `color()` 的组件要各自 `@use "functions" as *`。全局 `unquote` / `map-get` / `nth` 也已弃用，改用 `sass:string` / `sass:map` / `sass:list`：
 
-| 写法 | LibSass 下 | 说明 |
+| 写法 | Dart Sass 下 | 说明 |
 |---|---|---|
-| `@use "x"` | 透传成文本 | 改回 `@import` |
-| `min(680px, 100%)` | 报单位不兼容 | 包 `unquote("min(680px,100%)")` |
-| `clamp(1rem, 2vw, 2rem)` | 原样透传 | 纯 clamp 无需 unquote |
+| `@use "x"` | 正常加载 | 名字按文件作用域隔离，助手要各自 `@use` |
+| `min(680px, 100%)` | 原样透传 | 混合单位不再报错，老写法里的 `unquote()` 可以删 |
+| `clamp(1rem, 2vw, 2rem)` | 原样透传 | 同上 |
+| `min(320px, calc(100vw - 2rem))` | 去掉 `calc()` | 等价写法，无需干预 |
+| `"var(--color-x)"` | 引号会进 CSS | 函数返回字符串要 `string.unquote()` |
 
 ## 小结
 
-颜色进 map、`@each` 展开成变量、`color()` 助手统一取值，再记住 LibSass 的两三个脾气，主题样式就既集中又好改。
+颜色进 map、`@each` 展开成变量、`color()` 助手统一取值，再记住 Dart Sass 的两三个脾气，主题样式就既集中又好改。

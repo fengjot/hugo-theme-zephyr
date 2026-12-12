@@ -16,7 +16,7 @@
   {{- /* Language switch — links to the other language. The visible chip shows the CURRENT
          page language (an intentional "you are here" indicator, not the target); the aria
          announces the destination in the destination's language. Both strings come from i18n.
-         Fallback (CONVENTIONS §4): on monolingual pages (e.g. a tag term that only exists in
+         Fallback: on monolingual pages (e.g. a tag term that only exists in
          one language) `.Translations` is empty — drop back to the site home's AllTranslations
          so the chip links to the other language's home instead of disappearing entirely. */}}
   {{- $switches := .Translations }}

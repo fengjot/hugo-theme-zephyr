@@ -30,7 +30,7 @@
 ## 环境要求
 
 - **Hugo 0.172.0 标准版或更新。** 不需要 extended 版：主题通过 `css.Sass` 的 `transpiler = "dartsass"` 调用外部 Dart Sass 编译 SCSS。`theme.toml` 的 `min_version` 与根 `hugo.toml` 的 `[module.hugoVersion]` 都钉在 `0.172.0`。
-- **需要外部 Dart Sass（实测版本 1.108.2）。** 用环境变量 `DART_SASS_BINARY` 指向 `sass` 可执行文件（Windows 下是 `sass.bat`），不要把它加进 PATH。Hugo 以子进程方式调用它，所以这条路径必须写进站点配置的 `[security.exec] allow`，exampleSite 的配置已给出范例。样式源码只用 `@use` / `@forward`，仓库里不再有 `@import`。
+- **需要外部 Dart Sass（实测版本 1.108.2）。** 两种装法二选一：把 `sass` 所在目录加进 `PATH`（Hugo 默认策略已放行 `sass`，不用改配置）；或用环境变量 `DART_SASS_BINARY` 指向可执行文件（Windows 下是 `sass.bat`）。后者是绝对路径，而 `[security.exec] allow` 按**完整路径**匹配，所以要把这条路径写进站点配置的白名单，exampleSite 的配置给了通用范例。样式源码只用 `@use` / `@forward`，仓库里不再有 `@import`。
 
 ## 安装
 
@@ -368,6 +368,9 @@ hugo-theme-zephyr/
   每次重新构建都会把网格平移到"今天"。CI 缓存、分阶段预览或重建老快照会产生视觉不同的热力图。
   这是零 JS 静态 widget 的已知取舍；若需要确定性输出，可在站点 `lastmod` 或未来的 config 覆盖项
   里固定锚点。
+- **找不到 Dart Sass 时会静默沿用旧缓存。** Hugo 找不到 Dart Sass 可执行文件时会回退读 `resources/_gen`
+  里的缓存而不重编（冷缓存则直接报错），于是改了 SCSS 也不生效。升级或换机器后请确认 `PATH` /
+  `DART_SASS_BINARY` 能解析到二进制，或删掉 `resources/` 重建。
 - **仅在 Hugo 0.172.0（标准版）+ 外部 Dart Sass 1.108.2 上回归测试过。** `theme.toml` 的 `min_version`
   钉在 0.172.0——主题的全部模板 API 与 SCSS 管线都在这版验证通过。更新版 Hugo *应当*兼容，但主题未做
   跨 minor 版本的 CI 矩阵；若未来版本的 template API 或 transpiler 行为有变，可能需要跟进适配。
