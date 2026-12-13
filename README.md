@@ -8,7 +8,7 @@ third-party dependencies by default.
 
 > 来去皆是自由风，该相逢时自相逢。 — fengjot
 
-![Zephyr screenshot](images/screenshot.png)
+![Zephyr screenshot](https://raw.githubusercontent.com/fengjot/hugo-theme-zephyr/main/images/screenshot.png)
 
 ## Features
 
@@ -66,7 +66,10 @@ And in your `hugo.toml`:
 
 ## Try the demo site
 
-The runnable demo lives in `exampleSite/`. Clone the repo and serve it:
+A hosted build of `exampleSite/` is published to GitHub Pages on every push to `main`:
+<https://fengjot.github.io/hugo-theme-zephyr/>.
+
+To run it locally instead, clone the repo and serve it:
 
 ```sh
 git clone https://github.com/fengjot/hugo-theme-zephyr.git
@@ -108,9 +111,13 @@ keys you need. The important ones:
 - `params.ogImage` — the last-tier OpenGraph / Twitter share image, used when a page has no `cover`
   and no `images` **and** you have unset `avatar`. Point it at a wide image (≥1200×630) so social
   cards crop well; the cascade is `page.cover → page.images[0] → site.avatar → site.ogImage`.
+- `params.notFound.image` / `.motion` / `.width` — the 404 wind-letter illustration: swap in your
+  own picture, toggle its motion, cap its width in px. The same picture stands in for prose images
+  that fail to load, so "missing" reads the same everywhere.
 
 All image params point at files you place in your site's `static/` directory. They are optional and
-gated — if unset, the layout falls back to a CSS gradient rather than a broken image.
+gated — if unset, the layout falls back to a CSS gradient rather than a broken image; `notFound.image`
+falls back to the built-in ink scene instead.
 
 ### SEO & social preview
 
@@ -374,7 +381,7 @@ SCSS as secondary development, keeping config lean.
 - **`x-default` hreflang is a self-reference.** Because the theme has no dedicated language-picker
   landing page, `<link rel="alternate" hreflang="x-default">` points at the current page's own
   permalink. This is a valid pattern per Google's own docs, but if you build a picker page later,
-  override `layouts/partials/head.html`'s `$xdefault` variable.
+  repoint the `hreflang="x-default"` link in `layouts/partials/head.html` at it.
 - **CJK rendering varies by OS.** No Chinese webfont is bundled (each family is 5-10 MB and the
   content is yours to write); Chinese glyphs fall through the stacks in `_tokens.scss` to system
   faces (Songti / SimSun for serif, PingFang / Microsoft YaHei for sans). Fine-tune the stacks for

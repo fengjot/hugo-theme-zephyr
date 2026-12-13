@@ -7,7 +7,7 @@
 
 > 来去皆是自由风，该相逢时自相逢。 — 风笺客
 
-![Zephyr 截图](images/screenshot.png)
+![Zephyr 截图](https://raw.githubusercontent.com/fengjot/hugo-theme-zephyr/main/images/screenshot.png)
 
 ## 特性
 
@@ -65,7 +65,10 @@ hugo mod get github.com/fengjot/hugo-theme-zephyr
 
 ## 试用演示站
 
-可运行的演示站在 `exampleSite/`。克隆仓库后本地起服务：
+`exampleSite/` 的在线构建随每次 push 到 `main` 发布到 GitHub Pages：
+<https://fengjot.github.io/hugo-theme-zephyr/>。
+
+想在本地跑，克隆仓库后起服务：
 
 ```sh
 git clone https://github.com/fengjot/hugo-theme-zephyr.git
@@ -108,9 +111,11 @@ baseURL = "https://your-domain.com/"
 - `params.ogImage`——OpenGraph / Twitter 卡片分享图的最后一级兜底，当页面既没有 `cover`
   也没有 `images` **且**你没设 `avatar` 时才轮到它。建议指向一张宽图（≥1200×630），社交卡片
   裁切比例才合适；整条级联是 `page.cover → page.images[0] → site.avatar → site.ogImage`。
+- `params.notFound.image` / `.motion` / `.width`——404 的"被风吹走的那一页"插画：换自定义图、
+  动效开关、最大宽度 px。正文图片加载失败时的替代画面复用同一张，全站"失踪"语义统一。
 
 所有图片参数都指向你放在站点 `static/` 目录下的文件，均为可选并带门控——不设置时布局回落到 CSS
-渐变，而不会出现裂图。
+渐变，而不会出现裂图；`notFound.image` 不设置时回落到内置水墨场景。
 
 ### SEO 与分享元数据
 
@@ -353,7 +358,8 @@ hugo-theme-zephyr/
   `wind-deep`（5.95:1），详见 `_tokens.scss` 行内注释。
 - **`x-default` hreflang 指向本页自身。** 主题没有专门的「选择语言」落地页，所以
   `<link rel="alternate" hreflang="x-default">` 走的是自指——这在 Google 官方文档里明确允许。
-  如果你以后加了一个语言选择中转页，覆盖 `layouts/partials/head.html` 里的 `$xdefault` 变量即可。
+  如果你以后加了一个语言选择中转页，把 `layouts/partials/head.html` 里 `hreflang="x-default"` 那条
+  link 的地址改指到它即可。
 - **中文渲染随操作系统变化。** 主题不内置 CJK webfont（每款 5–10 MB 而内容是你自己的），中文
   沿 `_tokens.scss` 里的字体栈回落到系统字体（衬线宋体/SimSun，无衬线苹方/微软雅黑）。要跨平台
   像素一致请按你的目标读者调整字体栈顺序。
