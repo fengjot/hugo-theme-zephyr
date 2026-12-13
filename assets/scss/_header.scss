@@ -1,6 +1,6 @@
 /* ============================================================
    Zephyr · site-header — the fixed full-bleed bar: brand (left) · nav (center) ·
-   tools (right). Two color regimes, both from tokens (CONVENTIONS §5) — the open-menu
+   tools (right). Two color regimes, both from tokens — the open-menu
    backdrop is the one exception, a fixed decorative $scrim-veil that dims the page behind it:
    · Default (scrolled / non-hero): a translucent paper wash that flips with the theme,
      via color(paper)/color(border) etc.
@@ -11,10 +11,13 @@
    on a color(wind-deep)/color(seal) fill; over the hero the active pill uses frozen
    color(on-dark) on color(hero-wind-deep), since the banner art never flips.
    ============================================================ */
+@use "functions" as *;
+@use "decor" as *;
+
 .site-header {
   position: fixed; top: 0; inset-inline: 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
-  padding: var(--s3) var(--s6);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-3) var(--s-6);
   background: color-mix(in srgb, color(paper) 82%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid color(border);
@@ -26,7 +29,7 @@
    focus ring we can't see. Mirrors the GOV.UK/Bootstrap sticky-nav pattern. */
 .site-header.is-hidden { transform: translateY(-100%); }
 .site-header.is-hidden:focus-within { transform: none; }
-.site-header__tools { display: flex; align-items: center; gap: var(--s2); }
+.site-header__tools { display: flex; align-items: center; gap: var(--s-2); }
 
 /* Over the home hero the header is transparent until scrolled; the scene is light in
    both themes, so brand and controls use the frozen hero tokens for contrast. */
@@ -39,7 +42,7 @@
 .has-hero .site-header:not(.is-scrolled) .btn--icon:hover { background: color(hero-wind-deep); color: color(on-dark); border-color: color(hero-wind-deep); }
 
 /* Brand: seal mark + wordmark */
-.brand { display: inline-flex; align-items: center; gap: var(--s3); }
+.brand { display: inline-flex; align-items: center; gap: var(--s-3); }
 .brand:hover { text-decoration: none; }
 .brand__seal { width: 34px; height: 34px; display: block; flex: none; }
 .brand__seal .seal__bg { fill: color(seal); }          /* wax ground flips with the theme */
@@ -48,10 +51,10 @@
 .brand__name { font-family: var(--font-serif); font-size: clamp(.95rem, 4.2vw, var(--fs-lg)); font-weight: 600; color: color(ink); letter-spacing: .02em; white-space: nowrap; }
 
 /* Main nav — pill links with active state */
-.site-header nav ul { display: flex; flex-wrap: wrap; gap: var(--s1); list-style: none; }
+.site-header nav ul { display: flex; flex-wrap: wrap; gap: var(--s-1); list-style: none; }
 .site-header nav a {
   font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 500; color: color(ink-soft);
-  padding: 6px var(--s4); border-radius: var(--r-pill);
+  padding: 6px var(--s-4); border-radius: var(--r-pill);
   transition: color .2s var(--ease), background .2s var(--ease);
 }
 .site-header nav a:hover { color: color(wind-deep); background: color(hover); text-decoration: none; }
@@ -66,10 +69,13 @@
      stop individual links from shrinking and wrapping their text (the earlier overlap bug).
    · JS enhancement (html.js-nav, set by nav-toggle.js) — nav collapses into a single-row
      header + hamburger dropdown, so the header stays one compact 68px row and the 16/9 hero
-     below has clear room (no two-row header covering the page-hero). */
+     below has clear room (no two-row header covering the page-hero).
+   The fallback needs :root:not(.js-nav): _tokens declares --header-h on a bare :root and is
+   emitted after this file, so a plain :root here would lose the cascade and leave the two-row
+   header without clearance. */
 @media (max-width: 640px) {
-  :root { --header-h: 108px; }
-  .site-header { flex-wrap: wrap; padding-inline: var(--s4); row-gap: var(--s2); }
+  :root:not(.js-nav) { --header-h: 108px; }
+  .site-header { flex-wrap: wrap; padding-inline: var(--s-4); row-gap: var(--s-2); }
   .site-header nav { order: 3; flex-basis: 100%; min-width: 0; }
   .site-header nav ul { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .site-header nav ul > li { flex: none; }
@@ -85,8 +91,8 @@
   .js-nav .site-header nav ul { display: none; }
   /* Menu card drops from the header's right edge (standard mobile pattern), items stacked
      left-aligned. Anchors to the fixed header (nearest positioned ancestor). */
-  .js-nav .site-header nav.is-open ul { display: flex; flex-direction: column; align-items: stretch; gap: var(--s1); position: absolute; top: 100%; right: var(--s4); left: auto; margin-top: var(--s2); width: max-content; min-width: 190px; max-width: calc(100vw - 2rem); padding: var(--s3); background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-2); text-align: left; overflow: visible; }
-  .js-nav .site-header nav.is-open ul a { padding: var(--s3) var(--s4); border-radius: var(--r-md); white-space: nowrap; }
+  .js-nav .site-header nav.is-open ul { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-1); position: absolute; top: 100%; right: var(--s-4); left: auto; margin-top: var(--s-2); width: max-content; min-width: 190px; max-width: calc(100vw - 2rem); padding: var(--s-3); background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-3); text-align: left; overflow: visible; }
+  .js-nav .site-header nav.is-open ul a { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); white-space: nowrap; }
   /* Semi-transparent backdrop dims the page behind the open menu; z-index 40 sits under the
      header (50) so the bar + menu stay lit while content behind is dimmed. Clicking it is an
      outside click → nav-toggle.js closes the menu. */
@@ -95,13 +101,13 @@
 
 /* Very narrow phones (≤420): brand + hamburger + three tool buttons (search / language /
    theme) exceed the viewport, so the language and theme chips get pushed off the right edge.
-   Tighten the bar's internal gaps and side padding (and shrink the wordmark a step at ≤360) so
+   Tighten the bar's internal gaps and side padding (and collapse the wordmark at ≤340) so
    all four controls stay visible down to ~320px — keeping the toggles reachable rather than
    burying them in the menu. Icon-button size is untouched; touch targets are handled separately
    by the pointer:coarse rule in _base.scss. */
 @media (max-width: 420px) {
-  .site-header { gap: var(--s2); padding-inline: var(--s3); }
-  .site-header__tools { gap: var(--s1); }
+  .site-header { gap: var(--s-2); padding-inline: var(--s-3); }
+  .site-header__tools { gap: var(--s-1); }
 }
 @media (max-width: 340px) {
   /* The longest wordmarks (e.g. "Zephyr Letters") still can't share a ~320px bar with four

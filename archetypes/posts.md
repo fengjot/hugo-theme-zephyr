@@ -2,9 +2,9 @@
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
 date = '{{ .Date }}'
 draft = true
-# One-line summary shown in card lists, RSS, and OpenGraph. Also used to fall
-# back as `<meta name="description">` when present; leave empty to let Hugo
-# truncate the page summary instead.
+# One-line summary shown in card lists, OpenGraph, and the page's own
+# `<meta name="description">`. Leave empty to let the theme truncate the page
+# summary instead. RSS items carry the rendered summary, not this field.
 description = ""
 # Taxonomy entries. Both are optional but drive the /tags/ and /categories/
 # term pages the theme renders.

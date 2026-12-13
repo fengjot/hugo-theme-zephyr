@@ -200,6 +200,8 @@ other = "复制代码"
 other = "点击复制"
 [copied]
 other = "已复制"
+[imageLost]
+other = "这幅图没能随风抵达"
 [seriesOf]
 other = "本文属于"
 [seriesParts]

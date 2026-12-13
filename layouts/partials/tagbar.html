@@ -19,10 +19,10 @@
 {{- end }}
 {{- $rows = sort $rows "orderkey" "asc" }}
 <nav class="tagbar" aria-label="{{ T "tags" }}">
-  <a class="tagbar__chip is-active" href="{{ "/posts/" | relLangURL }}">{{ T "allTag" }}<b>{{ len $posts }}</b></a>
+  <a class="tagbar__chip is-active" href="{{ "posts/" | relLangURL }}">{{ T "allTag" }}<b>{{ len $posts }}</b></a>
   {{- range first 6 $rows }}
   {{- $term := site.GetPage (printf "/tags/%s" .tag) }}
-  <a class="tagbar__chip" href="{{ with $term }}{{ .RelPermalink }}{{ else }}{{ "/tags/" | relLangURL }}{{ end }}">{{ .tag }}<b>{{ .count }}</b></a>
+  <a class="tagbar__chip" href="{{ with $term }}{{ .RelPermalink }}{{ else }}{{ "tags/" | relLangURL }}{{ end }}">{{ .tag }}<b>{{ .count }}</b></a>
   {{- end }}
-  <a class="tagbar__chip tagbar__chip--more" href="{{ "/tags/" | relLangURL }}">{{ T "moreTags" }}{{ partial "icon.html" "chevron-right" }}</a>
+  <a class="tagbar__chip tagbar__chip--more" href="{{ "tags/" | relLangURL }}">{{ T "moreTags" }}{{ partial "icon.html" "chevron-right" }}</a>
 </nav>

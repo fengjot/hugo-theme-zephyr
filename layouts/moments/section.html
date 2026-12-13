@@ -1,14 +1,15 @@
 {{ define "main" }}
   {{- /* Moments feed — month-grouped jots: text, optional photo grid, tags.
-         Photos are decorative CSS background-images; the container is aria-hidden because
-         the jot body already carries the meaning (CONVENTIONS §11). */}}
+         The grid comes from the shared jot-photos partial, capped here at nine tiles with a
+         "+N" overlay; the jot's own page shows every photo. */}}
   {{ partial "page-hero.html" . }}
 
   <div class="u-container">
     <div class="site-layout">
       <div class="site-layout__main">
 
-        {{- $moments := .RegularPages }}
+        {{- /* Same source as the heatmap widget, so the feed count and the widget agree */}}
+        {{- $moments := where site.RegularPages "Section" "moments" }}
         <div class="post-toolbar">
           <div class="feed-title"><span class="feed-title__dot" aria-hidden="true"></span>{{ T "allMoments" }}</div>
           <span class="toolbar-hint">{{ i18n "momentsHint" (dict "Count" (len $moments)) }}</span>
@@ -22,9 +23,9 @@
           <a class="tagbar__chip is-active" href="{{ .RelPermalink }}">{{ T "allTag" }}<b>{{ len $moments }}</b></a>
           {{- range first 7 (sort $rows "orderkey" "asc") }}
           {{- $term := site.GetPage (printf "/tags/%s" .tag) }}
-          <a class="tagbar__chip" href="{{ with $term }}{{ .RelPermalink }}{{ else }}{{ "/tags/" | relLangURL }}{{ end }}">{{ .tag }}<b>{{ .count }}</b></a>
+          <a class="tagbar__chip" href="{{ with $term }}{{ .RelPermalink }}{{ else }}{{ "tags/" | relLangURL }}{{ end }}">{{ .tag }}<b>{{ .count }}</b></a>
           {{- end }}
-          <a class="tagbar__chip tagbar__chip--more" href="{{ "/tags/" | relLangURL }}">{{ T "moreTags" }}{{ partial "icon.html" "chevron-right" }}</a>
+          <a class="tagbar__chip tagbar__chip--more" href="{{ "tags/" | relLangURL }}">{{ T "moreTags" }}{{ partial "icon.html" "chevron-right" }}</a>
         </nav>
 
         {{- /* Paginate newest-first, then group by month */}}
@@ -34,21 +35,11 @@
           {{- $d := (index $g.Pages 0).Date }}
           <div class="month-band"><span class="month-band__month">{{ $d.Year }} · {{ i18n (printf "month%d" (int $d.Month)) }}</span><span class="month-band__line" aria-hidden="true"></span></div>
           {{- range $g.Pages }}
-          {{- $imgs := .Params.images }}
-          {{- $count := int (.Params.gallery | default 0) }}{{ with $imgs }}{{ $count = len . }}{{ end }}
           <article class="jot">
             <div class="jot__side"><span class="jot__date">{{ .Date | time.Format (i18n "dateCompactFmt") }}</span></div>
             <div class="jot__main">
               <p class="jot__text">{{ .Summary | plainify }}</p>
-              {{- if gt $count 0 }}
-              {{- $cls := "many" }}{{ if le $count 1 }}{{ $cls = "1" }}{{ else if eq $count 2 }}{{ $cls = "2" }}{{ else if eq $count 3 }}{{ $cls = "3" }}{{ else if eq $count 4 }}{{ $cls = "4" }}{{ end }}
-              <div class="jot__photos jot__photos--{{ $cls }}" aria-hidden="true">
-                {{- range $i := seq (cond (gt $count 9) 9 $count) }}
-                {{- $idx := sub $i 1 }}
-                <span{{ with $imgs }} style="background-image:url('{{ (index . $idx) | relURL }}')"{{ end }}{{ if and (eq $idx 8) (gt $count 9) }} class="jot__more-photo" data-n="+{{ sub $count 9 }}"{{ end }}></span>
-                {{- end }}
-              </div>
-              {{- end }}
+              {{ partial "jot-photos.html" (dict "page" . "limit" 9) }}
               {{- with .Params.tags }}<div class="jot__tags">{{ range . }}<span>#{{ . }}</span>{{ end }}</div>{{ end }}
             </div>
           </article>

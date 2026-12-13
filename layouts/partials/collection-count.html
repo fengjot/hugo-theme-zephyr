@@ -1,8 +1,8 @@
 {{- /* Collection member count — the single source for the shelf badge. Given a collection
        page, returns how many posts in the current language carry `collection = "<basename>"`
-       in their front matter. Mirrors collections/single.html's own query so the shelf badge
-       and the detail page can never drift, and removes the need for a hand-maintained
-       `count` field. Returns a value → call with `partial`, never `partialCached` (§9). */ -}}
+       in their front matter. Counts the list collections/single.html renders, so the badge
+       and the detail page can never drift, and no hand-maintained `count` field is needed.
+       Returns a value → call with `partial`, never `partialCached`. */ -}}
 {{- $key := "" -}}
 {{- with .File }}{{ $key = .ContentBaseName }}{{ end -}}
-{{- return (len (where (where site.RegularPages "Section" "posts") "Params.collection" $key)) -}}
+{{- return (len (partial "collection-members.html" $key)) -}}

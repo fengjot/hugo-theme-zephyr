@@ -1,0 +1,49 @@
+{{- /* 404 art — the page the wind took. A tilted letter sheet with its ruled lines still
+       trailing off, a cinnabar seal at the foot, three wind strokes and a few loose ink
+       motes where the words used to be. Inline so every stroke takes its colour from the
+       theme tokens and flips with light/dark; motion lives in _notfound.scss. Decorative:
+       the title already says it in words.
+       params.notFound.image swaps the whole scene for an adopter's own picture, and
+       params.notFound.motion / .width tune it without touching templates. Pass a dict with
+       "class" to reuse the scene elsewhere (the failed-image note) at another size. */}}
+{{- $nf := site.Params.notfound | default dict -}}
+{{- $w := 620 -}}{{- with $nf.width }}{{ $w = . }}{{ end -}}
+{{- $motion := true -}}{{- if isset $nf "motion" }}{{ $motion = $nf.motion }}{{ end -}}
+{{- $cls := "nf-art" -}}
+{{- if reflect.IsMap . }}{{ with .class }}{{ $cls = printf "%s %s" $cls . }}{{ end }}{{ end -}}
+{{- if not $motion }}{{ $cls = printf "%s nf-art--still" $cls }}{{ end -}}
+{{- $img := $nf.image | default "" -}}
+{{- if and (strings.HasPrefix $img "/") (not (strings.HasPrefix $img "//")) -}}
+  {{- $img = $img | strings.TrimPrefix "/" -}}
+{{- end -}}
+{{- with $img -}}
+<img class="{{ $cls }} nf-art--img" src="{{ . | relURL }}" alt="" style="--nf-w: {{ $w }}px" decoding="async">
+{{- else -}}
+<svg class="{{ $cls }}" style="--nf-w: {{ $w }}px" viewBox="0 0 320 200" fill="none" aria-hidden="true" focusable="false">
+  <path class="nf-art__hill" d="M-160 178c40-9 80-9 120 0c20 4 40 4 40 0c40-9 80-9 120 0c20 4 40 4 40 0c40-9 80-9 120 0c20 4 40 4 40 0c40-9 80-9 120 0c20 4 40 4 40 0V200H-160Z"/>
+  <g class="nf-art__wind" stroke-linecap="round">
+    <path d="M14 84C62 66 108 96 156 78"/>
+    <path d="M6 112c56-18 110 12 164-8"/>
+    <path d="M28 140c46-16 84 8 124-6"/>
+  </g>
+  <g class="nf-art__mote">
+    <circle cx="166" cy="66" r="2.4"/>
+    <circle cx="148" cy="98" r="1.9"/>
+    <circle cx="174" cy="128" r="1.6"/>
+  </g>
+  <g transform="rotate(-11 232 104)">
+    <g class="nf-art__letter">
+      <path class="nf-art__sheet" d="M194 54h60l20 20v76a5 5 0 0 1-5 5h-75a5 5 0 0 1-5-5V59a5 5 0 0 1 5-5Z"/>
+      <path class="nf-art__fold" d="M254 54l20 20h-15a5 5 0 0 1-5-5Z"/>
+      <g class="nf-art__rule" stroke-linecap="round">
+        <path d="M203 82h59"/>
+        <path d="M203 97h49"/>
+        <path d="M203 112h63"/>
+        <path d="M203 127h35"/>
+      </g>
+      <rect class="nf-art__seal" x="246" y="131" width="16" height="16" rx="3"/>
+      <path class="nf-art__seal-mark" d="M250 139h8M254 135v8" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
+{{- end -}}

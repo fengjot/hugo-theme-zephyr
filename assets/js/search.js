@@ -19,6 +19,7 @@
 
   var docs = null;      // null = not loaded yet; [] = loaded (or failed)
   var failed = false;
+  var loading = false;  // a fetch is in flight; reopening must not start a second one
   var previouslyFocused = null;   // element that opened the dialog; restored on close
 
   function esc(s) {
@@ -86,7 +87,9 @@
     });
 
     hits.sort(function (a, b) {
-      return b.score - a.score || (a.d.date < b.d.date ? 1 : -1);  // score, then newest
+      if (b.score !== a.score) return b.score - a.score;   // score first
+      if (a.d.date === b.d.date) return 0;                 // then newest, ties kept stable
+      return a.d.date < b.d.date ? 1 : -1;
     });
 
     if (!hits.length) { status(MSG.none); return; }
@@ -105,14 +108,15 @@
   }
 
   function load() {
+    loading = true;
     status(MSG.loading);
     fetch(indexURL).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (data) {
-      docs = data; failed = false; run();
+      docs = data; failed = false; loading = false; run();
     }).catch(function () {
-      docs = []; failed = true; status(MSG.error);
+      docs = []; failed = true; loading = false; status(MSG.error);
     });
   }
 
@@ -122,7 +126,7 @@
     requestAnimationFrame(function () { root.classList.add("is-open"); });
     document.body.classList.add("is-search-open");
     input.focus();
-    if (docs === null) load(); else run();
+    if (docs === null) { if (!loading) load(); } else run();
   }
   function close() {
     root.classList.remove("is-open");

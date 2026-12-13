@@ -4,7 +4,8 @@ license = "MIT"
 licenselink = "https://github.com/fengjot/hugo-theme-zephyr/blob/main/LICENSE"
 description = "A bilingual personal blog theme with a Chinese-ink aesthetic — wind & letter, light/dark."
 homepage = "https://github.com/fengjot/hugo-theme-zephyr"
-min_version = "0.161.1"
+demosite = "https://fengjot.github.io/hugo-theme-zephyr/"
+min_version = "0.172.0"
 
 tags = ["blog", "personal", "multilingual", "dark-mode", "minimal", "clean", "chinese"]
 features = ["i18n", "dark-mode", "responsive", "taxonomy", "syntax-highlighting"]

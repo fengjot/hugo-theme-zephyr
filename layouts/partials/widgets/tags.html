@@ -1,5 +1,5 @@
 {{- /* Sidebar widget: tag cloud — the most-used tags are emphasized by weight, not size.
-       Composite orderkey for deterministic count-desc / name-asc (CONVENTIONS §14). */}}
+       Composite orderkey for deterministic count-desc / name-asc. */}}
 {{- with site.Taxonomies.tags }}
 {{- $rows := slice }}
 {{- range . }}

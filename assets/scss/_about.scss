@@ -1,58 +1,60 @@
 /* ============================================================
    Zephyr · about — the letter card, contact cards and sign-off on /about.
-   Palette colors come only from color($role) tokens (CONVENTIONS §5); non-color
+   Palette colors come only from color($role) tokens; non-color
    tokens (type/spacing/radius/motion) stay as var(). The lone #000 below is a
    mask luminance stop, not a painted color — it only fades the paper ruling out,
    so it deliberately stays a raw black and is outside the token system.
    ============================================================ */
-.about-wrap { max-width: 920px; margin-inline: auto; padding-inline: var(--s6); padding-block: var(--s8) var(--s9); }
+@use "functions" as *;
+
+.about-wrap { max-width: 920px; margin-inline: auto; padding-inline: var(--s-6); padding-block: var(--s-8) var(--s-9); }
 
 /* Letter card with faint paper ruling */
-.letter { position: relative; overflow: hidden; padding: var(--s8) var(--s7); background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-1); }
+.letter { position: relative; overflow: hidden; padding: var(--s-8) var(--s-7); background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-1); }
 .letter::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45; background: repeating-linear-gradient(color(paper-line) 0 1px, transparent 1px 34px); -webkit-mask-image: linear-gradient(transparent, #000 90px); mask-image: linear-gradient(transparent, #000 90px); }
 .letter > * { position: relative; z-index: 1; }
 
-.letterhead { display: flex; align-items: center; gap: var(--s5); padding-bottom: var(--s5); margin-bottom: var(--s6); border-bottom: 1px solid color(paper-line); }
-.letterhead__avatar { width: 72px; height: 72px; border-radius: 50%; flex: none; background-size: cover; background-position: center; background-image: linear-gradient(135deg, color(wind-g2), color(wind-g1)); box-shadow: 0 0 0 4px color(surface), 0 0 0 5px color(border); }
+.letterhead { display: flex; align-items: center; gap: var(--s-5); padding-bottom: var(--s-5); margin-bottom: var(--s-6); border-bottom: 1px solid color(paper-line); }
+.letterhead__avatar { width: 72px; height: 72px; border-radius: var(--r-sm); flex: none; background-size: cover; background-position: center; background-image: linear-gradient(135deg, color(wind-g2), color(wind-g1)); box-shadow: 0 0 0 4px color(surface), 0 0 0 5px color(border); }
 .letterhead__who { flex: 1; min-width: 0; }
-.letterhead__name { display: flex; align-items: baseline; gap: var(--s3); flex-wrap: wrap; font-family: var(--font-serif); font-size: var(--fs-xl); font-weight: 600; }
+.letterhead__name { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; font-family: var(--font-serif); font-size: var(--fs-xl); font-weight: 600; }
 .letterhead__handle { font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: 400; letter-spacing: .12em; color: color(ink-faint); }
 .letterhead__sig { margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-sm); color: color(ink-soft); }
 
-.letter__hi { font-family: var(--font-serif); font-size: var(--fs-lg); color: color(ink); margin-bottom: var(--s4); }
+.letter__hi { font-family: var(--font-serif); font-size: var(--fs-lg); color: color(ink); margin-bottom: var(--s-4); }
 .letter__body { font-family: var(--font-serif); font-size: var(--fs-md); line-height: var(--lh-read); color: color(ink-soft); }
-.letter__body p { margin: var(--s5) 0; }
+.letter__body p { margin: var(--s-5) 0; }
 .letter__body p:first-child { margin-top: 0; }
 .letter__body p:last-child { margin-bottom: 0; }
 .letter__body strong { color: color(ink); font-weight: 600; }
 .letter__body em { color: color(wind-deep); font-style: italic; }
 
 /* Contact cards — built from the site social links */
-.contact { margin-top: var(--s8); }
-.contact__title { display: flex; align-items: center; gap: var(--s4); margin-bottom: var(--s5); font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; color: color(ink); }
+.contact { margin-top: var(--s-8); }
+.contact__title { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; color: color(ink); }
 .contact__title .line { flex: 1; height: 1px; background: linear-gradient(90deg, color(border), transparent); }
-.contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
-.ccard { display: flex; align-items: center; gap: var(--s4); padding: var(--s4) var(--s5); background: color(surface); border: 1px solid color(border); border-radius: var(--r-md); box-shadow: var(--sh-1); transition: transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease); }
-.ccard:hover { transform: translateY(-3px); border-color: color(wind); box-shadow: var(--sh-2); text-decoration: none; }
+.contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
+.ccard { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) var(--s-5); background: color(surface); border: 1px solid color(border); border-radius: var(--r-md); box-shadow: var(--sh-1); transition: border-color .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease); }
+.ccard:hover { border-color: color(wind); box-shadow: var(--sh-2); background: color(hover); text-decoration: none; }
 .ccard__ic { width: 44px; height: 44px; border-radius: var(--r-md); display: grid; place-items: center; background: color(surface-2); color: color(wind); flex: none; }
 .ccard__ic svg { width: 21px; height: 21px; }
 .ccard__label { display: block; font-family: var(--font-sans); font-size: var(--fs-xs); color: color(ink-faint); }
 .ccard__value { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: var(--fs-sm); color: color(ink); word-break: break-all; }
 
 /* Contact-shape card (wechat/QQ/email with a copyable value). Same footprint as a link
-   card now that the QR is omitted; no lift-on-hover — only the value button is interactive,
-   so the whole card must not read as clickable. */
-.ccard--contact:hover { transform: none; border-color: color(border); box-shadow: var(--sh-1); }
+   card now that the QR is omitted; no hover response on the card itself — only the value
+   button is interactive, so the whole card must not read as clickable. */
+.ccard--contact:hover { border-color: color(border); box-shadow: var(--sh-1); background: color(surface); }
 .ccard--contact .ccard__value { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: color .2s var(--ease); }
 .ccard--contact .ccard__value:hover,
 .ccard--contact .ccard__value.is-copied { color: color(wind-deep); }
 
 /* Sign-off card is the last block here — give it room above, none below */
-.about-wrap .end-cta { margin-top: var(--s8); margin-bottom: 0; }
+.about-wrap .end-cta { margin-top: var(--s-8); margin-bottom: 0; }
 
 @media (max-width: 640px) {
   .contact-grid { grid-template-columns: 1fr; }
   .letterhead { flex-direction: column; text-align: center; }
   .letterhead__name { justify-content: center; }
-  .letter { padding: var(--s6) var(--s5); }
+  .letter { padding: var(--s-6) var(--s-5); }
 }

@@ -4,7 +4,7 @@
    grows while the letter slides up and the front pocket slides down, like drawing a
    letter out to read. Pure CSS/SVG, no external images.
 
-   Colors (CONVENTIONS §5): the letter itself is an ordinary page surface, so it uses
+   Colors: the letter itself is an ordinary page surface, so it uses
    the flipping color($role) tokens. The envelope greens are decorative (tier 3) and
    used only here, so they live as local SCSS vars, exposed through the component-scoped
    --e-* custom properties with their own light/dark block — a self-contained mini
@@ -12,6 +12,7 @@
    lighten/darken anchors (not palette colors), and the rgba() drop-shadows are fixed
    functional shadows, so both stay literal by design.
    ============================================================ */
+@use "functions" as *;
 
 /* Envelope palette — light values, then the dark-theme override below. Named once so
    each panel reads by role (back / flap / front-top / front-bot / seam). */
@@ -26,10 +27,10 @@ $env-front-top-dk:  #357160;
 $env-front-bot-dk:  #22473D;
 $env-seam-dk:       rgba(255, 255, 255, .12);
 
-.env-stage { padding-block: var(--s2) var(--s5); }
+.env-stage { padding-block: var(--s-2) var(--s-5); }
 
 .env {
-  position: relative; width: unquote("min(680px, 100%)"); margin-inline: auto; overflow: hidden;
+  position: relative; width: min(680px, 100%); margin-inline: auto; overflow: hidden;
   height: var(--env-h); border-radius: var(--r-lg); cursor: pointer; box-shadow: var(--sh-1);
   background: radial-gradient(135% 100% at 50% 22%, color-mix(in srgb, var(--e-back) 88%, #fff), var(--e-back) 48%, color-mix(in srgb, var(--e-back) 72%, #000));
   transition: height .6s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease);
@@ -81,20 +82,20 @@ $env-seam-dk:       rgba(255, 255, 255, .12);
   background: color(seal); color: color(on-accent); font-family: var(--font-serif); font-weight: 600; font-size: var(--fs-lg);
   display: grid; place-items: center; transform: rotate(-4deg); box-shadow: var(--sh-1);
 }
-.env__body { padding: var(--s5) clamp(var(--s5), 5vw, var(--s7)); text-align: center; }
-.env__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: .22em; text-transform: uppercase; color: color(wind); font-weight: 600; margin-bottom: var(--s2); }
+.env__body { padding: var(--s-5) clamp(var(--s-5), 5vw, var(--s-7)); text-align: center; }
+.env__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: .22em; text-transform: uppercase; color: color(wind); font-weight: 600; margin-bottom: var(--s-2); }
 .env__title { font-family: var(--font-serif); font-size: var(--fs-xl); font-weight: 600; color: color(wind-deep); line-height: 1.3; }
-.env__rule { width: 46px; height: 2px; margin: var(--s3) auto var(--s4); border-radius: 2px; background: linear-gradient(90deg, transparent, color(wind), transparent); }
-.env__lead { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-md); color: color(ink-soft); margin-bottom: var(--s4); }
+.env__rule { width: 46px; height: 2px; margin: var(--s-3) auto var(--s-4); border-radius: 2px; background: linear-gradient(90deg, transparent, color(wind), transparent); }
+.env__lead { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-md); color: color(ink-soft); margin-bottom: var(--s-4); }
 .env__msg { font-family: var(--font-serif); font-size: var(--fs-md); color: color(ink); line-height: 1.85; }
 .env__msg span { display: block; }
-.env__deco { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin: var(--s5) 0 var(--s4); color: color(wind); }
+.env__deco { display: flex; align-items: center; justify-content: center; gap: var(--s-2); margin: var(--s-5) 0 var(--s-4); color: color(wind); }
 .env__deco svg { width: 14px; height: 14px; }
 .env__deco-star { color: color(seal); }
 .env__deco-line { height: 1px; width: 54px; background: linear-gradient(90deg, transparent, color(border)); }
 .env__deco-line--r { background: linear-gradient(270deg, transparent, color(border)); }
 .env__sign { font-family: var(--font-sans); font-size: var(--fs-xs); color: color(ink-faint); letter-spacing: .06em; }
-.env__sign b { display: block; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-sm); color: color(ink-soft); font-weight: 400; margin-bottom: var(--s1); }
+.env__sign b { display: block; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-sm); color: color(ink-soft); font-weight: 400; margin-bottom: var(--s-1); }
 
 /* Touch / no-hover — show the letter open by default since there is nothing to hover */
 @media (hover: none) {

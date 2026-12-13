@@ -8,7 +8,7 @@ third-party dependencies by default.
 
 > 来去皆是自由风，该相逢时自相逢。 — fengjot
 
-![Zephyr screenshot](images/screenshot.png)
+![Zephyr screenshot](https://raw.githubusercontent.com/fengjot/hugo-theme-zephyr/main/images/screenshot.png)
 
 ## Features
 
@@ -30,8 +30,8 @@ third-party dependencies by default.
 
 ## Requirements
 
-- **Hugo extended 0.161.1 or newer.** The extended build is required (the theme compiles SCSS through Hugo Pipes). `min_version` in `theme.toml` is pinned to `0.161.1`.
-- **SCSS compiles via Hugo's embedded LibSass, which is deprecated.** Sass / `.scss` itself is fully supported and not going away — what's deprecated is the *engine*: Hugo bundles the unmaintained LibSass compiler (deprecated upstream in 2020), and Hugo deprecated its embedded LibSass transpiler in v0.153.0 with removal planned in a future release. You *can* set `transpiler = 'dartsass'` on a newer Hugo and the `.scss` sources keep working — Dart Sass still honours `@import` today, only printing a deprecation warning per file. The theme will be migrated to `@use` / `@forward` in a dedicated follow-up when Hugo removes LibSass; no action is needed from you at this point.
+- **Hugo 0.172.0 (standard build) or newer.** The extended build is not required: the theme compiles SCSS through `css.Sass` with `transpiler = "dartsass"`, which shells out to an external Dart Sass. `min_version` in `theme.toml` and `[module.hugoVersion]` in the root `hugo.toml` are both pinned to `0.172.0`.
+- **External Dart Sass (verified with 1.108.2).** Either add the directory holding `sass` to `PATH` (Hugo's default policy already allows `sass`, so no config change is needed), or point the `DART_SASS_BINARY` environment variable at the executable (`sass.bat` on Windows). The latter is an absolute path, and `[security.exec] allow` is matched against the **full path**, so that path must be allow-listed in your site config — the demo config shows the pattern. The stylesheets use `@use` / `@forward` only; no `@import` is left in the repo.
 
 ## Installation
 
@@ -66,7 +66,10 @@ And in your `hugo.toml`:
 
 ## Try the demo site
 
-The runnable demo lives in `exampleSite/`. Clone the repo and serve it:
+A hosted build of `exampleSite/` is published to GitHub Pages on every push to `main`:
+<https://fengjot.github.io/hugo-theme-zephyr/>.
+
+To run it locally instead, clone the repo and serve it:
 
 ```sh
 git clone https://github.com/fengjot/hugo-theme-zephyr.git
@@ -108,9 +111,13 @@ keys you need. The important ones:
 - `params.ogImage` — the last-tier OpenGraph / Twitter share image, used when a page has no `cover`
   and no `images` **and** you have unset `avatar`. Point it at a wide image (≥1200×630) so social
   cards crop well; the cascade is `page.cover → page.images[0] → site.avatar → site.ogImage`.
+- `params.notFound.image` / `.motion` / `.width` — the 404 wind-letter illustration: swap in your
+  own picture, toggle its motion, cap its width in px. The same picture stands in for prose images
+  that fail to load, so "missing" reads the same everywhere.
 
 All image params point at files you place in your site's `static/` directory. They are optional and
-gated — if unset, the layout falls back to a CSS gradient rather than a broken image.
+gated — if unset, the layout falls back to a CSS gradient rather than a broken image; `notFound.image`
+falls back to the built-in ink scene instead.
 
 ### SEO & social preview
 
@@ -370,11 +377,11 @@ SCSS as secondary development, keeping config lean.
   at the small-text 4.5:1 threshold. By design: the token is only used for `--fs-xs` / `--fs-sm`
   de-emphasized chrome (post dates, tag chips, count badges, footer copyright). Bumping it to
   AA-small would flatten that hierarchy; instead, every solid-fill button and body-text link uses
-  `wind-deep` (5.95:1) — see CONVENTIONS §5 / `_tokens.scss` inline note.
+  `wind-deep` (5.95:1) — see the inline note in `_tokens.scss`.
 - **`x-default` hreflang is a self-reference.** Because the theme has no dedicated language-picker
   landing page, `<link rel="alternate" hreflang="x-default">` points at the current page's own
   permalink. This is a valid pattern per Google's own docs, but if you build a picker page later,
-  override `layouts/partials/head.html`'s `$xdefault` variable.
+  repoint the `hreflang="x-default"` link in `layouts/partials/head.html` at it.
 - **CJK rendering varies by OS.** No Chinese webfont is bundled (each family is 5-10 MB and the
   content is yours to write); Chinese glyphs fall through the stacks in `_tokens.scss` to system
   faces (Songti / SimSun for serif, PingFang / Microsoft YaHei for sans). Fine-tune the stacks for
@@ -393,10 +400,14 @@ SCSS as secondary development, keeping config lean.
   previews, or rebuilding an older snapshot will produce a visually different heatmap. This is a
   known trade-off for a zero-JS static widget; if deterministic output matters, set a fixed anchor
   via a site-level `lastmod` or a future config override.
-- **Only Hugo 0.161.1 is regression-tested.** `min_version` in `theme.toml` is pinned to the version
-  the theme was developed and verified against. Newer Hugo releases *should* work, but the theme has
-  not been CI-tested against every minor release; template API or transpiler behaviour changes in a
-  future Hugo version could require follow-up.
+- **Stale CSS when Dart Sass is missing.** If Hugo cannot find the Dart Sass executable it falls back to
+  the `resources/_gen` cache instead of recompiling (with a cold cache it fails loudly), so SCSS edits
+  silently do nothing. After upgrading or switching machines, make sure `PATH` / `DART_SASS_BINARY`
+  resolves to the binary, or delete `resources/` and rebuild.
+- **Only Hugo 0.172.0 (standard) with external Dart Sass 1.108.2 is regression-tested.** `min_version`
+  in `theme.toml` is pinned to the Hugo version the theme was developed and verified against. Newer
+  Hugo releases *should* work, but the theme has not been CI-tested against every minor release;
+  template API or transpiler behaviour changes in a future Hugo version could require follow-up.
 
 For Chinese-speaking users, [`exampleSite/hugo.reference.zh-CN.toml`](exampleSite/hugo.reference.zh-CN.toml)
 is a fully Chinese-annotated parallel config Hugo does not load (files with a `.reference.` prefix

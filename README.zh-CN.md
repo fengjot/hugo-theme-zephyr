@@ -7,7 +7,7 @@
 
 > 来去皆是自由风，该相逢时自相逢。 — 风笺客
 
-![Zephyr 截图](images/screenshot.png)
+![Zephyr 截图](https://raw.githubusercontent.com/fengjot/hugo-theme-zephyr/main/images/screenshot.png)
 
 ## 特性
 
@@ -29,8 +29,8 @@
 
 ## 环境要求
 
-- **Hugo extended 0.161.1 或更新。** 必须是 extended 版（主题通过 Hugo Pipes 编译 SCSS）。`theme.toml` 里的 `min_version` 钉在 `0.161.1`。
-- **SCSS 由 Hugo 内嵌的 LibSass 编译，而该引擎已被弃用。** Sass / `.scss` 本身完全受支持、不会废弃——被弃用的是*编译器*：Hugo 内嵌的是早已停止维护的 LibSass（2020 年已被 Sass 官方弃用），Hugo 也在 v0.153.0 起弃用其内嵌 LibSass transpiler、并计划在未来版本移除。用更新版 Hugo 时可以把 `transpiler = 'dartsass'` 设上切到仍在维护的 Dart Sass，`.scss` 源码照常工作——Dart Sass 目前仍支持 `@import`，只是每个文件打一条 deprecation warning，不影响渲染。主题会在 Hugo 正式移除 LibSass 时统一把 `@import` 链迁到 `@use` / `@forward`，你当前无需操作。
+- **Hugo 0.172.0 标准版或更新。** 不需要 extended 版：主题通过 `css.Sass` 的 `transpiler = "dartsass"` 调用外部 Dart Sass 编译 SCSS。`theme.toml` 的 `min_version` 与根 `hugo.toml` 的 `[module.hugoVersion]` 都钉在 `0.172.0`。
+- **需要外部 Dart Sass（实测版本 1.108.2）。** 两种装法二选一：把 `sass` 所在目录加进 `PATH`（Hugo 默认策略已放行 `sass`，不用改配置）；或用环境变量 `DART_SASS_BINARY` 指向可执行文件（Windows 下是 `sass.bat`）。后者是绝对路径，而 `[security.exec] allow` 按**完整路径**匹配，所以要把这条路径写进站点配置的白名单，exampleSite 的配置给了通用范例。样式源码只用 `@use` / `@forward`，仓库里不再有 `@import`。
 
 ## 安装
 
@@ -65,7 +65,10 @@ hugo mod get github.com/fengjot/hugo-theme-zephyr
 
 ## 试用演示站
 
-可运行的演示站在 `exampleSite/`。克隆仓库后本地起服务：
+`exampleSite/` 的在线构建随每次 push 到 `main` 发布到 GitHub Pages：
+<https://fengjot.github.io/hugo-theme-zephyr/>。
+
+想在本地跑，克隆仓库后起服务：
 
 ```sh
 git clone https://github.com/fengjot/hugo-theme-zephyr.git
@@ -108,9 +111,11 @@ baseURL = "https://your-domain.com/"
 - `params.ogImage`——OpenGraph / Twitter 卡片分享图的最后一级兜底，当页面既没有 `cover`
   也没有 `images` **且**你没设 `avatar` 时才轮到它。建议指向一张宽图（≥1200×630），社交卡片
   裁切比例才合适；整条级联是 `page.cover → page.images[0] → site.avatar → site.ogImage`。
+- `params.notFound.image` / `.motion` / `.width`——404 的"被风吹走的那一页"插画：换自定义图、
+  动效开关、最大宽度 px。正文图片加载失败时的替代画面复用同一张，全站"失踪"语义统一。
 
 所有图片参数都指向你放在站点 `static/` 目录下的文件，均为可选并带门控——不设置时布局回落到 CSS
-渐变，而不会出现裂图。
+渐变，而不会出现裂图；`notFound.image` 不设置时回落到内置水墨场景。
 
 ### SEO 与分享元数据
 
@@ -350,10 +355,11 @@ hugo-theme-zephyr/
   大字（≥18px 粗体或 24px 常规）的 AA 门槛，但**没**有小字 4.5:1 的 AA。这是刻意为之：
   `ink-faint` 只用在 `--fs-xs` / `--fs-sm` 的次级文字（日期、标签 chip、计数徽标、页脚版权），
   把它推到 AA-small 会让视觉层级糊成一片。作为姊妹规则，所有实心填充按钮与正文链接一律用
-  `wind-deep`（5.95:1），详见 CONVENTIONS §5 与 `_tokens.scss` 行内注释。
+  `wind-deep`（5.95:1），详见 `_tokens.scss` 行内注释。
 - **`x-default` hreflang 指向本页自身。** 主题没有专门的「选择语言」落地页，所以
   `<link rel="alternate" hreflang="x-default">` 走的是自指——这在 Google 官方文档里明确允许。
-  如果你以后加了一个语言选择中转页，覆盖 `layouts/partials/head.html` 里的 `$xdefault` 变量即可。
+  如果你以后加了一个语言选择中转页，把 `layouts/partials/head.html` 里 `hreflang="x-default"` 那条
+  link 的地址改指到它即可。
 - **中文渲染随操作系统变化。** 主题不内置 CJK webfont（每款 5–10 MB 而内容是你自己的），中文
   沿 `_tokens.scss` 里的字体栈回落到系统字体（衬线宋体/SimSun，无衬线苹方/微软雅黑）。要跨平台
   像素一致请按你的目标读者调整字体栈顺序。
@@ -368,9 +374,12 @@ hugo-theme-zephyr/
   每次重新构建都会把网格平移到"今天"。CI 缓存、分阶段预览或重建老快照会产生视觉不同的热力图。
   这是零 JS 静态 widget 的已知取舍；若需要确定性输出，可在站点 `lastmod` 或未来的 config 覆盖项
   里固定锚点。
-- **仅在 Hugo 0.161.1 上回归测试过。** `theme.toml` 的 `min_version` 钉在此版本——主题的全部模板
-  API 与 SCSS 管线都在这版验证通过。更新版 Hugo *应当*兼容，但主题未做跨 minor 版本的 CI 矩阵；
-  若未来版本的 template API 或 transpiler 行为有变，可能需要跟进适配。
+- **找不到 Dart Sass 时会静默沿用旧缓存。** Hugo 找不到 Dart Sass 可执行文件时会回退读 `resources/_gen`
+  里的缓存而不重编（冷缓存则直接报错），于是改了 SCSS 也不生效。升级或换机器后请确认 `PATH` /
+  `DART_SASS_BINARY` 能解析到二进制，或删掉 `resources/` 重建。
+- **仅在 Hugo 0.172.0（标准版）+ 外部 Dart Sass 1.108.2 上回归测试过。** `theme.toml` 的 `min_version`
+  钉在 0.172.0——主题的全部模板 API 与 SCSS 管线都在这版验证通过。更新版 Hugo *应当*兼容，但主题未做
+  跨 minor 版本的 CI 矩阵；若未来版本的 template API 或 transpiler 行为有变，可能需要跟进适配。
 
 ## 许可
 

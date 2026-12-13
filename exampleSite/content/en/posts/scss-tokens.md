@@ -29,8 +29,10 @@ Switching themes just swaps one set of variables; component code never moves.
 Components don't write `var(--color-seal)` directly — they go through a helper that reads more clearly:
 
 ```scss
+@use "sass:string";
+
 @function color($role) {
-  @return unquote("var(--color-#{$role})");
+  @return string.unquote("var(--color-#{$role})");
 }
 
 .seal { color: color(seal); }   /* reads as "take the seal-red role" */
@@ -38,16 +40,18 @@ Components don't write `var(--color-seal)` directly — they go through a helper
 
 > The value of tokens isn't "fewer lines" — it's that one edit applies site-wide, and light/dark follow automatically.
 
-## A LibSass gotcha
+## A few Dart Sass quirks
 
-Hugo ships with LibSass, which doesn't understand `@use` / `@forward` — it passes them through as dead text, producing an unstyled site that **still exits 0**. Stick to `@import` at the entry point. Also, `min()` / `max()` are real Sass functions, so mixed units need `unquote()`:
+Hugo 0.172 no longer bundles LibSass — styles compile on an external Dart Sass — so the entry point and every component use `@use`. The module system scopes names per file, so a component that calls `color()` declares `@use "functions" as *` itself. The global `unquote` / `map-get` / `nth` are deprecated too; use `sass:string` / `sass:map` / `sass:list`:
 
-| Writing | Under LibSass | Note |
+| Writing | Under Dart Sass | Note |
 |---|---|---|
-| `@use "x"` | passes through as text | switch back to `@import` |
-| `min(680px, 100%)` | incompatible-units error | wrap as `unquote("min(680px,100%)")` |
-| `clamp(1rem, 2vw, 2rem)` | passes through fine | plain clamp needs no unquote |
+| `@use "x"` | loads normally | names are file-scoped, so helpers need their own `@use` |
+| `min(680px, 100%)` | passes through | mixed units no longer error, so the old `unquote()` wrapper can go |
+| `clamp(1rem, 2vw, 2rem)` | passes through | same |
+| `min(320px, calc(100vw - 2rem))` | drops the `calc()` | equivalent, nothing to do |
+| `"var(--color-x)"` | quotes reach the CSS | a string returned from a function needs `string.unquote()` |
 
 ## Wrap-up
 
-Colors into a map, `@each` out to variables, a `color()` helper for every lookup — plus a couple of LibSass quirks remembered — and theme styling stays centralized and easy to change.
+Colors into a map, `@each` out to variables, a `color()` helper for every lookup — plus a couple of Dart Sass quirks remembered — and theme styling stays centralized and easy to change.

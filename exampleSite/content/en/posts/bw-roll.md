@@ -13,7 +13,7 @@ Shoot color long enough and your eyes get used to grabbing focus through hue. Lo
 
 Without color to distract, the image compresses into a stretch of gray from pure black to pure white. Whether a photo works comes down to whether that stretch breathes: highlights not blown, shadows not mushed into one mass, with transition in between.
 
-![Sample: a black-and-white street scene](/images/film-4.svg)
+![One figure under an umbrella in the rain, rooflines behind](/images/film-4.svg)
 
 *The same familiar street — strip the color away, and the wall's texture and the angle of the light suddenly become the leads.*
 

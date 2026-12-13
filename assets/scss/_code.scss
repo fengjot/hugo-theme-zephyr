@@ -1,17 +1,22 @@
 /* ============================================================
-   Zephyr · code — Mac-style title bar + Chroma syntax highlighting for fenced code.
+   Zephyr · code — ink-drop title bar + Chroma syntax highlighting for fenced code.
    The block is deliberately DARK in both themes (a code editor reads as a dark pane),
    so its chrome and token colors are fixed decorative values that never flip — they are
-   tier 3 and used only here, so they live as local vars rather than in _tokens/_decor
-   (CONVENTIONS §5). The two structural colors that DO belong to the page (the block
+   tier 3 and used only here, so they live as local vars rather than in _tokens/_decor.
+   The two structural colors that DO belong to the page (the block
    border and the pane background) come from color($role) so they track the theme.
    White overlays use color-mix on color(on-dark) — frozen white, since the pane stays dark in both themes.
    ============================================================ */
+@use "functions" as *;
 
-/* Title-bar chrome */
-$code-dot-red:    #FF5F57;   // traffic light · close
-$code-dot-yellow: #FEBC2E;   // traffic light · minimize
-$code-dot-green:  #28C840;   // traffic light · zoom; reused as the "copied" confirmation
+/* Title-bar chrome — three ink drops of falling concentration (墨分三色) instead of a
+   borrowed traffic light. On the dark pane the wash runs pale → deep so the strongest
+   drop leads the eye. The copied confirmation takes pale bamboo, a separate hue from the
+   drops so success never reads as just another ink mark. */
+$code-ink-strong: #D8DDE2;
+$code-ink-mid:    #9AA3AD;
+$code-ink-faint:  #5C6670;
+$code-copied:     #9DC6AE;   // pale bamboo · "copied" confirmation
 $code-ui-muted:   #9AA3AD;   // language label + copy icon at rest
 
 /* Chroma token palette — one hue per syntax role, named once so the repeated greens
@@ -26,21 +31,21 @@ $chroma-name:    #C792EA;   // attributes, classes, namespaces, variables
 $chroma-punct:   #C7C7D0;   // operators and punctuation
 $chroma-diff:    #E98A6B;   // removed diff lines; reused for errors
 
-.codeblock { margin: var(--s5) 0; border: 1px solid color(border); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--sh-1); }
-.codeblock__bar { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s4); background: color(code-bg); border-bottom: 1px solid color-mix(in srgb, color(on-dark) 7%, transparent); }
-.codeblock__bar .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
-.codeblock__bar .dot:nth-child(1) { background: $code-dot-red; }
-.codeblock__bar .dot:nth-child(2) { background: $code-dot-yellow; }
-.codeblock__bar .dot:nth-child(3) { background: $code-dot-green; }
+.codeblock { margin: var(--s-5) 0; border: 1px solid color(border); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--sh-1); }
+.codeblock__bar { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-4); background: color(code-bg); border-bottom: 1px solid color-mix(in srgb, color(on-dark) 7%, transparent); }
+.codeblock__bar .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.codeblock__bar .dot:nth-child(1) { background: $code-ink-strong; }
+.codeblock__bar .dot:nth-child(2) { background: $code-ink-mid; }
+.codeblock__bar .dot:nth-child(3) { background: $code-ink-faint; }
 .codeblock__lang { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-xs); color: $code-ui-muted; }
 .codeblock__copy { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: none; border-radius: var(--r-sm); background: transparent; color: $code-ui-muted; cursor: pointer; transition: color .2s var(--ease), background .2s var(--ease); }
 .codeblock__copy:hover { color: color(on-dark); background: color-mix(in srgb, color(on-dark) 10%, transparent); }
-.codeblock__copy.is-copied { color: $code-dot-green; }
+.codeblock__copy.is-copied { color: $code-copied; }
 .codeblock__copy svg { width: 15px; height: 15px; }
 
 /* Chroma output: <div class="highlight"><pre class="chroma"><code>…</code></pre></div> */
 .codeblock .highlight { margin: 0; }
-.codeblock pre.chroma { margin: 0; padding: var(--s5); overflow-x: auto; }
+.codeblock pre.chroma { margin: 0; padding: var(--s-5); overflow-x: auto; }
 .codeblock .chroma code { font-family: var(--font-mono); font-size: var(--fs-sm); line-height: 1.7; }
 
 /* Chroma token colors */

@@ -3,8 +3,7 @@
          then every post carrying this collection's key in its front matter, in reading
          (chronological) order via the shared post-list partial. The key is this page's file
          basename, matching the `collection = "<basename>"` value the member posts use.
-         Sibling order uses composite orderkey (unix-seconds + permalink tiebreaker) so
-         same-day posts stay deterministic across builds (CONVENTIONS §14). */}}
+         Members come from collection-members.html. */}}
   {{ partial "page-hero.html" . }}
 
   <div class="u-container">
@@ -12,9 +11,7 @@
       <div class="site-layout__main">
         {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
         {{- $key := "" }}{{ with .File }}{{ $key = .ContentBaseName }}{{ end }}
-        {{- $members := where (where site.RegularPages "Section" "posts") "Params.collection" $key }}
-        {{- $rows := slice }}{{ range $members }}{{ $rows = $rows | append (dict "p" . "ok" (printf "%013d|%s" .Date.Unix .RelPermalink)) }}{{ end }}
-        {{- $parts := slice }}{{ range (sort $rows "ok" "asc") }}{{ $parts = $parts | append .p }}{{ end }}
+        {{- $parts := partial "collection-members.html" $key }}
         <div class="post-toolbar">
           <span class="toolbar-hint">{{ i18n "postCount" (dict "Count" (len $parts)) }}</span>
         </div>

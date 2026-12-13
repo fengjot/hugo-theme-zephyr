@@ -8,7 +8,8 @@
 {{- $jsonOn := false }}{{ range site.Home.OutputFormats }}{{ if eq .Name "json" }}{{ $jsonOn = true }}{{ end }}{{ end }}
 <div class="site-header__tools">
   {{- if and $jsonOn (not $reading) }}
-  {{- /* Search — hidden when the site does not emit an index.json (see baseof.html). */}}
+  {{- /* Search — hidden when the site does not emit an index.json (see baseof.html) and on
+         reading pages, which keep only the theme and focus toggles. */}}
   <button class="btn btn--icon" type="button" data-search-open aria-label="{{ T "search" }}">
     <svg class="icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
   </button>
@@ -16,7 +17,7 @@
   {{- /* Language switch — links to the other language. The visible chip shows the CURRENT
          page language (an intentional "you are here" indicator, not the target); the aria
          announces the destination in the destination's language. Both strings come from i18n.
-         Fallback (CONVENTIONS §4): on monolingual pages (e.g. a tag term that only exists in
+         Fallback: on monolingual pages (e.g. a tag term that only exists in
          one language) `.Translations` is empty — drop back to the site home's AllTranslations
          so the chip links to the other language's home instead of disappearing entirely. */}}
   {{- $switches := .Translations }}

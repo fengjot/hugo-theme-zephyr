@@ -10,7 +10,7 @@
                Nav semantics (see posts/section.html for the rationale). */}}
         <div class="post-toolbar">
           <nav class="seg" aria-label="{{ T "posts" }}">
-            <a class="seg__btn" href="{{ "/posts/" | relLangURL }}">{{ partial "icon.html" "clock" }}<span>{{ T "timeline" }}</span></a>
+            <a class="seg__btn" href="{{ "posts/" | relLangURL }}">{{ partial "icon.html" "clock" }}<span>{{ T "timeline" }}</span></a>
             <a class="seg__btn" aria-current="page" href="{{ .RelPermalink }}">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></a>
           </nav>
           <span class="toolbar-hint">{{ i18n "categoryCount" (dict "Count" (len site.Taxonomies.categories)) }}</span>

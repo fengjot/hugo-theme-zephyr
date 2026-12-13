@@ -9,7 +9,7 @@
   var slides = Array.prototype.slice.call(track.children);
   if (slides.length < 2) return;
 
-  var index = 0, timer = null;
+  var index = 0, timer = null, hovering = false;
   var interval = parseInt(root.getAttribute('data-interval'), 10) || 0;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -36,13 +36,17 @@
   }
   function next() { go(index + 1); }
   function prev() { go(index - 1); }
-  function play() { if (interval > 0 && !reduce) timer = setInterval(next, interval); }
+  function play() { if (interval > 0 && !reduce && !hovering) timer = setInterval(next, interval); }
   function stop() { clearInterval(timer); timer = null; }
   function reset() { stop(); play(); }
 
-  // Pause autoplay while pointing at it
-  root.addEventListener('mouseenter', stop);
-  root.addEventListener('mouseleave', play);
+  // Pause autoplay while pointing at the carousel or its dots. The dots sit outside the
+  // carousel element, so listening on the root alone resumed autoplay the moment the
+  // pointer moved onto them — including right after a dot click.
+  [root, dots].forEach(function (el) {
+    el.addEventListener('mouseenter', function () { hovering = true; stop(); });
+    el.addEventListener('mouseleave', function () { hovering = false; play(); });
+  });
 
   // Horizontal-only wheel hijack — see header for the intent rule; the earlier unconditional
   // preventDefault trapped page scroll whenever the cursor crossed the carousel.

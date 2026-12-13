@@ -5,13 +5,15 @@
 
    Two color regimes, mirroring _header:
    · HERO (top fold) sits over the fixed light banner scene, so its text/chrome use only the
-     theme-invariant color(hero-*) tokens (tier 2, CONVENTIONS §5) — a flipping token would go
+     theme-invariant color(hero-*) tokens (tier 2) — a flipping token would go
      near-white in dark mode and wash out on the light art.
    · CONTENT strips below are ordinary page surfaces, so they use the flipping
      color($role) semantic tokens. Their placeholder cover art shades with the fixed
      home-local $cover-* partners declared below (tier 3).
    Non-color tokens (type/spacing/radius/motion) stay as var().
    ============================================================ */
+@use "functions" as *;
+@use "decor" as *;
 
 /* Home-local decorative gradient partners (tier 3). They shade the placeholder cover
    art when no real image is set. Fixed — they never flip with data-theme, so a cover
@@ -21,9 +23,9 @@ $cover-seal-lt:  #E5A89F;   // pale coral · pairs with seal (carousel slide 2 /
 $cover-gold-lt:  #E6CFA0;   // pale cream · pairs with gold (carousel slide 3 / latest thumb 3)
 $cover-seal-dk:  #9A2E25;   // deep cinnabar · pairs with seal (collections 4n+2 / moment photo 4)
 $cover-gold-dk:  #9A6440;   // ochre-brown · pairs with gold (collections 4n+3); echoes the ochre hue but held fixed
-$cover-blue-dk:  #1B3A5C;   // deep blue · pairs with $decor-blue (collections 4n)
+$cover-blue-dk:  #1B3A5C;   // deep blue · pairs with $decor-blue (collections 4n / moment photo default)
 $cover-blue-lt:  #9FC0E0;   // pale blue · pairs with $decor-blue (latest thumb 4)
-$cover-blue-ink: #1F3B5C;   // ink blue · pairs with $decor-blue (moment photo default)
+$cover-green-dk: #1B6655;   // deep bamboo · pairs with wind (collections default / moment photo 6). Held fixed because dark wind-deep equals wind, so that pair would collapse to a flat fill.
 
 /* Home hero — full-screen illustrated wallpaper (image set inline from params.heroImage) */
 .hero {
@@ -34,7 +36,13 @@ $cover-blue-ink: #1F3B5C;   // ink blue · pairs with $decor-blue (moment photo 
   position: absolute; inset: 0;
   background: linear-gradient(135deg, color(wind-g1), color(wind-g2)); /* fallback if no image */
   background-size: cover; background-position: center;
+  /* Breathing drift — one slow alternate scale, ~50s a direction, so the scene feels alive
+     without ever calling attention to itself. Clipped by .hero's overflow:hidden. */
+  transform-origin: 50% 56%;
+  animation: hero-breathe 50s var(--ease) infinite alternate;
 }
+@keyframes hero-breathe { from { transform: scale(1); } to { transform: scale(1.055) translateY(-0.6%); } }
+@media (prefers-reduced-motion: reduce) { .hero__bg { animation: none; } }
 /* Portrait phones: don't stretch the hero to fill the viewport (that letterboxes the wide
    scene with empty bands, worst in dark mode). Size the hero to the illustration's natural
    16/9 aspect at the current width — `cover` then fits the 16/9 art exactly, no crop/fill.
@@ -50,8 +58,8 @@ $cover-blue-ink: #1F3B5C;   // ink blue · pairs with $decor-blue (moment photo 
 .hero__inner { position: relative; z-index: 1; }
 
 /* Fixed dark text: the illustration is a light scene in both themes. Sizes match the design. */
-.hero__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: color(hero-wind); margin-bottom: var(--s4); }
-.hero__title { font-size: clamp(2.25rem, 8vw, var(--fs-4xl)); color: color(hero-ink); margin-bottom: var(--s5); }
+.hero__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: color(hero-wind); margin-bottom: var(--s-4); }
+.hero__title { font-size: clamp(2.25rem, 8vw, var(--fs-4xl)); color: color(hero-ink); margin-bottom: var(--s-5); }
 /* Chinese title reads heavier; English title is lighter and italic for a graceful feel.
    No text-stroke and font-synthesis off: CJK falls back to SimSun (no 800 weight), and a
    synthesized bold plus a stroke halo makes the glyphs look blurry. */
@@ -63,7 +71,7 @@ $cover-blue-ink: #1F3B5C;   // ink blue · pairs with $decor-blue (moment photo 
 @keyframes hero-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero__cursor { animation: none; } }
 
-.hero__scroll { position: absolute; bottom: var(--s6); left: 50%; transform: translateX(-50%); color: color(hero-ink-soft); animation: hero-bob 1.8s var(--ease) infinite; transition: color .2s var(--ease); }
+.hero__scroll { position: absolute; bottom: var(--s-6); left: 50%; transform: translateX(-50%); color: color(hero-ink-soft); animation: hero-bob 1.8s var(--ease) infinite; transition: color .2s var(--ease); }
 .hero__scroll:hover { color: color(hero-wind-deep); }
 @keyframes hero-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 7px); } }
 @media (prefers-reduced-motion: reduce) { .hero__scroll { animation: none; transform: translateX(-50%); } }
@@ -71,21 +79,21 @@ $cover-blue-ink: #1F3B5C;   // ink blue · pairs with $decor-blue (moment photo 
 #content { scroll-margin-top: var(--header-h); }
 
 /* Pinned carousel — posts from params.carousel.pinned */
-.pinned { margin-block: var(--s7); }
+.pinned { margin-block: var(--s-7); }
 .carousel { position: relative; overflow: hidden; border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-1); }
 .carousel__track { display: flex; transition: transform .6s var(--ease); }
 .slide { flex: 0 0 100%; display: grid; grid-template-columns: minmax(0, 43%) minmax(0, 1fr); background: color(surface); min-height: 280px; }
 .slide__img { background: linear-gradient(135deg, color(wind-g1), color(wind-g2)); background-size: cover; background-position: center; }
 .slide:nth-child(2) .slide__img { background: linear-gradient(135deg, color(seal), $cover-seal-lt); }
 .slide:nth-child(3) .slide__img { background: linear-gradient(135deg, color(gold), $cover-gold-lt); }
-.slide__body { padding: var(--s6) var(--s7); display: flex; flex-direction: column; justify-content: center; gap: var(--s2); }
+.slide__body { padding: var(--s-6) var(--s-7); display: flex; flex-direction: column; justify-content: center; gap: var(--s-2); }
 .slide__date { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: .04em; color: color(ink-faint); }
 .slide__title { font-size: var(--fs-xl); }
 .slide__title a { color: color(ink); }
 .slide__title a:hover { color: color(wind-deep); text-decoration: none; }
 .slide__excerpt { color: color(ink-soft); font-size: var(--fs-sm); line-height: var(--lh-normal); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.slide__more { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-sm); color: color(wind-deep); margin-top: var(--s2); }
-.carousel__dots { display: flex; justify-content: center; gap: var(--s2); margin-top: var(--s4); }
+.slide__more { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-sm); color: color(wind-deep); margin-top: var(--s-2); }
+.carousel__dots { display: flex; justify-content: center; gap: var(--s-2); margin-top: var(--s-4); }
 .carousel__dot { width: 8px; height: 8px; padding: 0; border: none; border-radius: var(--r-pill); background: color(border); cursor: pointer; transition: width .25s var(--ease), background .25s var(--ease); }
 .carousel__dot[aria-current="true"] { background: color(wind); width: 22px; }
 @media (pointer: coarse) {
@@ -102,33 +110,36 @@ $cover-blue-ink: #1F3B5C;   // ink blue · pairs with $decor-blue (moment photo 
 }
 @media (max-width: 640px) {
   .slide__img { min-height: 150px; }
-  .slide__body { padding: var(--s5); }
+  .slide__body { padding: var(--s-5); }
 }
 
 /* Section head — shared by home content sections */
-.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
 .sec-head h2 { font-size: var(--fs-xl); letter-spacing: .01em; }
 .more { font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; color: color(wind-deep); flex: none; }
 
 /* Collections — single horizontal row of flat cards; drag/scroll when it overflows */
-.collections { margin-block: var(--s7); }
-.shelf { display: flex; gap: var(--s4); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.collections { margin-block: var(--s-7); }
+.shelf { display: flex; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 .shelf::-webkit-scrollbar { display: none; }
 .coll {
   flex: 1 0 288px; max-width: 400px; scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden;
   border: 1px solid color(border); border-radius: var(--r-md); background: color(surface);
-  transition: transform .25s var(--ease), border-color .25s var(--ease);
+  transition: box-shadow .3s var(--ease), border-color .3s var(--ease);
 }
-.coll:hover { transform: translateY(-3px); border-color: color(wind); text-decoration: none; }
+.coll:hover { box-shadow: var(--sh-2); border-color: color-mix(in srgb, color(seal) 34%, color(border)); text-decoration: none; }
 .coll__cover {
-  aspect-ratio: 16 / 9; display: flex; align-items: flex-end; padding: var(--s3) var(--s4);
-  background: linear-gradient(135deg, color(wind), color(wind-deep)); background-size: cover; background-position: center;
+  position: relative; overflow: hidden;
+  aspect-ratio: 16 / 9; display: flex; align-items: flex-end; padding: var(--s-3) var(--s-4);
+  background: linear-gradient(135deg, color(wind), $cover-green-dk); background-size: cover; background-position: center;
 }
 .shelf .coll:nth-child(4n+2) .coll__cover { background: linear-gradient(135deg, color(seal), $cover-seal-dk); }
 .shelf .coll:nth-child(4n+3) .coll__cover { background: linear-gradient(135deg, color(gold), $cover-gold-dk); }
 .shelf .coll:nth-child(4n) .coll__cover { background: linear-gradient(135deg, $decor-blue, $cover-blue-dk); }
-.coll__count { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; color: color(on-accent); letter-spacing: .05em; }
-.coll__body { padding: var(--s4); display: flex; flex-direction: column; gap: var(--s1); }
+/* position keeps the count above the cover's ink-bleed pseudo (see _base), which is
+   positioned and would otherwise paint over this static label. */
+.coll__count { position: relative; font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; color: color(on-accent); letter-spacing: .05em; }
+.coll__body { padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-1); }
 .coll__title { font-size: var(--fs-md); color: color(ink); }
 .coll__desc {
   font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-snug);
@@ -136,41 +147,36 @@ $cover-blue-ink: #1F3B5C;   // ink blue · pairs with $decor-blue (moment photo 
 }
 
 /* Latest — recent posts as rows */
-.latest { margin-block: var(--s7); }
+.latest { margin-block: var(--s-7); }
 .latest-list { display: flex; flex-direction: column; }
-.post-row { display: flex; gap: var(--s5); align-items: center; padding: var(--s4) 0; border-bottom: 1px solid color(border); transition: padding .2s var(--ease); }
-.post-row:hover { padding-inline-start: var(--s3); text-decoration: none; }
+.post-row { display: flex; gap: var(--s-5); align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid color(border); transition: padding .2s var(--ease); }
+.post-row:hover { padding-inline-start: var(--s-3); text-decoration: none; }
 .post-row__thumb { width: 104px; height: 70px; flex: none; border-radius: var(--r-md); background: linear-gradient(135deg, color(wind-g2), color(wind-g1)); background-size: cover; background-position: center; }
 .latest-list .post-row:nth-child(2) .post-row__thumb { background: linear-gradient(135deg, color(seal), $cover-seal-lt); }
 .latest-list .post-row:nth-child(3) .post-row__thumb { background: linear-gradient(135deg, color(gold), $cover-gold-lt); }
 .latest-list .post-row:nth-child(4) .post-row__thumb { background: linear-gradient(135deg, $decor-blue, $cover-blue-lt); }
 .post-row__body { min-width: 0; }
-.post-row__title { font-size: var(--fs-md); color: color(ink); margin-bottom: var(--s1); }
-.post-row:hover .post-row__title { color: color(wind-deep); }
-.post-row__meta { display: flex; gap: var(--s3); font-family: var(--font-sans); font-size: var(--fs-xs); color: color(ink-faint); }
+.post-row__title { font-size: var(--fs-md); color: color(ink); margin-bottom: var(--s-1); }
+.post-row__meta { display: flex; gap: var(--s-3); font-family: var(--font-sans); font-size: var(--fs-xs); color: color(ink-faint); }
 @media (max-width: 640px) { .post-row__thumb { width: 76px; height: 54px; } }
 
 /* Moments — 2-row horizontal scroll of photo cards and text notes */
-.moments-sec { margin-block: var(--s7); }
+.moments-sec { margin-block: var(--s-7); }
 .moments {
   display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: minmax(280px, 1fr);
-  gap: var(--s4); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: var(--s2); scrollbar-width: none;
+  gap: var(--s-4); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: var(--s-2); scrollbar-width: none;
 }
 .moments::-webkit-scrollbar { display: none; }
-/* Drag-to-scroll affordance (JS adds .is-draggable when the strip overflows) */
-[data-dragscroll].is-draggable { cursor: grab; }
-[data-dragscroll].is-dragging { cursor: grabbing; scroll-behavior: auto; user-select: none; }
-[data-dragscroll].is-dragging a { pointer-events: none; }
 .moment {
-  display: flex; gap: var(--s4); align-items: center; scroll-snap-align: start;
-  background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); padding: var(--s4); box-shadow: var(--sh-1);
-  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  display: flex; gap: var(--s-4); align-items: center; scroll-snap-align: start;
+  background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); padding: var(--s-4); box-shadow: var(--sh-1);
+  transition: box-shadow .3s var(--ease), border-color .3s var(--ease);
 }
-.moment:hover { transform: translateY(-3px); box-shadow: var(--sh-2); text-decoration: none; }
+.moment:hover { box-shadow: var(--sh-2); border-color: color-mix(in srgb, color(seal) 34%, color(border)); text-decoration: none; }
 .moment--note { background: color(surface-2); border-left: 3px solid color(wind); align-items: flex-start; }
-.moment__photo { width: 64px; height: 64px; flex: none; border-radius: var(--r-md); background: linear-gradient(135deg, $decor-blue, $cover-blue-ink); background-size: cover; background-position: center; }
+.moment__photo { width: 64px; height: 64px; flex: none; border-radius: var(--r-md); background: linear-gradient(135deg, $decor-blue, $cover-blue-dk); background-size: cover; background-position: center; }
 .moments .moment:nth-child(4) .moment__photo { background: linear-gradient(135deg, color(seal), $cover-seal-dk); }
-.moments .moment:nth-child(6) .moment__photo { background: linear-gradient(135deg, color(wind), color(wind-deep)); }
+.moments .moment:nth-child(6) .moment__photo { background: linear-gradient(135deg, color(wind), $cover-green-dk); }
 .moment__body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .moment__text { font-family: var(--font-serif); font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-snug); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .moment__date { font-family: var(--font-mono); font-size: var(--fs-xs); color: color(ink-faint); }

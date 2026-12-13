@@ -1,5 +1,5 @@
 /* ============================================================
-   Zephyr · shared decorative palette (tier 3, CONVENTIONS §5).
+   Zephyr · shared decorative palette (tier 3).
    Non-semantic colors reused across SEVERAL components — the accent "rainbow" for
    category dots and avatar/cover placeholder gradients. Centralized here so they stay
    single-source instead of being duplicated per component. Values used by only ONE
@@ -10,6 +10,8 @@
    data-theme. Extend this file as more components are migrated — do not re-declare a value
    locally.
    ============================================================ */
+@use "sass:map";
+@use "sass:list";
 
 /* Accent blue — 3rd category dot (sidebar/posts) and the cool stop of several
    placeholder gradients (home covers/thumbs/photos). Distinct from the "blue"
@@ -31,8 +33,8 @@ $decor-gradients: (
 );
 
 @function grad($name) {
-  $pair: map-get($decor-gradients, $name);
-  @return linear-gradient(135deg, nth($pair, 1), nth($pair, 2));
+  $pair: map.get($decor-gradients, $name);
+  @return linear-gradient(135deg, list.nth($pair, 1), list.nth($pair, 2));
 }
 
 /* Photo scrims — a fixed dark veil laid over cover images so white labels stay

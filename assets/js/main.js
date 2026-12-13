@@ -6,5 +6,6 @@ import "./typewriter.js";
 import "./carousel.js";
 import "./drag-scroll.js";
 import "./reading.js";
+import "./prose-image.js";
 import "./contact.js";
 import "./search.js";

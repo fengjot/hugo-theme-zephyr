@@ -1,14 +1,14 @@
 /* ============================================================
-   Zephyr · Sass helper functions — shared by every component.
-   Imported first in main.scss so the functions exist before any component
-   calls them (LibSass @import shares one global scope, order-sensitive).
+   Zephyr · Sass helper functions — pulled into each component with
+   `@use "functions" as *`, because the module system scopes names per file.
    ============================================================ */
+@use "sass:string";
 
 /* color($role): the only sanctioned way to pull a palette color. It emits the runtime
    custom property var(--color-<role>) that _tokens.scss defines per data-theme, so a
    component carries no raw hex and follows the active theme automatically.
-   unquote stops LibSass from trying to resolve var() as a callable function.
-   Governs CONVENTIONS §5 (SCSS single-point tokens). */
+   string.unquote is required — a quoted string would emit color: "var(--color-seal)", which is
+   invalid CSS. (The global unquote is deprecated in Dart Sass 1.108.2.) */
 @function color($role) {
-  @return unquote("var(--color-#{$role})");
+  @return string.unquote("var(--color-#{$role})");
 }

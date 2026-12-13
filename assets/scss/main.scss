@@ -1,34 +1,33 @@
 /* ============================================================
-   Zephyr · main — stylesheet entry (compiled by Hugo Pipes css.Sass; see
-   partials/head/css.html).
+   Zephyr · main — stylesheet entry (compiled by Hugo Pipes css.Sass on external
+   Dart Sass; see partials/head/css.html).
 
-   Engine note: the pinned toolchain is `hugo ... +extended`, which bundles LibSass
-   3.6.6 (see `hugo env`). LibSass does NOT support the modern `@use`/`@forward`
-   module system — it passes those at-rules through verbatim, producing dead CSS. So
-   the entry uses classic `@import`, which LibSass resolves and inlines. Do not "modernize"
-   these to @use unless the toolchain is switched to external Dart Sass (CONVENTIONS §5).
+   Every partial is loaded with `@use`, never `@import`: the module system scopes names
+   per file, so each component declares the helpers it calls (color() from _functions,
+   grad()/$decor-* from _decor) instead of inheriting a global scope. Those two emit no
+   CSS, so they are not listed here — components pull them directly.
 
-   Load order: helpers + shared decor first (color(), $decor-*, grad() must exist before use),
-   then components, then tokens (:root custom properties) and the base reset last — custom
-   properties resolve at computed-value time, so tokens after their consumers is safe.
+   Order below is the CSS emission order: components first, then _tokens (the :root custom
+   properties) and _base last, so base element defaults stay under the cascade in the
+   original order. A token may be declared after the rules that read it (custom properties
+   resolve at computed-value time), but a component that re-declares a token must
+   out-specify _tokens, which is emitted later — see _header's --header-h.
    ============================================================ */
-@import "functions";
-@import "decor";
-@import "buttons";
-@import "header";
-@import "footer";
-@import "sidebar";
-@import "layout";
-@import "home";
-@import "page-hero";
-@import "posts";
-@import "moments";
-@import "reading";
-@import "code";
-@import "friends";
-@import "about";
-@import "guestbook";
-@import "notfound";
-@import "search";
-@import "tokens";
-@import "base";
+@use "buttons";
+@use "header";
+@use "footer";
+@use "sidebar";
+@use "layout";
+@use "home";
+@use "page-hero";
+@use "posts";
+@use "moments";
+@use "reading";
+@use "code";
+@use "friends";
+@use "about";
+@use "guestbook";
+@use "notfound";
+@use "search";
+@use "tokens";
+@use "base";

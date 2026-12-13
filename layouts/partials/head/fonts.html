@@ -3,8 +3,8 @@
        in roman + italic (latin subset, SIL OFL 1.1 — licenses in assets/fonts/OFL-*.txt).
        CJK is intentionally NOT bundled: a full CJK face is 5–10 MB and theme users write
        their own content, so Chinese falls back to system fonts via the --font-* stacks in
-       _tokens.scss. Every file is fingerprinted through Hugo Pipes for cache-busting
-       (CONVENTIONS §7); nothing is fetched from a CDN at runtime. */ -}}
+       _tokens.scss. Every file is fingerprinted through Hugo Pipes for cache-busting;
+       nothing is fetched from a CDN at runtime. */ -}}
 {{- $fonts := slice
   (dict "family" "Fraunces"       "style" "normal" "weight" "100 900" "file" "fraunces-latin-wght-normal.woff2")
   (dict "family" "Fraunces"       "style" "italic" "weight" "100 900" "file" "fraunces-latin-wght-italic.woff2")

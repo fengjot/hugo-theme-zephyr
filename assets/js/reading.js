@@ -36,10 +36,14 @@
     }
     ticking = false;
   }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
-  }, { passive: true });
-  update();
+  // Scroll work only matters when at least one scroll-driven feature is present; a page
+  // that merely has code blocks would otherwise run an empty update on every frame.
+  if (bar || top || heads.length) {
+    window.addEventListener("scroll", function () {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  }
 
   if (top) top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   if (focusBtn) focusBtn.addEventListener("click", function () {

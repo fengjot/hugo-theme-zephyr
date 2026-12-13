@@ -4,10 +4,10 @@
    guestbook, categories), so it lives in its own file with a site-wide name rather
    than being buried in _home under a "home-" class. The single-post reading page has
    its own 3-column .article-grid, which stays with _reading.
-   Imported right after _sidebar so the ≤1024px rule below that unsticks the sidebar
+   Loaded with @use right after sidebar so the ≤1024px rule below that unsticks the sidebar
    still wins the cascade over .sidebar's sticky default.
    ============================================================ */
-.site-layout { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: var(--s7); padding-block: var(--s8) var(--s9); align-items: start; }
+.site-layout { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: var(--s-7); padding-block: var(--s-8) var(--s-9); align-items: start; }
 /* min-width:0 lets this grid item shrink to its track. Without it the item's
    min-content width (the horizontal-scroll strips below: shelf / moments / cardrow,
    each card 264–288px) forces the main column wider than the viewport on phones,
@@ -15,7 +15,7 @@
    internally instead of pushing the page. */
 .site-layout__main { min-width: 0; }
 .site-layout__main > section { margin-block: 0; }
-.site-layout__main > section + section { margin-top: var(--s8); }
+.site-layout__main > section + section { margin-top: var(--s-8); }
 /* Collapse to a single column on tablets; the sidebar unsticks and flows below.
    Track is `minmax(0, 1fr)`, NOT bare `1fr` (= `minmax(auto, 1fr)`, whose auto-min lets the
    scroll strips inflate the column past the viewport — same mechanism as `.site-layout__main`

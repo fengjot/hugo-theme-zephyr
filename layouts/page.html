@@ -22,7 +22,7 @@
   <div class="art">
     <header class="art-head">
       <nav class="crumb" aria-label="{{ T "breadcrumb" }}">
-        <a href="{{ "/" | relLangURL }}">{{ T "home" }}</a>
+        <a href="{{ "" | relLangURL }}">{{ T "home" }}</a>
         {{- with $cat }}<span class="crumb__sep">/</span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
         <span class="crumb__sep">/</span><span class="crumb__cur">{{ .Title }}</span>
       </nav>
@@ -71,7 +71,7 @@
         <div><b>{{ len site.Taxonomies.categories }}</b><span>{{ T "categories" }}</span></div>
       </div>
       {{ partial "social-links.html" . }}
-      <a class="follow" href="{{ "/about/" | relLangURL }}">{{ T "aboutMore" }} →</a>
+      <a class="follow" href="{{ "about/" | relLangURL }}">{{ T "aboutMore" }} →</a>
     </div>
     {{- with .GetTerms "tags" }}
     <div class="aside-tags">
