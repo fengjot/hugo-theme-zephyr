@@ -1,5 +1,6 @@
 {{- /* Stylesheet pipeline: compile assets/scss/main.scss with css.Sass on external Dart Sass
-       (binary located via DART_SASS_BINARY), fingerprint in production, expanded output in dev. */ -}}
+       (binary from DART_SASS_BINARY or a `sass` on PATH), fingerprint outside development,
+       expanded output in dev. */ -}}
 {{- with resources.Get "scss/main.scss" }}
   {{- $opts := dict "transpiler" "dartsass" "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed") }}
   {{- with . | css.Sass $opts }}

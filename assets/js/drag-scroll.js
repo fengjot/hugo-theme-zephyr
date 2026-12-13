@@ -11,6 +11,8 @@
     var sync = function () { el.classList.toggle("is-draggable", el.scrollWidth > el.clientWidth + 1); };
     sync();
     window.addEventListener("resize", sync, { passive: true });
+    // Self-hosted fonts swap in after load and can change the strip's scrollWidth.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
 
     el.addEventListener("pointerdown", function (e) {
       if (e.button !== 0) return;
@@ -32,6 +34,9 @@
       down = false;
       if (moved) { try { el.releasePointerCapture(e.pointerId); } catch (err) {} }
       el.classList.remove("is-dragging");
+      // A cancelled drag is followed by no click, so the click handler below never gets to
+      // clear the flag — and the next real click would be swallowed.
+      if (e.type === "pointercancel") moved = false;
     };
     el.addEventListener("pointerup", end);
     el.addEventListener("pointercancel", end);

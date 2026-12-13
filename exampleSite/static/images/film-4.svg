@@ -1,18 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="样片占位图 04">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="黑白街景：雨里一个撑伞的人与层层屋檐">
   <defs>
     <linearGradient id="f4sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E4E4E4"/>
-      <stop offset="0.6" stop-color="#C9C9C9"/>
-      <stop offset="1" stop-color="#A9A9A9"/>
+      <stop offset="0" stop-color="#EDEDED"/>
+      <stop offset="0.6" stop-color="#D2D2D2"/>
+      <stop offset="1" stop-color="#B4B4B4"/>
     </linearGradient>
-    <linearGradient id="f4hill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6E6E6E"/>
-      <stop offset="1" stop-color="#3B3B3B"/>
+    <linearGradient id="f4far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8C8C8C"/>
+      <stop offset="1" stop-color="#6E6E6E"/>
     </linearGradient>
+    <linearGradient id="f4near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A4A4A"/>
+      <stop offset="1" stop-color="#2B2B2B"/>
+    </linearGradient>
+    <filter id="f4soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="f4grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
   </defs>
+
   <rect width="1200" height="800" fill="url(#f4sky)"/>
-  <circle cx="870" cy="210" r="80" fill="#F2F2F2" opacity="0.7"/>
-  <path d="M0 550 Q 340 465 660 535 T 1200 505 V800 H0 Z" fill="url(#f4hill)" opacity="0.92"/>
-  <text x="600" y="425" text-anchor="middle" font-family="Georgia, 'Songti SC', serif" font-size="34" fill="#1F1F1F" fill-opacity="0.5" letter-spacing="6">样片 · SAMPLE 04</text>
-  <rect x="4" y="4" width="1192" height="792" fill="none" stroke="#1F1F1F" stroke-opacity="0.18" stroke-width="8"/>
+
+  <!-- a pale moon behind the rain -->
+  <circle cx="884" cy="196" r="96" fill="#F5F5F5" opacity="0.5" filter="url(#f4soft)"/>
+  <circle cx="884" cy="196" r="52" fill="#F7F7F7" opacity="0.62"/>
+
+  <!-- rooflines receding into wash -->
+  <path d="M0 452 L 180 404 L 360 452 L 540 398 L 720 450 L 900 402 L 1080 448 L 1200 416 V800 H0 Z" fill="url(#f4far)" opacity="0.4" filter="url(#f4soft)"/>
+  <path d="M0 556 L 210 500 L 420 556 L 640 498 L 860 554 L 1080 502 L 1200 540 V800 H0 Z" fill="url(#f4near)" opacity="0.82"/>
+
+  <!-- wet street -->
+  <rect y="676" width="1200" height="124" fill="#3B3B3B" opacity="0.55"/>
+  <path d="M0 676 H1200" stroke="#1F1F1F" stroke-width="3" opacity="0.35"/>
+
+  <!-- one figure under one umbrella; the rest of the frame is left empty -->
+  <g opacity="0.88">
+    <path d="M494 566 Q 560 498 626 566 Q 592 550 560 566 Q 528 550 494 566 Z" fill="#1F1F1F"/>
+    <path d="M560 500 V 486" stroke="#1F1F1F" stroke-width="4" stroke-linecap="round"/>
+    <path d="M560 566 V 606" stroke="#1F1F1F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="566" cy="600" r="10" fill="#1F1F1F"/>
+    <path d="M566 610 C 562 630, 560 646, 558 660" stroke="#1F1F1F" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M558 660 L 544 692" stroke="#1F1F1F" stroke-width="6" stroke-linecap="round"/>
+    <path d="M558 660 L 574 692" stroke="#1F1F1F" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="560" cy="700" rx="46" ry="8" fill="#1F1F1F" opacity="0.28" filter="url(#f4soft)"/>
+  </g>
+
+  <!-- rain, barely there -->
+  <g stroke="#4A4A4A" stroke-width="2" stroke-linecap="round" opacity="0.16">
+    <path d="M120 120 l -18 62"/><path d="M260 60 l -18 62"/><path d="M400 150 l -18 62"/>
+    <path d="M540 90 l -18 62"/><path d="M680 170 l -18 62"/><path d="M820 70 l -18 62"/>
+    <path d="M960 140 l -18 62"/><path d="M1100 90 l -18 62"/><path d="M180 300 l -18 62"/>
+    <path d="M340 250 l -18 62"/><path d="M700 320 l -18 62"/><path d="M1020 280 l -18 62"/>
+  </g>
+
+  <rect width="1200" height="800" filter="url(#f4grain)" opacity="0.06"/>
+  <rect x="5" y="5" width="1190" height="790" fill="none" stroke="#1F1F1F" stroke-opacity="0.14" stroke-width="6"/>
 </svg>

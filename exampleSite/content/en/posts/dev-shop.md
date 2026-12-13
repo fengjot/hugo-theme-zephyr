@@ -13,7 +13,7 @@ The developing shop deep in the alley has a signboard so faded you can't tell it
 
 Digital shows you the shot instantly; film doesn't. Hand in, develop, scan, collect — a few days sit in between. At first I thought that was backward; later I understood: it's exactly that gap that turns "looking at photos" into something with ritual.
 
-![Sample: an afternoon in the developing shop](/images/film-3.svg)
+![Three film strips hanging on the drying line](/images/film-3.svg)
 
 *The shop in the afternoon, the smell of chemicals mixed with old wooden cabinets. Behind the counter, a row of drawers holds other people's summers, not yet collected.*
 

@@ -56,6 +56,14 @@ enableEmoji = true                     # 允许 :smile: 之类的短码转 emoji
   # 无自身图的页面就会走到这条。
   ogImage = "images/banner.svg"
 
+  # ── 404 页与加载失败兜底 ─────────────────────────────
+  # 内置水墨"被风吹走的那一页"场景；正文图片加载失败时的替代画面复用同一张。
+  # image 留空用内置场景；设了自定义图时 width 仍生效，motion 只作用于内置 SVG。
+  [params.notFound]
+    image = ""           # 自定义插画，static/ 相对路径或绝对 URL
+    motion = true        # 信笺漂移、风纹流动、墨点浮沉、海面滑动；false 画定稿静帧
+    width = 620          # 插画最大宽度 px，窄屏自动收敛到栏宽
+
   # ── 首页各版块显示条数 ─────────────────────────────
   [params.home]
     latest = 5           # 最新文章卡片数
@@ -278,3 +286,12 @@ enableEmoji = true                     # 允许 :smile: 之类的短码转 emoji
     [markup.goldmark.extensions.passthrough.delimiters]
       block  = [['$$', '$$'], ['\[', '\]']]
       inline = [['\(', '\)']]
+
+# 外部命令白名单
+# ─────────────────────────────────────────────────────────────
+# Hugo 以子进程方式调用外部 Dart Sass，而 security.exec.allow 匹配的是 DART_SASS_BINARY 的
+# 完整路径——只写文件名会被拒绝。PATH 上的 `sass` 不需要额外条目（Hugo 默认的
+# `^(dart-)?sass$` 已覆盖）；用绝对路径指定 DART_SASS_BINARY 时必须有对应条目，
+# 最后一条通配 Windows / Linux / macOS 上标准 dart-sass 压缩包内的可执行文件。
+[security.exec]
+  allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^.*[\\/]dart-sass[\\/]sass(\.bat)?$']

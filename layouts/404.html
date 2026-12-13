@@ -2,14 +2,38 @@
   {{- /* 404 — non-bleed page (baseof centers it under the solid header). A calm "wind
          letter" composition; all copy via i18n, styles in _notfound.scss (tokens only). */}}
   <section class="notfound">
+    {{ partial "notfound-art.html" . }}
     <p class="notfound__eyebrow">{{ T "notFoundEyebrow" }}</p>
     <p class="notfound__code" aria-hidden="true">404</p>
     <h1 class="notfound__title">{{ T "notFoundTitle" }}</h1>
     <p class="notfound__text">{{ T "notFoundText" }}</p>
     <div class="wind-divider" aria-hidden="true"><span class="line"></span><svg focusable="false" width="56" height="14" viewBox="0 0 60 16" fill="none" aria-hidden="true"><path d="M2 8c8-7 14 7 22 0s14-7 22 0 10 2 12 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="line"></span></div>
     <div class="notfound__actions">
-      <a class="notfound__btn" href="{{ "/" | relLangURL }}">{{ partial "icon.html" "chevron-left" }}<span>{{ T "backHome" }}</span></a>
-      <a class="notfound__btn" href="{{ "/posts/" | relLangURL }}">{{ partial "icon.html" "clock" }}<span>{{ T "browsePosts" }}</span></a>
+      <a class="notfound__btn" href="{{ "" | relLangURL }}">{{ partial "icon.html" "chevron-left" }}<span>{{ T "backHome" }}</span></a>
+      <a class="notfound__btn" href="{{ "posts/" | relLangURL }}">{{ partial "icon.html" "clock" }}<span>{{ T "browsePosts" }}</span></a>
     </div>
   </section>
+  {{- /* Static hosts and `hugo server` answer every missing path with the root 404, so an
+         /en/... typo would land on the default-language page. Hop to the matching
+         language's own 404 when the path carries its prefix. */}}
+  {{- if not site.LanguagePrefix -}}
+    {{- $alts := slice -}}
+    {{- range hugo.Sites -}}
+      {{- with .LanguagePrefix -}}
+        {{- $alts = $alts | append (dict "p" . "u" (printf "%s/404.html" (. | strings.TrimPrefix "/") | relURL)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $alts -}}
+  <script>
+    (function () {
+      var base = {{ "" | relURL | jsonify | safeJS }}, alts = {{ . | jsonify | safeJS }};
+      var p = location.pathname;
+      if (p.indexOf(base) === 0) p = p.slice(base.length - 1);
+      for (var i = 0; i < alts.length; i++) {
+        if (p === alts[i].p || p.indexOf(alts[i].p + "/") === 0) { location.replace(alts[i].u); return; }
+      }
+    })();
+  </script>
+    {{- end -}}
+  {{- end -}}
 {{ end }}

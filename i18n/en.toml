@@ -205,6 +205,8 @@ other = "Copy code"
 other = "Tap to copy"
 [copied]
 other = "Copied"
+[imageLost]
+other = "This image never arrived on the wind"
 [seriesOf]
 other = "Part of"
 [seriesParts]

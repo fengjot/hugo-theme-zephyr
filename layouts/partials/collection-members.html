@@ -1,0 +1,13 @@
+{{- /* Collection members — the ordered posts carrying a collection key in their front
+       matter. The context is the key itself: the /collections/<key> page basename, which is
+       also the `collection = "<key>"` value its member posts use. Returns them
+       date-ascending via a composite orderkey (unix-seconds + permalink tiebreaker) so
+       same-day posts stay deterministic across builds. Single source for
+       collections/single.html, series.html and collection-count.html.
+       Returns a value → call with `partial`, never `partialCached`. */ -}}
+{{- $members := where (where site.RegularPages "Section" "posts") "Params.collection" . -}}
+{{- $rows := slice -}}
+{{- range $members }}{{ $rows = $rows | append (dict "p" . "ok" (printf "%013d|%s" .Date.Unix .RelPermalink)) }}{{ end -}}
+{{- $parts := slice -}}
+{{- range (sort $rows "ok" "asc") }}{{ $parts = $parts | append .p }}{{ end -}}
+{{- return $parts -}}

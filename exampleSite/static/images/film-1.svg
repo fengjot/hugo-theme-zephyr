@@ -1,18 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="样片占位图 01">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="午后的窗台：远山、淡日与一枝竹影">
   <defs>
     <linearGradient id="f1sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#EFE6CE"/>
-      <stop offset="0.6" stop-color="#F3DFBB"/>
-      <stop offset="1" stop-color="#EBC79A"/>
+      <stop offset="0" stop-color="#F4EBD5"/>
+      <stop offset="0.58" stop-color="#EFE1BF"/>
+      <stop offset="1" stop-color="#E6D2AB"/>
     </linearGradient>
-    <linearGradient id="f1hill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8FB79C"/>
-      <stop offset="1" stop-color="#5E9C86"/>
+    <radialGradient id="f1sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF7DC" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#FCEFC0" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FCEFC0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f1far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9C4AE"/>
+      <stop offset="1" stop-color="#8FB79C"/>
     </linearGradient>
+    <linearGradient id="f1near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5E9C86"/>
+      <stop offset="1" stop-color="#3F7A67"/>
+    </linearGradient>
+    <filter id="f1soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="f1grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
   </defs>
+
   <rect width="1200" height="800" fill="url(#f1sky)"/>
-  <circle cx="880" cy="215" r="88" fill="#FCEFC0" opacity="0.72"/>
-  <path d="M0 560 Q 300 470 600 545 T 1200 520 V800 H0 Z" fill="url(#f1hill)" opacity="0.9"/>
-  <text x="600" y="430" text-anchor="middle" font-family="Georgia, 'Songti SC', serif" font-size="34" fill="#3F4F53" fill-opacity="0.5" letter-spacing="6">样片 · SAMPLE 01</text>
-  <rect x="4" y="4" width="1192" height="792" fill="none" stroke="#3F4F53" stroke-opacity="0.16" stroke-width="8"/>
+
+  <!-- afternoon sun, high and pale -->
+  <circle cx="880" cy="205" r="150" fill="url(#f1sun)"/>
+  <circle cx="880" cy="205" r="56" fill="#FCEFC0" opacity="0.6"/>
+
+  <!-- two ridges: the far one softened so distance reads as wash, not line -->
+  <path d="M0 520 Q 260 452 520 512 T 1040 486 T 1200 500 V800 H0 Z" fill="url(#f1far)" opacity="0.5" filter="url(#f1soft)"/>
+  <path d="M0 596 Q 300 520 600 580 T 1200 556 V800 H0 Z" fill="url(#f1near)" opacity="0.88"/>
+
+  <!-- bamboo leaning in from the left, leaves as single brush strokes -->
+  <g stroke="#2F5F52" fill="none" stroke-linecap="round" opacity="0.5">
+    <path d="M-10 760 C 90 690, 150 560, 176 404" stroke-width="7"/>
+    <path d="M120 636 h26" stroke-width="4"/>
+    <path d="M152 520 h24" stroke-width="4"/>
+  </g>
+  <g fill="#2F5F52" opacity="0.42">
+    <path d="M176 404 C 214 366, 268 348, 316 352 C 268 380, 216 398, 176 404 Z"/>
+    <path d="M176 404 C 150 356, 146 306, 158 268 C 176 312, 184 362, 176 404 Z"/>
+    <path d="M168 452 C 214 440, 262 446, 296 466 C 248 476, 200 470, 168 452 Z"/>
+    <path d="M150 520 C 112 494, 86 456, 78 418 C 112 448, 140 486, 150 520 Z"/>
+  </g>
+
+  <!-- three distant birds, ink dots on the wind -->
+  <g fill="#3F4F53" opacity="0.34">
+    <path d="M430 236 q 12 -9 24 0 q -12 -4 -24 0 Z"/>
+    <path d="M486 210 q 10 -8 20 0 q -10 -3 -20 0 Z"/>
+    <path d="M534 246 q 8 -6 16 0 q -8 -3 -16 0 Z"/>
+  </g>
+
+  <rect width="1200" height="800" filter="url(#f1grain)" opacity="0.05"/>
+  <rect x="5" y="5" width="1190" height="790" fill="none" stroke="#3F4F53" stroke-opacity="0.13" stroke-width="6"/>
 </svg>

@@ -1,8 +1,9 @@
 {{- /* Document <head> body: charset/viewport/color-scheme, title, SEO block (description,
        canonical, OpenGraph, Twitter Card, hreflang alternates, RSS alternate, article
        timestamps for regular pages), optional favicon, an inline FOUC guard that applies
-       the saved theme before first paint, then the self-hosted web fonts, the
-       fingerprinted stylesheet and script via head/fonts.html + head/css.html + head/js.html.
+       the saved theme before first paint, then the self-hosted web fonts, the stylesheet
+       and script (fingerprinted outside development) via head/fonts.html + head/css.html +
+       head/js.html.
 
        Description cascade: page.Description → truncated plainified page.Summary → site.Params.description.
        og:image cascade:    page.Params.cover → first of page.Params.images → site.Params.avatar → site.Params.ogImage.

@@ -6,7 +6,7 @@
 {{- $groups := .GroupByDate "2006" }}
 {{- $max := 1 }}{{ range $groups }}{{ if gt (len .Pages) $max }}{{ $max = len .Pages }}{{ end }}{{ end }}
 {{- $inPosts := and (eq $.Kind "section") (eq $.Section "posts") }}
-{{- $base := cond $inPosts "" ("/posts/" | relLangURL) }}
+{{- $base := cond $inPosts "" ("posts/" | relLangURL) }}
 <div class="widget">
   <div class="widget__title">{{ partial "icon.html" "calendar" }}<span>{{ T "byYear" }}</span></div>
   <ul class="yearjump">

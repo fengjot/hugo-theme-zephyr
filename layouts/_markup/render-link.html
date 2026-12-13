@@ -1,0 +1,10 @@
+{{- /* Prose links — the same subpath rule as images: a leading slash makes relURL drop the
+       baseURL subpath, so root-relative destinations lose it before the helper runs.
+       Anchors, mailto and page-relative paths keep Hugo's own behaviour, and external
+       links open in a new tab. */}}
+{{- $href := .Destination -}}
+{{- $external := (urls.Parse .Destination).IsAbs -}}
+{{- if and (strings.HasPrefix $href "/") (not (strings.HasPrefix $href "//")) -}}
+  {{- $href = $href | strings.TrimPrefix "/" | relURL -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>

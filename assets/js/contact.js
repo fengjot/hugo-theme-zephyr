@@ -30,18 +30,22 @@
 
   // Copy the contact value; flash a "copied" state on the button and swap the hint briefly.
   copyBtns.forEach(function (btn) {
+    // Cache the hint's original text once: re-reading it per click would capture the
+    // "copied" text when a second click lands inside the flash window.
+    var hint = btn.parentElement.querySelector(".pop-card__hint");
+    var orig = hint ? hint.textContent : "";
+    var timer = null;
     btn.addEventListener("click", function () {
       var val = btn.getAttribute("data-copy");
       // Skip bare `data-copy` buttons (the code-block copy in reading.js carries its text in the
       // DOM, not the attribute) — otherwise we'd write an empty string and clobber that copy.
       if (!val || !navigator.clipboard) return;
-      var hint = btn.parentElement.querySelector(".pop-card__hint");
       var done = btn.getAttribute("data-copied") || "";
-      var orig = hint ? hint.textContent : "";
       navigator.clipboard.writeText(val).then(function () {
         btn.classList.add("is-copied");
         if (hint && done) hint.textContent = done;
-        setTimeout(function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
           btn.classList.remove("is-copied");
           if (hint) hint.textContent = orig;
         }, 1600);

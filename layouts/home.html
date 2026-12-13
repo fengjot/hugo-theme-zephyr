@@ -25,9 +25,11 @@
     <div class="site-layout">
       <div class="site-layout__main">
 
-        {{- /* Pinned carousel — featured posts and autoplay interval from params.carousel */}}
+        {{- /* Pinned carousel — featured posts and autoplay interval from params.carousel.
+               isset rather than default: Hugo treats 0 as unset, so autoplay = 0 would fall
+               back to 6000 and the carousel could never be stopped. */}}
         {{- with site.Params.carousel }}
-          {{- $interval := .autoplay | default 6000 }}
+          {{- $interval := 6000 }}{{ if isset . "autoplay" }}{{ $interval = .autoplay }}{{ end }}
           {{- with .pinned }}
           <section class="pinned">
             {{- /* Hidden section heading so home keeps a proper h1 → h2 → h3 hierarchy;
@@ -60,7 +62,7 @@
         <section class="collections">
           <div class="sec-head">
             <h2>{{ T "collections" }}</h2>
-            <a class="more" href="{{ "/collections/" | relLangURL }}">{{ T "seeAll" }} →</a>
+            <a class="more" href="{{ "collections/" | relLangURL }}">{{ T "seeAll" }} →</a>
           </div>
           <div class="shelf" data-dragscroll>
             {{- range first (partial "get-count.html" (dict "section" "home" "key" "collections" "default" 8)) .ByWeight }}
@@ -83,7 +85,7 @@
         <section class="latest">
           <div class="sec-head">
             <h2>{{ T "latest" }}</h2>
-            <a class="more" href="{{ "/posts/" | relLangURL }}">{{ T "seeAll" }} →</a>
+            <a class="more" href="{{ "posts/" | relLangURL }}">{{ T "seeAll" }} →</a>
           </div>
           <div class="latest-list">
             {{- range first (partial "get-count.html" (dict "section" "home" "key" "latest" "default" 5)) . }}
@@ -107,7 +109,7 @@
         <section class="moments-sec">
           <div class="sec-head">
             <h2>{{ T "moments" }}</h2>
-            <a class="more" href="{{ "/moments/" | relLangURL }}">{{ T "seeAll" }} →</a>
+            <a class="more" href="{{ "moments/" | relLangURL }}">{{ T "seeAll" }} →</a>
           </div>
           <div class="moments" data-dragscroll>
             {{- range first (partial "get-count.html" (dict "section" "home" "key" "moments" "default" 8)) . }}

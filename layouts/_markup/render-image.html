@@ -1,0 +1,37 @@
+{{- /* Prose images — subpath-safe src, intrinsic size, lazy loading, and the 404 wind-letter
+       scene plus an ink note when the file never arrives. A leading slash makes relURL drop the baseURL subpath, so root-relative
+       destinations lose it before the helper runs; page-relative and absolute sources pass through
+       untouched. Declaring width/height lets the browser reserve the box from the aspect ratio, so
+       the loading wash has somewhere to sit and the page does not jump when the file lands.
+       imageConfig cannot read SVG, so the root tag's own width/height are read instead. Output stays
+       phrasing content because Hugo wraps a lone image in <p>, and the note is rendered hidden so
+       no-JS still falls back to the alt text. */}}
+{{- $src := .Destination -}}
+{{- if and (strings.HasPrefix $src "/") (not (strings.HasPrefix $src "//")) -}}
+  {{- $src = $src | strings.TrimPrefix "/" | relURL -}}
+{{- end -}}
+{{- $w := 0 -}}{{- $h := 0 -}}
+{{- $rel := .Destination | strings.TrimPrefix "/" -}}
+{{- if and (not (urls.Parse .Destination).IsAbs) (not (strings.Contains $rel "..")) -}}
+  {{- $file := printf "static/%s" $rel -}}
+  {{- if fileExists $file -}}
+    {{- if hasSuffix (lower $rel) ".svg" -}}
+      {{- with findRE `(?is)<svg[^>]*>` (os.ReadFile $file) 1 -}}
+        {{- $tag := index . 0 -}}
+        {{- with findRESubmatch `\swidth="([0-9.]+)"` $tag 1 }}{{ $w = int (index (index . 0) 1) }}{{ end -}}
+        {{- with findRESubmatch `\sheight="([0-9.]+)"` $tag 1 }}{{ $h = int (index (index . 0) 1) }}{{ end -}}
+      {{- end -}}
+    {{- else if findRE `(?i)\.(png|jpe?g|gif|webp|avif)$` $rel 1 -}}
+      {{- with imageConfig $file }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<span class="img-frame">
+  {{- "" -}}<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }} loading="{{ cond (eq .Ordinal 0) "eager" "lazy" }}" decoding="async">
+  {{- "" -}}<span class="img-frame__lost" hidden>
+    {{- partial "notfound-art.html" (dict "class" "img-frame__art") }}
+    <span class="img-frame__note">{{ T "imageLost" }}</span>
+    {{- with .PlainText }}<span class="img-frame__alt">{{ . }}</span>{{ end }}
+  </span>
+  {{- "" -}}
+</span>

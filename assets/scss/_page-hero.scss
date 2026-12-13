@@ -14,13 +14,13 @@
 /* Bright wash behind the text so eyebrow/title/subtitle stay legible over the scene.
    color-mix on the hero-paper token (house style for alpha tints), not a raw rgba. */
 .page-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(78% 86% at 50% 46%, color-mix(in srgb, color(hero-paper) 80%, transparent), color-mix(in srgb, color(hero-paper) 24%, transparent) 56%, transparent 80%); }
-.page-hero__inner { position: relative; z-index: 1; width: 100%; box-sizing: border-box; padding-inline: var(--s5); }
-.page-hero__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: color(hero-wind); margin-bottom: var(--s4); }
+.page-hero__inner { position: relative; z-index: 1; width: 100%; box-sizing: border-box; padding-inline: var(--s-5); }
+.page-hero__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: color(hero-wind); margin-bottom: var(--s-4); }
 .page-hero__title { font-size: clamp(2rem, 7vw, var(--fs-4xl)); color: color(hero-ink); letter-spacing: .04em; }
 /* No stroke, no synthetic bold: CJK falls back to SimSun (no 800 weight) and the halo reads blurry. */
 :root[lang^="zh"] .page-hero__title { font-weight: 700; font-synthesis: none; }
 :root[lang^="en"] .page-hero__title { font-weight: 600; font-style: italic; }
-.page-hero__sub { font-family: var(--font-serif); font-size: clamp(1rem, 4vw, var(--fs-md)); color: color(hero-ink-soft); margin-top: var(--s3); }
+.page-hero__sub { font-family: var(--font-serif); font-size: clamp(1rem, 4vw, var(--fs-md)); color: color(hero-ink-soft); margin-top: var(--s-3); }
 /* Phones: the band sits under the fixed (transparent) header on .has-hero pages, so reserve
    the header height as top padding — place-items:center then drops the eyebrow/title/subtitle
    below the bar instead of hiding them under it. Keep a real min-height so the banner reads as

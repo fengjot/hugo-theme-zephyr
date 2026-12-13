@@ -41,7 +41,7 @@
       {{- /* Link shape (github/x/rss/…): a plain anchor card. */}}
       {{- $href := .url }}{{ $val := .url }}
       {{- if and .url (eq .icon "email") }}{{ $href = printf "mailto:%s" .url }}
-      {{- else if and (eq .icon "rss") (not .url) }}{{ $href = "/index.xml" | relLangURL }}{{ $val = $href }}
+      {{- else if and (eq .icon "rss") (not .url) }}{{ $href = "index.xml" | relLangURL }}{{ $val = $href }}
       {{- else }}{{ $val = .url | replaceRE "^https?://" "" }}{{ end }}
       {{- if $href }}<a class="ccard" href="{{ $href }}"{{ if ne .icon "email" }} rel="noopener"{{ end }}>
         <span class="ccard__ic">{{ partial "icon.html" .icon }}</span>

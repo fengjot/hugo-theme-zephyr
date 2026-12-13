@@ -13,7 +13,7 @@ In a tin box at the flea market lay a roll of film, its packaging yellowed, prin
 
 The emulsion on expired film degrades, so results tend toward color casts, muddiness, and lost contrast. Reason told me I'd waste a shoot, but that very *uncertainty* is exactly what digital can't give you. Not knowing whether any frame will work makes you look at the light more carefully.
 
-![Sample: an afternoon windowsill](/images/film-1.svg)
+![Far hills, a pale sun and a bamboo shadow](/images/film-1.svg)
 
 *An afternoon windowsill, light spilling in at a slant. The greenish cast is this roll's own temperament.*
 
@@ -21,7 +21,7 @@ The emulsion on expired film degrades, so results tend toward color casts, muddi
 
 The last few frames leaked badly, a warm red blooming at the edges. In the digital age that's a ruined shot, but paired with the expired color shift it reads like the natural filter of an old photograph. Once a flaw can't be undone, people start learning to admire it.
 
-![Sample: dusk on a street corner](/images/film-2.svg)
+![A low sun, eaves and a leak of light on the right](/images/film-2.svg)
 
 *Dusk on a street corner, a light leak blooming on the right. No one could have foreseen such an accident before pressing the shutter.*
 

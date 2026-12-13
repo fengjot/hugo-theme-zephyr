@@ -20,7 +20,7 @@
   </details>
   {{- else }}
   {{- $url := .url }}
-  {{- if and .url (eq .icon "email") }}{{ $url = printf "mailto:%s" .url }}{{ else if and (eq .icon "rss") (not .url) }}{{ $url = "/index.xml" | relLangURL }}{{ end }}
+  {{- if and .url (eq .icon "email") }}{{ $url = printf "mailto:%s" .url }}{{ else if and (eq .icon "rss") (not .url) }}{{ $url = "index.xml" | relLangURL }}{{ end }}
   {{- if $url }}<a class="social" href="{{ $url }}" rel="noopener" aria-label="{{ $label }}">{{ partial "icon.html" .icon }}</a>{{ end }}
   {{- end }}
   {{- end }}

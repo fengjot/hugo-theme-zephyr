@@ -11,13 +11,13 @@
 $badge-key-bg: #3A3A42;
 
 .site-footer { border-top: 1px solid color(border); }
-.site-footer__inner { padding-block: var(--s5); display: flex; flex-direction: column; align-items: center; gap: var(--s3); text-align: center; }
+.site-footer__inner { padding-block: var(--s-5); display: flex; flex-direction: column; align-items: center; gap: var(--s-3); text-align: center; }
 .site-footer__sign { font-family: var(--font-serif); font-size: var(--fs-md); color: color(ink-soft); }
 .site-footer__copy { font-family: var(--font-sans); font-size: var(--fs-sm); color: color(ink-faint); font-variant-numeric: lining-nums; }
 .site-footer__copy b { color: color(ink-soft); font-weight: 600; }
 
 /* Tech badges — flat GitHub-shield style: dark key + colored value; lift + glow on hover */
-.footer-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+.footer-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
 .badge { display: inline-flex; font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; line-height: 1; border-radius: 4px; overflow: hidden; transition: transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s var(--ease); }
 .badge__k, .badge__v { display: flex; align-items: center; padding: 3px 9px; }
 .badge__k { background: $badge-key-bg; color: color(on-dark); }

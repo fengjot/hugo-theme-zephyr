@@ -1,22 +1,67 @@
 /* ============================================================
    Zephyr · notfound — the 404 page. A calm centered composition in
-   the theme's "wind letter" language: an oversized 404 numeral in the
-   display serif, a seal-red eyebrow, a two-line note, the shared
-   wind-divider motif, then two pill CTAs (home + posts timeline).
+   the theme's "wind letter" language: an inline ink scene of the page
+   the wind took, an oversized 404 numeral in the display serif, a
+   seal-red eyebrow, a two-line note, the shared wind-divider motif,
+   then two pill CTAs (home + posts timeline).
    It's a non-bleed page, so baseof already centers it inside
    .u-container.page under the solid header. Colors / spacing / type
    come only from tokens — no magic values here.
    ============================================================ */
 @use "functions" as *;
 
-.notfound { max-width: 40rem; margin-inline: auto; padding-block: var(--s8) var(--s9); display: flex; flex-direction: column; align-items: center; gap: var(--s4); text-align: center; }
+.notfound { max-width: 40rem; margin-inline: auto; padding-block: var(--s-8) var(--s-9); display: flex; flex-direction: column; align-items: center; gap: var(--s-4); text-align: center; }
 .notfound__eyebrow { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: color(seal); }
 .notfound__code { font-size: var(--fs-4xl); line-height: 1; font-weight: 800; letter-spacing: .04em; color: color(wind); margin: 0; }
 .notfound__title { font-size: var(--fs-2xl); color: color(ink); }
 /* pre-line honours the hard newline inside the multi-line notFoundText i18n value */
 .notfound__text { font-family: var(--font-sans); font-size: var(--fs-md); color: color(ink-soft); max-width: 32rem; white-space: pre-line; }
-.notfound .wind-divider { margin-block: var(--s2); color: color(wind); }
-.notfound__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s2); }
-.notfound__btn { display: inline-flex; align-items: center; gap: var(--s2); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; color: color(ink-soft); background: color(surface); border: 1px solid color(border); padding: 10px var(--s5); border-radius: var(--r-pill); transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease); }
+.notfound .wind-divider { margin-block: var(--s-2); color: color(wind); }
+.notfound__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-2); }
+.notfound__btn { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; color: color(ink-soft); background: color(surface); border: 1px solid color(border); padding: 10px var(--s-5); border-radius: var(--r-pill); transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease); }
 .notfound__btn svg { width: 16px; height: 16px; }
 .notfound__btn:hover { color: color(on-accent); background: color(wind-deep); border-color: color(wind-deep); text-decoration: none; transform: translateY(-2px); }
+
+/* The ink scene — every stroke takes a theme role so the whole thing flips with light/dark.
+   Four motions, all slow and all silent: the sheet drifts as if still airborne, the wind
+   strokes flow along their own length, the loose motes fade and trail, and the sea band
+   slides one wave-period so the surface moves with the wind. Nothing loops fast enough to
+   pull the eye off the two CTAs. --nf-w carries params.notFound.width so adopters resize the
+   scene from config; 100% keeps it inside narrow columns. */
+.nf-art { display: block; width: min(var(--nf-w, 620px), 100%); height: auto; }
+.nf-art--img { border-radius: var(--r-md); }
+.nf-art__hill { fill: color-mix(in srgb, color(wind) 22%, transparent); animation: nf-sea 14s linear infinite; }
+:root[data-theme="dark"] .nf-art__hill { fill: color-mix(in srgb, color(wind) 16%, transparent); }
+.nf-art__wind path { stroke: color-mix(in srgb, color(wind) 55%, transparent); stroke-width: 1.6; stroke-dasharray: 64 132; animation: nf-wind 7s linear infinite; }
+.nf-art__wind path:nth-child(2) { animation-duration: 9s; animation-delay: -3s; }
+.nf-art__wind path:nth-child(3) { animation-duration: 11s; animation-delay: -6s; }
+.nf-art__mote circle { fill: color(ink-faint); transform-box: fill-box; transform-origin: 50% 50%; animation: nf-mote 7s var(--ease) infinite alternate; }
+.nf-art__mote circle:nth-child(2) { animation-duration: 9s; animation-delay: -2s; }
+.nf-art__mote circle:nth-child(3) { animation-duration: 11s; animation-delay: -4s; }
+.nf-art__letter { transform-box: fill-box; transform-origin: 50% 50%; animation: nf-drift 12s var(--ease) infinite alternate; }
+.nf-art__sheet { fill: color(surface); stroke: color(border); stroke-width: 1.4; }
+.nf-art__fold { fill: color-mix(in srgb, color(wind) 12%, color(surface)); stroke: color(border); stroke-width: 1.4; }
+.nf-art__rule path { stroke: color(ink-faint); stroke-width: 1.6; opacity: .55; }
+.nf-art__seal { fill: color(seal); }
+.nf-art__seal-mark { stroke: color(on-accent); stroke-width: 1.2; }
+/* Hairlines stay hairlines: the scene scales with --nf-w but its ink strokes keep their
+   authored weight on screen instead of thickening into marker lines. */
+.nf-art__wind path, .nf-art__rule path, .nf-art__sheet, .nf-art__fold, .nf-art__seal-mark { vector-effect: non-scaling-stroke; }
+
+@keyframes nf-drift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-5px, -8px) rotate(-2.4deg); } }
+@keyframes nf-wind { from { stroke-dashoffset: 196; } to { stroke-dashoffset: 0; } }
+@keyframes nf-mote { from { opacity: .45; transform: translate(0, 0); } to { opacity: .9; transform: translate(-7px, -5px); } }
+/* The sea band is drawn four wave-periods wide (160 units each) past both edges, so sliding
+   it exactly one period loops seamlessly: the surface reads as water moving with the wind. */
+@keyframes nf-sea { from { transform: translateX(0); } to { transform: translateX(-160px); } }
+
+/* Resting state must be the finished drawing, not a dashed fragment of one.
+   nf-art--still is the config opt-out (params.notFound.motion = false). */
+@media (prefers-reduced-motion: reduce) {
+  .nf-art__letter, .nf-art__wind path, .nf-art__mote circle, .nf-art__hill { animation: none; }
+  .nf-art__wind path { stroke-dasharray: none; }
+  .nf-art__mote circle { opacity: .8; }
+}
+.nf-art--still .nf-art__letter, .nf-art--still .nf-art__wind path, .nf-art--still .nf-art__mote circle, .nf-art--still .nf-art__hill { animation: none; }
+.nf-art--still .nf-art__wind path { stroke-dasharray: none; }
+.nf-art--still .nf-art__mote circle { opacity: .8; }

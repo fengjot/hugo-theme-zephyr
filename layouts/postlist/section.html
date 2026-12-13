@@ -11,18 +11,19 @@
                Nav semantics (see posts/section.html for the rationale). */}}
         <div class="post-toolbar">
           <nav class="seg" aria-label="{{ T "posts" }}">
-            <a class="seg__btn" aria-current="page" href="{{ "/posts/" | relLangURL }}">{{ partial "icon.html" "clock" }}<span>{{ T "timeline" }}</span></a>
-            <a class="seg__btn" href="{{ "/categories/" | relLangURL }}">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></a>
+            <a class="seg__btn" aria-current="page" href="{{ "posts/" | relLangURL }}">{{ partial "icon.html" "clock" }}<span>{{ T "timeline" }}</span></a>
+            <a class="seg__btn" href="{{ "categories/" | relLangURL }}">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></a>
           </nav>
           <div class="density" role="group" aria-label="{{ T "view" }}">
-            <a class="density__btn" href="{{ "/posts/" | relLangURL }}" aria-label="{{ T "cardView" }}">{{ partial "icon.html" "cards" }}</a>
+            <a class="density__btn" href="{{ "posts/" | relLangURL }}" aria-label="{{ T "cardView" }}">{{ partial "icon.html" "cards" }}</a>
             <span class="density__btn" aria-current="page" aria-label="{{ T "listView" }}">{{ partial "icon.html" "list" }}</span>
           </div>
         </div>
 
         {{ partial "tagbar.html" . }}
 
-        {{- /* Compact rows: more per page than the card view (params.posts.listPerPage) */}}
+        {{- /* Compact rows: more per page than the card view (params.posts.listPerPage).
+               Same post set as posts/section.html and the tag bar. */}}
         {{- $posts := where site.RegularPages "Section" "posts" }}
         {{- $paginator := .Paginate $posts (partial "get-count.html" (dict "section" "posts" "key" "listPerPage" "default" 25)) }}
         <section class="archive">

@@ -6,17 +6,19 @@ draft = true
 # home moments rail. The body is the jot itself — keep it concise (the feed
 # shows `.Summary | plainify`, capped by the theme's CSS).
 tags = []
-# Optional one-line summary. Falls through to `<meta name="description">`, og:description,
-# and the home rail / feed card preview when the jot has no explicit body preview text.
+# Optional one-line summary. Becomes the jot's `<meta name="description">` and
+# og:description. The home rail and the feed preview always show `.Summary`, so
+# this field does not change them.
 # description = ""
 # Optional cover thumbnail for the home rail card (`home.html` reads `.Params.cover` for the
-# moment photo). Also doubles as the OpenGraph image on the moment's own page
-# (`layouts/moments/single.html`).
+# moment photo). Also becomes the OpenGraph image on the moment's own page.
 # cover = "images/jots/xxx.jpg"
 # Attach images from `static/` (or page bundle paths) to render a photo grid
 # under the jot text. The layout class is chosen automatically:
 #   1 image  → single tile (4:3) · 2 → side-by-side · 3 → three equal tiles in one row
-#   4        → 2×2 grid          · 5–8 → three per row · 9+ → 3×3 with a "+N" overlay
+#   4        → 2×2 grid          · 5+ → three per row
+# The feed caps at nine tiles and marks the last with a "+N" overlay; the jot's
+# own page shows every photo.
 # images = ["images/jots/foo.jpg", "images/jots/bar.jpg"]
 # Optional explicit gallery count when the jot has images hosted elsewhere and
 # you want the tile to render placeholders. Ignored when `images` is set.

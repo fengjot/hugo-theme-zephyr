@@ -1,14 +1,12 @@
 {{- /* Series box — sibling posts sharing this post's `collection` front-matter value.
        Reuses the matching /collections/<name> page for the series title. Collapsible via
        native <details>, no JS. Hidden unless the collection page exists and has two or more
-       parts. Sibling order is date-asc via composite orderkey (unix-seconds + permalink
-       tiebreaker) so same-day posts stay deterministic across builds. */}}
+       parts. Members come from collection-members.html, so this box and the collection page
+       always list the same posts in the same order. */}}
 {{- $self := . }}
 {{- with .Params.collection }}
 {{- $page := site.GetPage (printf "/collections/%s" .) }}
-{{- $members := where (where site.RegularPages "Section" "posts") "Params.collection" . }}
-{{- $rows := slice }}{{ range $members }}{{ $rows = $rows | append (dict "p" . "ok" (printf "%013d|%s" .Date.Unix .RelPermalink)) }}{{ end }}
-{{- $parts := slice }}{{ range (sort $rows "ok" "asc") }}{{ $parts = $parts | append .p }}{{ end }}
+{{- $parts := partial "collection-members.html" . }}
 {{- $total := len $parts }}
 {{- if and $page (gt $total 1) }}
 {{- $cur := 0 }}{{ range $i, $p := $parts }}{{ if eq $p $self }}{{ $cur = (add $i 1) }}{{ end }}{{ end }}

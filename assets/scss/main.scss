@@ -9,8 +9,9 @@
 
    Order below is the CSS emission order: components first, then _tokens (the :root custom
    properties) and _base last, so base element defaults stay under the cascade in the
-   original order. Custom properties resolve at computed-value time, so tokens after their
-   consumers is safe.
+   original order. A token may be declared after the rules that read it (custom properties
+   resolve at computed-value time), but a component that re-declares a token must
+   out-specify _tokens, which is emitted later — see _header's --header-h.
    ============================================================ */
 @use "buttons";
 @use "header";

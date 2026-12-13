@@ -3,8 +3,9 @@
    Cool vs warm: wind (cyan-green) × letter (warm paper · ink · seal red).
 
    Architecture:
-   · Non-color tokens (spacing / radius / type / elevation / motion) are
-     theme-invariant, so they stay as literal `:root` declarations.
+   · Non-color tokens (spacing / radius / type / motion) are theme-invariant, so they
+     stay as literal `:root` declarations; elevation is declared there too and deepened
+     in the dark block below.
    · Colors are theme-variant. Each palette lives in ONE SCSS map
      ($light-colors / $dark-colors); `@each` expands the map into
      `--color-<role>` custom properties on the matching `data-theme` root.
@@ -23,8 +24,8 @@
 
 :root {
   /* Spacing · 8px base (4 = half step) */
-  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 24px;
-  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
 
   /* Radius */
   --r-sm: 6px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
@@ -42,16 +43,21 @@
   --fs-lg: 1.375rem; --fs-xl: 1.625rem; --fs-2xl: 2.25rem; --fs-3xl: 3rem; --fs-4xl: 3.75rem;
   --lh-tight: 1.25; --lh-snug: 1.5; --lh-normal: 1.7; --lh-read: 1.9;
 
-  /* Elevation */
-  --sh-1: 0 1px 2px rgba(40,38,32,.06), 0 2px 8px rgba(40,38,32,.05);
-  --sh-2: 0 4px 14px rgba(40,38,32,.08), 0 10px 30px rgba(40,38,32,.07);
+  /* Elevation — three tiers, tinted toward ink-cyan rather than neutral black so a card
+     shadow reads as ink settling on paper. sh-1 resting card · sh-2 hover/floating control ·
+     sh-3 true overlay (search dialog, contact popover, mobile menu). Night values deepen below. */
+  --sh-1: 0 1px 2px rgba(24,36,42,.06), 0 2px 8px rgba(24,36,42,.05);
+  --sh-2: 0 4px 14px rgba(24,36,42,.09), 0 10px 30px rgba(24,36,42,.07);
+  --sh-3: 0 12px 40px rgba(24,36,42,.14), 0 24px 70px rgba(24,36,42,.10);
 
   --ease: cubic-bezier(.22,.61,.36,1);
   --maxw: clamp(1100px, 92vw, 1480px);  /* content width — capped reading measure; ultra-wide steps below */
   --header-h: 68px;                      /* fixed header height — used to offset non-hero pages */
 }
 
-/* Light palette · sunny rice paper. One role per line; comments document intent + contrast. */
+/* Light palette · sunny rice paper. One role per line; comments document intent + contrast.
+   A key that is also a CSS color keyword (gold) must stay quoted, or Sass interpolates the
+   keyword instead of the role name and the custom property comes out invalid. */
 $light-colors: (
   paper:      "#F6EFDD",   // page base · rice-yellow (not pure white)
   surface:    "#FFFDF6",   // card · snow white
@@ -63,7 +69,6 @@ $light-colors: (
   wind:       "#2F8A6F",   // bamboo green · primary (UI / large text)
   wind-deep:  "#1B6655",   // deep green · links in body, ~6.7:1 AA
   seal:       "#BC3B30",   // cinnabar · seal red accent
-  jade:       "#74B79C",   // pale cyan · light accent
   ochre:      "#9A6440",   // ochre · warm secondary
   "gold":     "#C2974E",   // warm gold
   border:     "#E0D7BF",
@@ -86,9 +91,8 @@ $dark-colors: (
   ink-soft:   "#B4C0B7",
   ink-faint:  "#7A8983",
   wind:       "#5FC9AC",   // bright bamboo green · primary AA
-  wind-deep:  "#5FC9AC",
+  wind-deep:  "#5FC9AC",   // equals wind at night — body links need the bright value on dark paper. Never pair the two in a gradient (both stops would land on one hue and flatten it); decorative covers use a fixed tier-3 partner instead.
   seal:       "#E98A6B",   // warm coral (seal red, night)
-  jade:       "#3E7E70",
   ochre:      "#C28A63",
   "gold":     "#D8B871",
   border:     "#2A363C",
@@ -116,6 +120,7 @@ $dark-colors: (
   /* Elevation deepens at night — theme-variant, so overridden here. */
   --sh-1: 0 1px 2px rgba(0,0,0,.3), 0 2px 8px rgba(0,0,0,.25);
   --sh-2: 0 4px 14px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --sh-3: 0 12px 40px rgba(0,0,0,.5), 0 24px 70px rgba(0,0,0,.42);
 }
 
 /* Hero palette · theme-invariant (tier 2).

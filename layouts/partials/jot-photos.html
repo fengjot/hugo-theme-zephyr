@@ -1,0 +1,17 @@
+{{- /* Jot photo grid — shared by the moments feed and the moment detail page. The context
+       is a dict: `page` (the jot) and an optional `limit`. With a limit the grid caps at that
+       many tiles and the last one carries a "+N" overlay for the photos left out; without
+       one every photo is rendered. Photos are decorative CSS background-images, so the grid
+       is aria-hidden: the jot body carries the meaning. */}}
+{{- $imgs := .page.Params.images }}
+{{- $count := int (.page.Params.gallery | default 0) }}{{ with $imgs }}{{ $count = len . }}{{ end }}
+{{- if gt $count 0 }}
+{{- $cls := "many" }}{{ if le $count 1 }}{{ $cls = "1" }}{{ else if eq $count 2 }}{{ $cls = "2" }}{{ else if eq $count 3 }}{{ $cls = "3" }}{{ else if eq $count 4 }}{{ $cls = "4" }}{{ end }}
+{{- $shown := $count }}{{ with .limit }}{{ if gt $count . }}{{ $shown = . }}{{ end }}{{ end }}
+<div class="jot__photos jot__photos--{{ $cls }}" aria-hidden="true">
+  {{- range $i := seq $shown }}
+  {{- $idx := sub $i 1 }}
+  <span{{ with $imgs }} style="background-image:url('{{ (index . $idx) | relURL }}')"{{ end }}{{ if and (eq $idx (sub $shown 1)) (gt $count $shown) }} class="jot__more-photo" data-n="+{{ sub $count $shown }}"{{ end }}></span>
+  {{- end }}
+</div>
+{{- end }}

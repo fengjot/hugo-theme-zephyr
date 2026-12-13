@@ -13,18 +13,19 @@
         <div class="post-toolbar">
           <nav class="seg" aria-label="{{ T "posts" }}">
             <a class="seg__btn" aria-current="page" href="{{ .RelPermalink }}">{{ partial "icon.html" "clock" }}<span>{{ T "timeline" }}</span></a>
-            <a class="seg__btn" href="{{ "/categories/" | relLangURL }}">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></a>
+            <a class="seg__btn" href="{{ "categories/" | relLangURL }}">{{ partial "icon.html" "folder" }}<span>{{ T "categories" }}</span></a>
           </nav>
           <div class="density" role="group" aria-label="{{ T "view" }}">
             <span class="density__btn" aria-current="page" aria-label="{{ T "cardView" }}">{{ partial "icon.html" "cards" }}</span>
-            <a class="density__btn" href="{{ "/posts/list/" | relLangURL }}" aria-label="{{ T "listView" }}">{{ partial "icon.html" "list" }}</a>
+            <a class="density__btn" href="{{ "posts/list/" | relLangURL }}" aria-label="{{ T "listView" }}">{{ partial "icon.html" "list" }}</a>
           </div>
         </div>
 
         {{ partial "tagbar.html" . }}
 
-        {{- /* Archive — paginate regular posts (excludes sub-sections like /list/), then group by year */}}
-        {{- $paginator := .Paginate .RegularPages (partial "get-count.html" (dict "section" "posts" "key" "cardPerPage" "default" 10)) }}
+        {{- /* Archive — paginate every post in the section, then group by year. Same source as
+               the list view and the tag bar, so all three agree on the post set. */}}
+        {{- $paginator := .Paginate (where site.RegularPages "Section" "posts") (partial "get-count.html" (dict "section" "posts" "key" "cardPerPage" "default" 10)) }}
         <section class="archive">
           {{- range $paginator.Pages.GroupByDate "2006" }}
           <div class="year-band" id="y{{ .Key }}">

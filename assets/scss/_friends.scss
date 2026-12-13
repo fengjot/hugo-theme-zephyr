@@ -9,7 +9,7 @@
 @use "decor" as *;
 
 .flinks { display: flex; flex-direction: column; }
-.fgroup-head { display: flex; align-items: center; gap: var(--s3); margin: var(--s7) 0 var(--s5); }
+.fgroup-head { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-7) 0 var(--s-5); }
 .flinks > .fgroup-head:first-child { margin-top: 0; }
 .fgroup-head__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: color(seal); }
 .fgroup-head__dot--alt { background: color(wind); }
@@ -17,10 +17,11 @@
 .fgroup-head__line { flex: 1; height: 1px; background: linear-gradient(90deg, color(border), transparent); }
 .fgroup-head__count { font-family: var(--font-sans); font-size: var(--fs-sm); color: color(ink-faint); flex: none; }
 
-.flink-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-bottom: var(--s6); }
-.flink { display: flex; align-items: center; gap: var(--s3); padding: var(--s4); background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-1); transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease); }
-.flink:hover { transform: translateY(-4px); box-shadow: var(--sh-2); border-color: color(wind); text-decoration: none; }
-.flink__avatar { width: 52px; height: 52px; border-radius: 50%; flex: none; background-size: cover; background-position: center; background-image: linear-gradient(135deg, color(wind-g2), color(wind-g1)); box-shadow: inset 0 0 0 2px color(surface), 0 0 0 1px color(border); }
+.flink-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); margin-bottom: var(--s-6); }
+.flink { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4); background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-1); transition: box-shadow .3s var(--ease), border-color .3s var(--ease); }
+.flink:hover { box-shadow: var(--sh-2); border-color: color-mix(in srgb, color(seal) 34%, color(border)); text-decoration: none; }
+/* Friend logos mount as seals too, matching the author avatar site-wide. */
+.flink__avatar { width: 52px; height: 52px; border-radius: var(--r-sm); flex: none; background-size: cover; background-position: center; background-image: linear-gradient(135deg, color(wind-g2), color(wind-g1)); box-shadow: inset 0 0 0 2px color(surface), 0 0 0 1px color(border); }
 /* Placeholder avatars cycle the shared rainbow until a real image loads */
 .flink-grid .flink:nth-child(6n+2) .flink__avatar { background-image: grad(blue); }
 .flink-grid .flink:nth-child(6n+3) .flink__avatar { background-image: grad(clay); }
@@ -29,24 +30,23 @@
 .flink-grid .flink:nth-child(6n) .flink__avatar { background-image: grad(violet); }
 .flink__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .flink__name { font-family: var(--font-serif); font-size: var(--fs-md); font-weight: 600; color: color(ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.flink:hover .flink__name { color: color(wind-deep); }
 .flink__desc { font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-snug); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Apply card — your own site details for visitors to copy when adding you */
-.apply-card { margin-top: var(--s8); padding: var(--s6); background: color(surface-2); border: 1px solid color(border); border-radius: var(--r-lg); }
-.apply-card__head { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s3); }
+.apply-card { margin-top: var(--s-8); padding: var(--s-6); background: color(surface-2); border: 1px solid color(border); border-radius: var(--r-lg); }
+.apply-card__head { display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); }
 .apply-card__head svg { width: 22px; height: 22px; color: color(wind-deep); flex: none; }
 .apply-card__head h2 { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; color: color(ink); }
-.apply-card__intro { font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-normal); margin-bottom: var(--s4); }
-.apply-fields { display: flex; flex-direction: column; gap: var(--s2); }
-.afield { display: grid; grid-template-columns: 5.5em 1fr; gap: var(--s3); align-items: center; }
+.apply-card__intro { font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-normal); margin-bottom: var(--s-4); }
+.apply-fields { display: flex; flex-direction: column; gap: var(--s-2); }
+.afield { display: grid; grid-template-columns: 5.5em 1fr; gap: var(--s-3); align-items: center; }
 .afield__k { font-family: var(--font-sans); font-size: var(--fs-sm); color: color(ink-faint); }
-.afield__v { font-family: var(--font-mono); font-size: var(--fs-sm); color: color(ink); background: color(surface); border: 1px solid color(border); border-radius: var(--r-sm); padding: 6px var(--s3); overflow-x: auto; white-space: nowrap; }
+.afield__v { font-family: var(--font-mono); font-size: var(--fs-sm); color: color(ink); background: color(surface); border: 1px solid color(border); border-radius: var(--r-sm); padding: 6px var(--s-3); overflow-x: auto; white-space: nowrap; }
 
 /* Sidebar criteria list */
-.fnote { list-style: none; display: flex; flex-direction: column; gap: var(--s3); }
-.fnote li { position: relative; padding-left: var(--s4); font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-snug); }
+.fnote { list-style: none; display: flex; flex-direction: column; gap: var(--s-3); }
+.fnote li { position: relative; padding-left: var(--s-4); font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-snug); }
 .fnote li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: color(wind); }
 
 @media (max-width: 1024px) { .flink-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 768px) { .flink-grid { grid-template-columns: 1fr; } .afield { grid-template-columns: 1fr; gap: var(--s1); } }
+@media (max-width: 768px) { .flink-grid { grid-template-columns: 1fr; } .afield { grid-template-columns: 1fr; gap: var(--s-1); } }

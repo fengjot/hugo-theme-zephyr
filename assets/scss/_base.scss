@@ -2,8 +2,10 @@
    Zephyr · base — global reset, element defaults and layout utilities.
    Establishes the box model, base typography/colors (palette via the color($role)
    helper over tokens from _tokens.scss), fixed-header clearance, and the shared
-   .u-container / .page helpers. Loaded last in main.scss so its element defaults
-   sit under the cascade in the original order.
+   .u-container / .page helpers. Also carries the two cross-component gestures that
+   must stay single-source: the ambient paper tooth and the seal-underline hover.
+   Loaded last in main.scss so its element defaults sit under the cascade in the
+   original order.
    ============================================================ */
 @use "functions" as *;
 
@@ -20,6 +22,14 @@ body {
 }
 ::selection { background: color(selection); }
 h1,h2,h3,h4 { font-family: var(--font-serif); font-weight: 600; line-height: var(--lh-tight); color: color(ink); }
+/* CJK synthesis — Chinese system faces ship no italic (SimSun / Songti / YaHei) and SimSun
+   ships no bold. Left alone, `font-style: italic` becomes a synthetic slant that shears the
+   glyphs, and a 600 heading becomes a smeared synthetic bold. Allow weight synthesis so
+   <strong> still reads as emphasis; forbid style synthesis so quotes and sign-offs stay
+   upright. Real Latin italics are untouched — Fraunces / Hanken have true italic faces.
+   Display headings opt out of weight synthesis as well (_reading, _home, _page-hero): at
+   2–3rem the smear shows, and size plus tracking already carry the hierarchy. */
+:root[lang^="zh"] { font-synthesis: weight; }
 a { color: color(wind-deep); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 img { max-width: 100%; display: block; }
@@ -30,18 +40,18 @@ code { font-family: var(--font-mono); font-size: .9em; }
    Selector is #main (baseof's outer landmark), not the descendant `main` tag —
    the tag form used to double-apply when templates also opened a nested <main>. */
 body:not(.has-hero) #main { padding-top: var(--header-h); }
-.page { padding-block: var(--s6); }
+.page { padding-block: var(--s-6); }
 
 /* Utilities */
-.u-container { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--s5); }
+.u-container { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--s-5); }
 /* Screen-reader-only utility — part of the theme's public helper API for consumers. */
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 
 /* Skip link — first focusable element; parked above the viewport until keyboard-focused,
    then drops into the top-left so users can jump straight to #main. Ink-on-surface keeps it
    AA-contrast (white-on-wind would not). */
-.skip-link { position: fixed; top: 0; left: var(--s4); z-index: 100;
-  padding: var(--s2) var(--s4); background: color(surface); color: color(ink);
+.skip-link { position: fixed; top: 0; left: var(--s-4); z-index: 100;
+  padding: var(--s-2) var(--s-4); background: color(surface); color: color(ink);
   border: 1px solid color(wind); border-top: 0;
   font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600;
   border-radius: 0 0 var(--r-md) var(--r-md); box-shadow: var(--sh-1);
@@ -67,4 +77,50 @@ body:not(.has-hero) #main { padding-top: var(--header-h); }
 [data-dragscroll].is-draggable {
   -webkit-mask-image: linear-gradient(90deg, black calc(100% - 2rem), transparent);
   mask-image: linear-gradient(90deg, black calc(100% - 2rem), transparent);
+}
+/* Drag affordance for the same strips — grab cursor at rest, grabbing while a drag runs. */
+[data-dragscroll].is-draggable { cursor: grab; }
+[data-dragscroll].is-dragging { cursor: grabbing; scroll-behavior: auto; user-select: none; }
+[data-dragscroll].is-dragging a { pointer-events: none; }
+
+/* Paper tooth — one fixed overlay gives every surface the faint grain of rice paper.
+   The tile is grayscale fractal noise, so it carries no palette hue and stays outside the
+   token system (like the mask stop in _about); the theme only chooses how it blends.
+   Multiply darkens the light paper, screen lifts the night paper, both at an opacity low
+   enough to read as texture rather than dirt — text contrast moves by well under a point.
+   pointer-events:none keeps it out of every hit test, and the top z-index lays the same
+   tooth over cards, hero art and dialogs so no surface looks plasticky beside another. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none;
+  opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] body::after { opacity: .035; mix-blend-mode: screen; }
+
+/* Seal underline — the theme's single card-hover gesture. Instead of lifting a card off the
+   page, a cinnabar rule draws itself left to right beneath the title, the way a brush stroke
+   lands on paper; leaving retracts it. One declaration pair for every card family so the
+   gesture cannot drift between pages. Titles keep their ink color — the rule is the accent.
+   fit-content hugs the rule to the title's own measure instead of the full column, and still
+   lets long titles wrap or ellipsize at the column edge. */
+.pcard__body h2, .mcard__body h3, .coll__title, .post-row__title, .flink__name, .plist__title {
+  width: fit-content; max-width: 100%;
+  background-image: linear-gradient(color(seal), color(seal));
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 2px;
+  transition: background-size .45s var(--ease);
+}
+.pcard:hover .pcard__body h2, .mcard:hover .mcard__body h3, .coll:hover .coll__title,
+.post-row:hover .post-row__title, .flink:hover .flink__name, .plist__row:hover .plist__title { background-size: 100% 2px; }
+
+/* Ink bleed — the cover breathes outward a few percent under the same hover, slowly enough
+   to read as ink spreading into paper rather than a zoom. The pseudo carries an inherited
+   copy of the cover's background so the real element (and its category chip / count label)
+   stays put and unscaled; each cover clips its own bleed. */
+.pcard__img::before, .mcard__img::before, .coll__cover::before {
+  content: ""; position: absolute; inset: 0; background: inherit;
+  transition: transform .8s var(--ease);
+}
+.pcard:hover .pcard__img::before, .mcard:hover .mcard__img::before, .coll:hover .coll__cover::before { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .pcard:hover .pcard__img::before, .mcard:hover .mcard__img::before, .coll:hover .coll__cover::before { transform: none; }
 }

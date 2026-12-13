@@ -7,8 +7,8 @@ weight = 10
 # Optional one-line blurb. When omitted the shelf card falls back to
 # `.Summary | plainify` of the body below.
 description = ""
-# Optional shelf cover. Suggested size 900×600. Doubles as the OpenGraph image
-# on the collection detail page when posts inside don't have their own covers.
+# Optional shelf cover. Suggested size 900×600. Also becomes the OpenGraph image
+# on the collection's own page; member posts use their own covers.
 # cover = "images/collections/xxx.svg"
 +++
 

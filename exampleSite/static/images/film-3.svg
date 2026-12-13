@@ -1,18 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="样片占位图 03">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="冲洗店的午后：晾片绳上挂着三条底片">
   <defs>
-    <linearGradient id="f3sky" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="f3room" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#EADFC6"/>
       <stop offset="0.6" stop-color="#E8CF9E"/>
       <stop offset="1" stop-color="#D8B27C"/>
     </linearGradient>
-    <linearGradient id="f3hill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9A7B52"/>
-      <stop offset="1" stop-color="#6B5335"/>
+    <linearGradient id="f3shaft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF6DE" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#FFF6DE" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="f3strip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A5C39"/>
+      <stop offset="1" stop-color="#5A452C"/>
+    </linearGradient>
+    <filter id="f3soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="f3grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="f3roll">
+      <rect x="-66" y="0" width="132" height="300" rx="7" fill="url(#f3strip)" opacity="0.9"/>
+      <g fill="#EADFC6" opacity="0.5">
+        <rect x="-58" y="16" width="12" height="16" rx="3"/><rect x="46" y="16" width="12" height="16" rx="3"/>
+        <rect x="-58" y="66" width="12" height="16" rx="3"/><rect x="46" y="66" width="12" height="16" rx="3"/>
+        <rect x="-58" y="116" width="12" height="16" rx="3"/><rect x="46" y="116" width="12" height="16" rx="3"/>
+        <rect x="-58" y="166" width="12" height="16" rx="3"/><rect x="46" y="166" width="12" height="16" rx="3"/>
+        <rect x="-58" y="216" width="12" height="16" rx="3"/><rect x="46" y="216" width="12" height="16" rx="3"/>
+        <rect x="-58" y="266" width="12" height="16" rx="3"/><rect x="46" y="266" width="12" height="16" rx="3"/>
+      </g>
+      <g fill="#C9A876" opacity="0.55">
+        <rect x="-38" y="26" width="76" height="72" rx="3"/>
+        <rect x="-38" y="114" width="76" height="72" rx="3"/>
+        <rect x="-38" y="202" width="76" height="72" rx="3"/>
+      </g>
+      <rect x="-13" y="-16" width="26" height="20" rx="4" fill="#6B5335" opacity="0.85"/>
+    </g>
   </defs>
-  <rect width="1200" height="800" fill="url(#f3sky)"/>
-  <circle cx="330" cy="230" r="76" fill="#F6E2B0" opacity="0.6"/>
-  <path d="M0 540 Q 320 470 640 530 T 1200 500 V800 H0 Z" fill="url(#f3hill)" opacity="0.9"/>
-  <text x="600" y="420" text-anchor="middle" font-family="Georgia, 'Songti SC', serif" font-size="34" fill="#3A2E1C" fill-opacity="0.5" letter-spacing="6">样片 · SAMPLE 03</text>
-  <rect x="4" y="4" width="1192" height="792" fill="none" stroke="#3A2E1C" stroke-opacity="0.16" stroke-width="8"/>
+
+  <rect width="1200" height="800" fill="url(#f3room)"/>
+
+  <!-- window light falling across the wall -->
+  <path d="M0 0 L 470 0 L 250 800 L 0 800 Z" fill="url(#f3shaft)" filter="url(#f3soft)"/>
+
+  <!-- the line the prints hang from -->
+  <path d="M120 150 Q 600 250 1080 150" fill="none" stroke="#6B5335" stroke-width="4" opacity="0.55" stroke-linecap="round"/>
+  <use href="#f3roll" x="300" y="181"/>
+  <use href="#f3roll" x="560" y="200"/>
+  <use href="#f3roll" x="820" y="189"/>
+
+  <!-- counter edge, and the soft shadow the strips cast on it -->
+  <ellipse cx="600" cy="640" rx="380" ry="26" fill="#6B5335" opacity="0.14" filter="url(#f3soft)"/>
+  <path d="M0 664 H1200" stroke="#6B5335" stroke-width="6" opacity="0.3"/>
+  <rect y="664" width="1200" height="136" fill="#9A7B52" opacity="0.28"/>
+
+  <rect width="1200" height="800" filter="url(#f3grain)" opacity="0.05"/>
+  <rect x="5" y="5" width="1190" height="790" fill="none" stroke="#3A2E1C" stroke-opacity="0.13" stroke-width="6"/>
 </svg>

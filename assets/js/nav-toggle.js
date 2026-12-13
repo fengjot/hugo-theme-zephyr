@@ -22,6 +22,11 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   if (list) list.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+    close();
+    // Focus may be on a link inside the collapsed list, which is about to be hidden.
+    btn.focus();
+  });
   document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
 })();

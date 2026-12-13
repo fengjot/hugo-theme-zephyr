@@ -9,25 +9,27 @@
 @use "functions" as *;
 @use "decor" as *;
 
-.sidebar { position: sticky; top: calc(var(--header-h) + var(--s3)); display: flex; flex-direction: column; gap: var(--s4); }
-.widget { position: relative; overflow: hidden; background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); padding: var(--s5); box-shadow: var(--sh-1); }
-.widget__title { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 700; color: color(ink); margin-bottom: var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid color(border); }
+.sidebar { position: sticky; top: calc(var(--header-h) + var(--s-3)); display: flex; flex-direction: column; gap: var(--s-4); }
+.widget { position: relative; overflow: hidden; background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); padding: var(--s-5); box-shadow: var(--sh-1); }
+.widget__title { display: flex; align-items: center; gap: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 700; color: color(ink); margin-bottom: var(--s-4); padding-bottom: var(--s-3); border-bottom: 1px solid color(border); }
 /* One size rule for every widget icon (inline or from the registry, e.g. yearjump's calendar) */
 .widget__title svg { width: 18px; height: 18px; flex: none; color: color(wind); }
 
 /* Author card */
 .author-card { text-align: center; }
-.author-card .avatar { width: 90px; height: 90px; border-radius: 50%; margin: var(--s2) auto var(--s3); background: linear-gradient(135deg, color(wind-g2), color(wind-g1)); box-shadow: 0 0 0 4px color(surface), 0 0 0 5px color(border); }
+/* Avatar mounts as a seal, not a portrait bubble: a rounded square (var(--r-sm)) with the
+   double ring reading as the paper mat a stamp is pressed onto. Same mount on every page. */
+.author-card .avatar { width: 90px; height: 90px; border-radius: var(--r-sm); margin: var(--s-2) auto var(--s-3); background: linear-gradient(135deg, color(wind-g2), color(wind-g1)); box-shadow: 0 0 0 4px color(surface), 0 0 0 5px color(border); }
 .author-card .name { font-family: var(--font-serif); font-size: var(--fs-xl); font-weight: 600; }
-.bio { font-size: var(--fs-sm); color: color(ink-soft); margin-top: var(--s2); line-height: var(--lh-snug); }
-.author-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin: var(--s5) 0 var(--s4); }
+.bio { font-size: var(--fs-sm); color: color(ink-soft); margin-top: var(--s-2); line-height: var(--lh-snug); }
+.author-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); margin: var(--s-5) 0 var(--s-4); }
 .author-stats a { text-align: center; color: inherit; }
 .author-stats a:hover { text-decoration: none; }
 .author-stats a:hover b { color: color(wind-deep); }
 /* lining + tabular figures keep the three counts the same height and aligned */
 .author-stats b { display: block; font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; line-height: 1.15; color: color(ink); font-variant-numeric: lining-nums tabular-nums; }
 .author-stats span { font-size: var(--fs-xs); color: color(ink-faint); }
-.socials { display: flex; justify-content: center; gap: var(--s3); }
+.socials { display: flex; justify-content: center; gap: var(--s-3); }
 .social { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: color(surface-2); border: 1px solid color(border); color: color(ink-soft); transition: color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
 .social:hover { color: color(wind); border-color: color(wind); transform: translateY(-2px); }
 .social svg { width: 18px; height: 18px; }
@@ -39,25 +41,25 @@
 .social-pop { position: relative; display: inline-flex; }
 .social-pop > summary { list-style: none; cursor: pointer; }
 .social-pop > summary::-webkit-details-marker { display: none; }
-.pop-card { position: absolute; bottom: calc(100% + var(--s3)); left: 50%; transform: translateX(-50%); width: max-content; min-width: 200px; max-width: min(320px, calc(100vw - 2rem)); padding: var(--s4); text-align: center; cursor: default; z-index: 30; background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-2); }
+.pop-card { position: absolute; bottom: calc(100% + var(--s-3)); left: 50%; transform: translateX(-50%); width: max-content; min-width: 200px; max-width: min(320px, calc(100vw - 2rem)); padding: var(--s-4); text-align: center; cursor: default; z-index: 30; background: color(surface); border: 1px solid color(border); border-radius: var(--r-lg); box-shadow: var(--sh-3); }
 .pop-card::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: color(surface); }
-.pop-card__label { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: color(ink-faint); margin-bottom: var(--s3); }
-.pop-card__qr { display: block; width: auto; max-width: 100%; max-height: 200px; height: auto; margin: 0 auto var(--s3); object-fit: contain; border-radius: var(--r-md); background: color(surface-2); }
-.pop-card__value { display: block; width: 100%; padding: var(--s2) var(--s3); font-family: var(--font-mono); font-size: var(--fs-sm); line-height: 1.4; color: color(ink); background: color(surface-2); border: 1px solid color(border); border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease); }
+.pop-card__label { font-family: var(--font-sans); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: color(ink-faint); margin-bottom: var(--s-3); }
+.pop-card__qr { display: block; width: auto; max-width: 100%; max-height: 200px; height: auto; margin: 0 auto var(--s-3); object-fit: contain; border-radius: var(--r-md); background: color(surface-2); }
+.pop-card__value { display: block; width: 100%; padding: var(--s-2) var(--s-3); font-family: var(--font-mono); font-size: var(--fs-sm); line-height: 1.4; color: color(ink); background: color(surface-2); border: 1px solid color(border); border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease); }
 .pop-card__value:hover { color: color(wind-deep); border-color: color(wind); }
 .pop-card__value.is-copied { color: color(on-accent); background: color(wind-deep); border-color: color(wind-deep); }
-.pop-card__hint { display: block; margin-top: var(--s2); font-size: var(--fs-xs); color: color(ink-faint); }
+.pop-card__hint { display: block; margin-top: var(--s-2); font-size: var(--fs-xs); color: color(ink-faint); }
 
 /* Announcement */
 .announce .widget__title svg { color: color(seal); }
 .announce p { font-family: var(--font-serif); font-size: var(--fs-sm); color: color(ink-soft); line-height: var(--lh-normal); }
 
 /* Categories */
-.cat-list a { display: flex; align-items: center; justify-content: space-between; padding: var(--s3) 0; border-bottom: 1px dashed color(border); color: color(ink-soft); font-size: var(--fs-sm); transition: color .2s var(--ease); }
+.cat-list a { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) 0; border-bottom: 1px dashed color(border); color: color(ink-soft); font-size: var(--fs-sm); transition: color .2s var(--ease); }
 .cat-list a:last-child { border-bottom: none; }
 .cat-list a:hover { color: color(wind-deep); text-decoration: none; }
 .cat-list__name { display: flex; align-items: center; }
-.cat-list__dot { width: 8px; height: 8px; border-radius: 2px; margin-right: var(--s3); flex: none; background: color(ink-faint); }
+.cat-list__dot { width: 8px; height: 8px; border-radius: 2px; margin-right: var(--s-3); flex: none; background: color(ink-faint); }
 .cat-list a:nth-child(1) .cat-list__dot { background: color(wind); }
 .cat-list a:nth-child(2) .cat-list__dot { background: color(seal); }
 .cat-list a:nth-child(3) .cat-list__dot { background: $decor-blue; }  /* shared tier-3 decorative accent (see _decor.scss) */
@@ -65,8 +67,8 @@
 .cat-list__count { font-family: var(--font-mono); font-size: var(--fs-xs); color: color(ink-faint); }
 
 /* Tags */
-.tagw { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2); }
-.tagw__tag { font-family: var(--font-sans); font-size: var(--fs-sm); line-height: 1.4; color: color(ink-soft); background: color(surface-2); border: 1px solid color(border); padding: 2px var(--s3); border-radius: var(--r-pill); transition: color .2s var(--ease), border-color .2s var(--ease); }
+.tagw { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2); }
+.tagw__tag { font-family: var(--font-sans); font-size: var(--fs-sm); line-height: 1.4; color: color(ink-soft); background: color(surface-2); border: 1px solid color(border); padding: 2px var(--s-3); border-radius: var(--r-pill); transition: color .2s var(--ease), border-color .2s var(--ease); }
 .tagw__tag:hover { color: color(wind-deep); border-color: color(wind); text-decoration: none; }
 .tagw__tag sup { font-size: 10px; color: color(ink-faint); margin-left: 2px; font-variant-numeric: lining-nums; }
 /* Tag emphasis — uniform pill size; the most-used tags stand out by weight, not size */
@@ -74,13 +76,13 @@
 .tagw__tag--l5 { font-weight: 700; color: color(ink); }
 
 /* Stat list — shared key-value rows for the site-info and friends-overview widgets */
-.statlist div:not(.widget__title) { display: flex; justify-content: space-between; padding: var(--s2) 0; font-size: var(--fs-sm); color: color(ink-soft); }
+.statlist div:not(.widget__title) { display: flex; justify-content: space-between; padding: var(--s-2) 0; font-size: var(--fs-sm); color: color(ink-soft); }
 .statlist b { font-family: var(--font-mono); color: color(ink); font-weight: 500; font-variant-numeric: lining-nums; }
 
 /* By-year — one row per year with a proportional bar */
 .yearjump { list-style: none; display: flex; flex-direction: column; }
 .yearjump li + li { margin-top: 2px; }
-.yearjump a { display: grid; grid-template-columns: 3.4em 1fr auto; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); border-radius: var(--r-md); transition: background .2s var(--ease); }
+.yearjump a { display: grid; grid-template-columns: 3.4em 1fr auto; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: var(--r-md); transition: background .2s var(--ease); }
 .yearjump a:hover { background: color(hover); text-decoration: none; }
 .yearjump__year { font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: 500; color: color(ink-soft); font-variant-numeric: lining-nums; }
 .yearjump a:hover .yearjump__year { color: color(wind-deep); }

@@ -18,6 +18,12 @@ enableEmoji = true
   avatar = "images/avatar.svg"       # author avatar (sidebar author card, about page, post aside, friends apply-card)
   ogImage = "images/banner.svg"      # last-tier OpenGraph / Twitter share image; cascade is page.cover → page.images[0] → site.avatar → site.ogImage, so with `avatar` set above it wins for pages lacking their own cover/images. Use a wide image (≥1200×630) so social cards crop well.
 
+  # 404 page — the wind-letter illustration and its fallback for prose images that fail to load
+  [params.notFound]
+    image = ""                       # custom illustration (static/ path or absolute URL); empty = the built-in ink scene
+    motion = true                    # sheet drift, wind flow, mote fade and sea slide; false draws the finished still
+    width = 620                      # max illustration width in px; narrows to fit small screens
+
   # How many cards each home section shows
   [params.home]
     latest = 5
